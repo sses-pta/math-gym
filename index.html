@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>五年級數學道館聯盟｜跨裝置雲端特訓</title>
+<title>五年級數學道館聯盟｜精靈 ⇄ 麥塊雙主題特訓</title>
 <style>
   :root {
     --bg: #f6f4ef;
@@ -26,7 +26,90 @@
     --danger: #d64545;
     --radius: 18px;
     --shadow: 0 6px 20px rgba(44, 51, 56, 0.07);
+    --btn-shadow: none;
   }
+
+  /* ================= MINECRAFT THEME OVERRIDES ================= */
+  body.theme-mc {
+    --bg: #dfeef8;
+    --card: #f7f7f5;
+    --ink: #23272a;
+    --muted: #5a626a;
+    --border: #5a5a5a;
+    --fire: #d9532f;
+    --fire-bg: #fdece6;
+    --water: #2578b5;
+    --water-bg: #e5f3fc;
+    --grass: #4c9a2a;
+    --grass-bg: #eaf5e4;
+    --gold: #d49b1a;
+    --gold-bg: #fdf6d8;
+    --detective: #b83333;
+    --detective-bg: #fceaea;
+    --radius: 4px;
+    --shadow: 0 5px 0 rgba(35, 39, 42, 0.16);
+    background-image:
+      linear-gradient(180deg, #cbe6f8 0%, #e4f2fb 55%, #d6ebd1 100%);
+    background-attachment: fixed;
+  }
+  body.theme-mc .topbar {
+    background: #ecebe6;
+    border-bottom: 4px solid #4a4a4a;
+    box-shadow: inset 0 -3px 0 #c9c7be;
+  }
+  body.theme-mc .card,
+  body.theme-mc .island-card,
+  body.theme-mc .gym-card,
+  body.theme-mc .q-box,
+  body.theme-mc .modal {
+    border: 3px solid #4a4a4a;
+    border-radius: 4px;
+    box-shadow: inset -3px -3px 0 rgba(0,0,0,0.12), inset 3px 3px 0 rgba(255,255,255,0.8), 0 5px 0 rgba(0,0,0,0.14);
+  }
+  body.theme-mc .pill-btn,
+  body.theme-mc .star-btn,
+  body.theme-mc .opt-btn,
+  body.theme-mc .submit-btn,
+  body.theme-mc .step-card,
+  body.theme-mc .no-bug-btn {
+    border-radius: 4px;
+    border: 2.5px solid #4a4a4a;
+    box-shadow: inset -2px -2px 0 rgba(0,0,0,0.18), inset 2px 2px 0 rgba(255,255,255,0.6);
+  }
+  body.theme-mc .submit-btn {
+    background: #5b8c3e;
+    color: #fff;
+    border-color: #2f4d1e;
+    box-shadow: inset -3px -3px 0 #3f6629, inset 3px 3px 0 #7eb55c;
+  }
+  body.theme-mc .submit-btn:hover { background: #659c45; }
+  body.theme-mc .pill-btn.primary {
+    background: #5c636a;
+    color: #fff;
+    border-color: #2f3337;
+    box-shadow: inset -2px -2px 0 #3f444a, inset 2px 2px 0 #828a93;
+  }
+  body.theme-mc .stat-box {
+    border: 2.5px solid #5a5a5a;
+    border-radius: 4px;
+    background: #fff;
+  }
+  body.theme-mc .progress-wrap {
+    border: 2px solid #2b2b2b;
+    border-radius: 2px;
+    background: #2f332e;
+    height: 15px;
+  }
+  body.theme-mc .progress-fill {
+    background: repeating-linear-gradient(90deg, #7be034 0 12px, #63c425 12px 14px);
+    border-radius: 0;
+  }
+  body.theme-mc .theme-switch-btn {
+    background: #fff9db;
+    border-color: #7c5c12;
+    color: #4f3a08;
+  }
+
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -43,7 +126,7 @@
     transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
   }
   button:active:not(:disabled) { transform: scale(0.97); }
-  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
 
   /* Header */
   .topbar {
@@ -60,11 +143,12 @@
     font-weight: 800; font-size: 1.12rem; color: var(--ink);
     cursor: pointer;
   }
+  .brand-icon { width: 30px; height: 30px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
   .brand-ball {
     width: 28px; height: 28px; border-radius: 50%;
     background: linear-gradient(180deg, var(--fire) 0 47%, #2c3338 47% 53%, #fff 53% 100%);
     border: 2.5px solid #2c3338;
-    position: relative; flex-shrink: 0;
+    position: relative;
   }
   .brand-ball::after {
     content: ""; position: absolute; left: 50%; top: 50%;
@@ -78,7 +162,7 @@
   .pill-btn {
     background: #f2efe9; color: var(--ink);
     padding: 7px 13px; border-radius: 999px;
-    font-size: 0.88rem; font-weight: 700;
+    font-size: 0.87rem; font-weight: 700;
     display: inline-flex; align-items: center; gap: 5px;
   }
   .pill-btn:hover { background: #e8e3d9; }
@@ -86,12 +170,17 @@
   .pill-btn.sync-ok { background: #eaf7ee; color: #267342; }
   .pill-btn.sync-busy { background: #fff6e0; color: #9c6b0e; }
   .pill-btn.sync-err { background: #fdecec; color: #b53030; }
+  .theme-switch-btn {
+    background: #eef6ff; color: #1f5c99; border: 1.5px solid #b8d8f8;
+    font-weight: 800;
+  }
+  .theme-switch-btn:hover { background: #e0effe; }
 
   .container {
-    max-width: 960px; margin: 0 auto; padding: 20px 16px 60px;
+    max-width: 980px; margin: 0 auto; padding: 20px 16px 60px;
   }
 
-  /* Cards & Grids */
+  /* Cards & Hero */
   .card {
     background: var(--card);
     border: 1px solid var(--border);
@@ -105,65 +194,110 @@
     background: linear-gradient(135deg, #ffffff 0%, #f9f6ee 100%);
     margin-bottom: 20px;
   }
-  .hero-left h1 { margin: 0 0 6px; font-size: 1.45rem; }
+  body.theme-mc .hero-banner {
+    background: #f5f5f0;
+  }
+  .hero-left { flex: 1; min-width: 260px; }
+  .hero-left h1 { margin: 0 0 6px; font-size: 1.42rem; }
   .hero-left p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+  .trainer-row {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 10px;
+  }
+  .trainer-avatar-box {
+    width: 48px; height: 48px; border-radius: 10px;
+    border: 2px solid var(--border); background: #fff;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  body.theme-mc .trainer-avatar-box { border-radius: 3px; border: 2.5px solid #4a4a4a; }
   .trainer-chip {
-    display: inline-flex; align-items: center; gap: 8px;
+    display: inline-flex; align-items: center; gap: 6px;
     background: #fff; border: 1px solid var(--border);
-    padding: 6px 12px; border-radius: 999px;
-    font-weight: 700; font-size: 0.9rem; margin-bottom: 8px;
+    padding: 5px 12px; border-radius: 999px;
+    font-weight: 800; font-size: 0.9rem;
   }
-  .stats-mini {
-    display: flex; gap: 12px; flex-wrap: wrap;
+  body.theme-mc .trainer-chip { border-radius: 3px; border: 2px solid #5a5a5a; }
+
+  /* MC XP Bar */
+  .mc-xp-wrap {
+    margin-top: 10px; display: none;
   }
+  body.theme-mc .mc-xp-wrap { display: block; }
+  .mc-xp-label {
+    display: flex; justify-content: space-between; font-size: 0.8rem;
+    font-weight: 800; color: #2f5e16; margin-bottom: 4px;
+  }
+  .mc-xp-bar {
+    height: 12px; background: #2c332b; border: 2px solid #1c201b;
+    position: relative; overflow: hidden;
+  }
+  .mc-xp-fill {
+    height: 100%;
+    background: repeating-linear-gradient(90deg, #80e838 0 14px, #62c421 14px 16px);
+    transition: width .35s ease;
+  }
+
+  .stats-mini { display: flex; gap: 10px; flex-wrap: wrap; }
   .stat-box {
     background: #fff; border: 1px solid var(--border);
     border-radius: 14px; padding: 10px 14px; text-align: center;
-    min-width: 84px;
+    min-width: 86px;
   }
   .stat-box .num { font-size: 1.25rem; font-weight: 800; color: var(--ink); }
   .stat-box .lbl { font-size: 0.76rem; color: var(--muted); }
 
   .section-title {
-    font-size: 1.1rem; font-weight: 800; margin: 22px 0 12px;
+    font-size: 1.12rem; font-weight: 800; margin: 22px 0 12px;
     display: flex; align-items: center; gap: 8px;
   }
 
-  /* Island Grid */
+  /* Island / Biome Grid */
   .island-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 14px;
   }
   .island-card {
     background: var(--card); border: 2px solid var(--border);
-    border-radius: var(--radius); padding: 18px;
+    border-radius: var(--radius); padding: 16px;
     box-shadow: var(--shadow); cursor: pointer;
     position: relative; transition: transform .15s ease, border-color .15s ease;
     display: flex; flex-direction: column; justify-content: space-between;
+    overflow: hidden;
   }
   .island-card:hover:not(.locked) { transform: translateY(-3px); border-color: var(--ink); }
-  .island-card.locked {
-    background: #f1efe9; opacity: 0.78; cursor: not-allowed;
+  .island-card.locked { background: #eceae4; opacity: 0.8; cursor: not-allowed; }
+  .biome-banner {
+    width: 100%; height: 92px; border-radius: 10px; overflow: hidden;
+    margin-bottom: 10px; border: 2px solid rgba(0,0,0,0.12);
+    display: none;
   }
+  body.theme-mc .biome-banner { display: block; border-radius: 2px; border: 2.5px solid #4a4a4a; }
+  body.theme-mc .island-icon { display: none; }
   .island-icon { font-size: 2.2rem; margin-bottom: 6px; }
-  .island-name { font-size: 1.12rem; font-weight: 800; margin: 0; }
-  .island-sub { font-size: 0.85rem; color: var(--muted); margin: 4px 0 12px; }
+  .island-name { font-size: 1.1rem; font-weight: 800; margin: 0; }
+  .island-sub { font-size: 0.84rem; color: var(--muted); margin: 4px 0 12px; }
   .badge-dots { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   .b-dot {
-    width: 24px; height: 24px; border-radius: 50%;
+    width: 28px; height: 28px; border-radius: 50%;
     border: 2px solid #d8d3c8; background: #f6f4ef;
     display: inline-flex; align-items: center; justify-content: center;
     font-size: 0.72rem; font-weight: 800; color: #999;
   }
+  body.theme-mc .b-dot { border-radius: 3px; border: 2px solid #555; }
   .b-dot.bronze { background: #f4e2d5; border-color: var(--bronze); color: var(--bronze); }
   .b-dot.silver { background: #e8edf2; border-color: var(--silver); color: #566370; }
   .b-dot.gold { background: #fff3cc; border-color: var(--gold); color: #a67109; }
+  .b-dot.mc-iron { background: #e7ebee; border-color: #6b7680; color: #3f474f; }
+  .b-dot.mc-gold { background: #fff3bf; border-color: #c99212; color: #8c6205; }
+  .b-dot.mc-diamond { background: #d6f7fa; border-color: #19a8b8; color: #0b6e7a; }
   .b-dot.det { background: var(--detective-bg); border-color: var(--detective); color: var(--detective); }
+  .b-dot.mc-emerald { background: #d9f7e3; border-color: #1f9d55; color: #136e3a; }
+
   .lock-tag {
-    position: absolute; top: 12px; right: 12px;
+    position: absolute; top: 12px; right: 12px; z-index: 2;
     background: #2c3338; color: #fff; font-size: 0.74rem;
     padding: 3px 9px; border-radius: 999px; font-weight: 700;
   }
+  body.theme-mc .lock-tag { border-radius: 2px; border: 2px solid #000; }
 
   /* Gym Selector */
   .gym-grid {
@@ -197,6 +331,7 @@
     font-size: 0.74rem; padding: 2px 8px; border-radius: 999px;
     background: #f0ede6; color: var(--muted);
   }
+  body.theme-mc .star-btn .tag { border-radius: 2px; }
   .star-btn.cleared .tag { background: #e6f6ec; color: #247843; }
 
   /* Stacked Fractions */
@@ -231,14 +366,22 @@
     background: var(--gold-bg); color: #9c6b0e; border: 1px solid #f0d799;
     padding: 4px 12px; border-radius: 999px; font-weight: 800; font-size: 0.88rem;
   }
+  body.theme-mc .combo-pill { border-radius: 3px; border: 2px solid #8c6205; }
   .battle-stage {
     display: flex; align-items: center; justify-content: space-between;
     background: linear-gradient(180deg, #faf8f3 0%, #f1ede4 100%);
     border: 1px solid var(--border); border-radius: 16px;
     padding: 14px 20px; margin-bottom: 16px;
   }
+  body.theme-mc .battle-stage {
+    border: 3px solid #4a4a4a; border-radius: 4px;
+    background: linear-gradient(180deg, #b8e0fa 0 65%, #6aa84f 65% 76%, #8b5a2b 76% 100%);
+  }
+  body.theme-mc .battle-stage-title {
+    background: rgba(255,255,255,0.88); padding: 4px 12px; border: 2px solid #4a4a4a; border-radius: 3px;
+  }
   .fighter { display: flex; align-items: center; gap: 10px; }
-  .fighter svg { width: 64px; height: 64px; }
+  .fighter svg { width: 66px; height: 66px; }
   .fighter.shake { animation: shake .35s ease; }
   .fighter.hop { animation: hop .45s ease; }
   @keyframes shake {
@@ -257,11 +400,10 @@
     padding: 3px 10px; border-radius: 999px; background: #f2efe9; color: var(--muted);
     margin-bottom: 10px;
   }
+  body.theme-mc .q-tag { border-radius: 3px; border: 1.5px solid #888; }
   .q-tag.retry { background: #fff0e6; color: #c7511f; }
   .q-text { font-size: 1.22rem; font-weight: 700; margin: 0 0 12px; }
-  .q-svg-wrap {
-    display: flex; justify-content: center; margin: 12px 0;
-  }
+  .q-svg-wrap { display: flex; justify-content: center; margin: 12px 0; }
   .q-svg-wrap svg { max-width: 100%; height: auto; }
 
   .options-grid {
@@ -285,15 +427,15 @@
     gap: 12px; padding: 14px; background: #faf8f4; border-radius: 14px;
     border: 1.5px dashed #cfc9bc;
   }
+  body.theme-mc .manual-box { border-radius: 4px; border: 2.5px dashed #666; background: #efeee9; }
   .manual-input {
     width: 78px; padding: 10px; font-size: 1.2rem; font-weight: 800;
     text-align: center; border: 2px solid #cfc9bc; border-radius: 10px;
     background: #fff; color: var(--ink);
   }
+  body.theme-mc .manual-input { border-radius: 3px; border: 2.5px solid #4a4a4a; }
   .manual-input:focus { outline: none; border-color: var(--ink); }
-  .frac-input-stack {
-    display: inline-flex; flex-direction: column; align-items: center; gap: 4px;
-  }
+  .frac-input-stack { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
   .frac-bar { width: 84px; height: 3px; background: var(--ink); border-radius: 2px; }
   .submit-btn {
     background: var(--ink); color: #fff; padding: 12px 24px;
@@ -304,6 +446,7 @@
     margin-top: 14px; padding: 14px 16px; border-radius: 14px;
     font-size: 0.96rem; display: none;
   }
+  body.theme-mc .feedback-box { border-radius: 4px; }
   .feedback-box.show { display: block; }
   .feedback-box.ok { background: var(--grass-bg); border: 1.5px solid #9fd4b0; color: #1d5e35; }
   .feedback-box.err { background: #fdf0ef; border: 1.5px solid #ebb0ad; color: #8c2424; }
@@ -321,6 +464,7 @@
     background: var(--detective); color: #fff; font-weight: 800;
     font-size: 0.82rem; padding: 4px 9px; border-radius: 8px; flex-shrink: 0;
   }
+  body.theme-mc .step-num { border-radius: 2px; }
   .no-bug-btn {
     width: 100%; padding: 12px; border-radius: 12px;
     background: #eef8f1; border: 2px solid #9fd4b0; color: #1d5e35;
@@ -347,9 +491,10 @@
     width: 34px; height: 34px; border-radius: 50%;
     background: #f2efe9; font-weight: 800; font-size: 1rem;
   }
+  body.theme-mc .modal-close { border-radius: 3px; border: 2px solid #4a4a4a; }
   .field { margin-bottom: 12px; }
   .field label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 5px; }
-  .field input, .field textarea {
+  .field input {
     width: 100%; padding: 10px 12px; border-radius: 10px;
     border: 1.5px solid #d5cfc3; font-size: 0.96rem; font-family: inherit;
   }
@@ -373,6 +518,15 @@
     25% { transform: rotate(-22deg); }
     75% { transform: rotate(22deg); }
   }
+  .mine-anim {
+    width: 110px; height: 110px; margin: 16px auto;
+    animation: mineHit 0.55s ease-in-out 3;
+  }
+  @keyframes mineHit {
+    0%,100% { transform: scale(1) rotate(0deg); }
+    40% { transform: scale(1.12) rotate(-14deg); }
+    70% { transform: scale(0.95) rotate(8deg); }
+  }
   .evo-glow {
     width: 130px; height: 130px; margin: 14px auto; border-radius: 50%;
     background: radial-gradient(circle, #fff3b0 0%, rgba(255,243,176,0) 70%);
@@ -388,7 +542,12 @@
     background: linear-gradient(180deg, #fffdf7 0%, #fcf6e6 100%);
     padding: 18px; margin: 12px 0;
   }
+  body.theme-mc .cert-card {
+    border: 4px solid #3d6e22; border-radius: 4px;
+    background: linear-gradient(180deg, #f3fae9 0%, #e4f5d3 100%);
+  }
   .cert-title { font-size: 1.2rem; font-weight: 900; color: #9c6b0e; margin: 0 0 6px; }
+  body.theme-mc .cert-title { color: #2d5c16; }
 
   /* Dex Grid */
   .dex-grid {
@@ -399,6 +558,7 @@
     border: 1.5px solid var(--border); border-radius: 14px;
     padding: 14px; text-align: center; background: #fff;
   }
+  body.theme-mc .dex-card { border: 2.5px solid #555; border-radius: 4px; }
   .dex-card.unowned { opacity: 0.48; filter: grayscale(1); }
   .dex-card svg { width: 72px; height: 72px; }
 
@@ -411,7 +571,7 @@
 
   .hidden { display: none !important; }
   @media (max-width: 600px) {
-    .hero-left h1 { font-size: 1.25rem; }
+    .hero-left h1 { font-size: 1.22rem; }
     .q-text { font-size: 1.08rem; }
   }
 </style>
@@ -420,13 +580,14 @@
 
 <header class="topbar">
   <div class="brand" onclick="showView('home')">
-    <span class="brand-ball"></span>
-    <span>五年級數學道館聯盟</span>
+    <span class="brand-icon" id="brand-icon"></span>
+    <span id="brand-title">五年級數學道館聯盟</span>
   </div>
   <div class="nav-actions">
+    <button id="btn-theme" class="pill-btn theme-switch-btn" onclick="toggleTheme()">⛏️ 切換麥塊風格</button>
     <button id="btn-sync" class="pill-btn sync-ok" onclick="manualCloudSync()" title="同步雲端存檔">☁️ 準備就緒</button>
     <button class="pill-btn" onclick="openLoginModal()">👤 <span id="nav-trainer">未登入</span></button>
-    <button class="pill-btn" onclick="showView('dex')">🏆 徽章圖鑑</button>
+    <button class="pill-btn" onclick="showView('dex')" id="btn-dex-nav">🏆 徽章圖鑑</button>
     <button class="pill-btn" id="btn-sound" onclick="toggleSound()">🔊 音效</button>
     <button class="pill-btn" onclick="openParentModal()">⚙️ 家長專區</button>
   </div>
@@ -437,18 +598,30 @@
   <section id="view-home">
     <div class="card hero-banner">
       <div class="hero-left">
-        <div class="trainer-chip">🎒 訓練家：<span id="home-trainer-name">尚未設定</span></div>
-        <h1>選擇挑戰島嶼，收集全部道館徽章！</h1>
-        <p>每座島嶼都有「三星階梯特訓」與「精靈偵探找碴關」，集滿單島 3 枚金徽章即可解鎖傳說神獸。</p>
+        <div class="trainer-row">
+          <div class="trainer-avatar-box" id="hero-avatar"></div>
+          <div>
+            <div class="trainer-chip"><span id="hero-role-label">🎒 訓練家</span>：<span id="home-trainer-name">尚未設定</span></div>
+          </div>
+        </div>
+        <h1 id="hero-heading">選擇挑戰島嶼，收集全部道館徽章！</h1>
+        <p id="hero-sub">每座島嶼都有「三星階梯特訓」與「精靈偵探找碴關」，集滿單島 3 枚金徽章即可解鎖傳說神獸。</p>
+        <div class="mc-xp-wrap">
+          <div class="mc-xp-label">
+            <span>⚔️ 冒險家經驗條（收集礦物徽章升級！）</span>
+            <span id="mc-xp-txt">Lv.1</span>
+          </div>
+          <div class="mc-xp-bar"><div class="mc-xp-fill" id="mc-xp-fill" style="width:10%"></div></div>
+        </div>
       </div>
       <div class="stats-mini">
-        <div class="stat-box"><div class="num" id="st-badges">0</div><div class="lbl">獲得徽章</div></div>
+        <div class="stat-box"><div class="num" id="st-badges">0</div><div class="lbl" id="lbl-badges">獲得徽章</div></div>
         <div class="stat-box"><div class="num" id="st-answered">0</div><div class="lbl">累計答題</div></div>
         <div class="stat-box"><div class="num" id="st-acc">0%</div><div class="lbl">總正確率</div></div>
       </div>
     </div>
 
-    <div class="section-title">🗺️ 數學道館地圖</div>
+    <div class="section-title" id="map-section-title">🗺️ 數學道館地圖</div>
     <div class="island-grid" id="island-grid"></div>
   </section>
 
@@ -462,7 +635,7 @@
   <!-- BATTLE VIEW -->
   <section id="view-battle" class="hidden">
     <div class="battle-header">
-      <button class="pill-btn" onclick="exitBattle()">← 退出道館</button>
+      <button class="pill-btn" onclick="exitBattle()">← 退出特訓</button>
       <div class="progress-wrap"><div class="progress-fill" id="battle-prog" style="width:0%"></div></div>
       <span id="battle-step-txt" style="font-weight:800;font-size:0.9rem;">1 / 5</span>
       <span class="combo-pill" id="battle-combo">🔥 Combo 0</span>
@@ -470,7 +643,7 @@
 
     <div class="battle-stage">
       <div class="fighter" id="fighter-player"></div>
-      <div style="text-align:center;">
+      <div class="battle-stage-title" style="text-align:center;">
         <div id="battle-title" style="font-weight:800;font-size:0.95rem;"></div>
         <div id="battle-sub" style="font-size:0.8rem;color:var(--muted);"></div>
       </div>
@@ -493,12 +666,12 @@
   <section id="view-dex" class="hidden">
     <button class="pill-btn" onclick="showView('home')" style="margin-bottom:12px;">← 返回地圖總覽</button>
     <div class="card" style="margin-bottom:16px;">
-      <h2 style="margin:0 0 6px;">🏆 徽章收藏牆</h2>
-      <p style="margin:0 0 14px;color:var(--muted);font-size:0.9rem;">每個道館依難度分為 銅(★) → 銀(★★) → 金(★★★)，加上每座島的「金眼偵探徽章」。</p>
+      <h2 style="margin:0 0 6px;" id="dex-wall-title">🏆 徽章收藏牆</h2>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:0.9rem;" id="dex-wall-sub"></p>
       <div id="badge-wall"></div>
     </div>
     <div class="card">
-      <h2 style="margin:0 0 6px;">📖 精靈圖鑑（點擊已解鎖精靈可重播動畫）</h2>
+      <h2 style="margin:0 0 6px;" id="dex-grid-title">📖 精靈圖鑑（點擊已解鎖角色可重播動畫）</h2>
       <div class="dex-grid" id="dex-grid"></div>
     </div>
   </section>
@@ -508,10 +681,10 @@
 <div class="modal-backdrop" id="modal-login">
   <div class="modal">
     <button class="modal-close" onclick="closeModal('modal-login')">✕</button>
-    <h2>🎒 訓練家報到（跨電腦雲端存檔）</h2>
-    <p style="font-size:0.9rem;color:var(--muted);margin-top:0;">輸入小名和 4 位數秘密代號，換別台電腦輸入同一組就會自動把徽章和精靈圖鑑同步回來！</p>
+    <h2>🎒 冒險者報到（跨電腦雲端存檔）</h2>
+    <p style="font-size:0.9rem;color:var(--muted);margin-top:0;">輸入小名和 4 位數秘密代號，換別台電腦輸入同一組就會自動把徽章、礦物與圖鑑進度同步回來！</p>
     <div class="field">
-      <label>訓練家小名（例如：小智、阿寶）</label>
+      <label>小名（例如：小智、阿寶）</label>
       <input type="text" id="login-name" placeholder="請輸入小名" maxlength="12">
     </div>
     <div class="field">
@@ -532,8 +705,8 @@
     <div class="card" style="background:#faf8f4;box-shadow:none;margin-bottom:14px;padding:14px;">
       <div style="font-weight:800;margin-bottom:8px;">🔓 關卡控制與動畫預覽</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="pill-btn primary" id="btn-toggle-cube" onclick="toggleCubeIsland()">解鎖「方塊雪山」</button>
-        <button class="pill-btn" onclick="previewCelebration()">🎉 預覽破關慶祝動畫</button>
+        <button class="pill-btn primary" id="btn-toggle-cube" onclick="toggleCubeIsland()">解鎖第四單元</button>
+        <button class="pill-btn" onclick="previewCelebration()">🎉 預覽目前主題破關動畫</button>
       </div>
     </div>
 
@@ -575,7 +748,7 @@
 const DEFAULT_CLOUD_URL = "https://script.google.com/macros/s/AKfycbxt86jrt7nurMDavItVwuoRxKZuyYRqVPxkBAIfwBI9Z5SFIiuZ-zEyDdL81-NiKrfeVA/exec";
 const DEFAULT_SECRET_TOKEN = "MATH_GYM_2026";
 
-// ================= AUDIO (8-BIT WEB AUDIO) =================
+// ================= AUDIO (8-BIT & MINECRAFT XP SFX) =================
 let soundOn = true;
 let audioCtx = null;
 let audioUnlocked = false;
@@ -635,16 +808,33 @@ function playTone(freq, dur, type = "square", delay = 0, vol = 0.12) {
   } catch(e) {}
 }
 function sfxCorrect(combo) {
-  const base = 523 + Math.min(combo, 6) * 40;
-  playTone(base, 0.1, "square", 0);
-  playTone(base * 1.25, 0.16, "square", 0.09);
+  if (currentTheme === "mc") {
+    // Crisp MC XP orb ding!
+    const f = 880 + Math.min(combo, 6) * 65;
+    playTone(f, 0.09, "triangle", 0, 0.14);
+    playTone(f * 1.33, 0.16, "triangle", 0.07, 0.14);
+  } else {
+    const base = 523 + Math.min(combo, 6) * 40;
+    playTone(base, 0.1, "square", 0);
+    playTone(base * 1.25, 0.16, "square", 0.09);
+  }
 }
 function sfxWrong() {
-  playTone(220, 0.14, "sawtooth", 0);
-  playTone(170, 0.22, "sawtooth", 0.12);
+  playTone(210, 0.14, "sawtooth", 0);
+  playTone(155, 0.22, "sawtooth", 0.12);
+}
+function sfxMineHit() {
+  playTone(180, 0.06, "square", 0, 0.12);
+  playTone(260, 0.06, "square", 0.25, 0.12);
+  playTone(320, 0.08, "square", 0.5, 0.12);
 }
 function sfxFanfare() {
-  [523, 659, 784, 1046].forEach((f, i) => playTone(f, i===3?0.35:0.12, "square", i*0.11));
+  if (currentTheme === "mc") {
+    // MC Level-Up chime!
+    [587, 740, 880, 1175].forEach((f, i) => playTone(f, i===3?0.42:0.13, "triangle", i*0.1, 0.15));
+  } else {
+    [523, 659, 784, 1046].forEach((f, i) => playTone(f, i===3?0.35:0.12, "square", i*0.11));
+  }
 }
 function toggleSound() {
   soundOn = !soundOn;
@@ -655,89 +845,144 @@ function toggleSound() {
   }
 }
 
-// ================= CUTE ORIGINAL SVG CREATURES =================
-const CREATURES = {
-  fire: {
-    name: "炎尾狐", type: "火系夥伴",
-    svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="28" fill="#ff8a5b"/><polygon points="28,36 22,12 44,28" fill="#e85d3f"/><polygon points="72,36 78,12 56,28" fill="#e85d3f"/><ellipse cx="50" cy="64" rx="16" ry="12" fill="#fff2e2"/><circle cx="39" cy="49" r="4.5" fill="#2c3338"/><circle cx="61" cy="49" r="4.5" fill="#2c3338"/><circle cx="40.5" cy="47.5" r="1.5" fill="#fff"/><circle cx="62.5" cy="47.5" r="1.5" fill="#fff"/><path d="M46,58 Q50,62 54,58" stroke="#2c3338" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M76,68 Q94,52 84,34 Q78,44 72,54" fill="#ffbe3b" stroke="#e85d3f" stroke-width="2"/></svg>`
-  },
-  water: {
-    name: "泡泡龜", type: "水系夥伴",
-    svg: `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="58" rx="30" ry="24" fill="#5ab2e6"/><ellipse cx="50" cy="66" rx="22" ry="14" fill="#dff2fc"/><circle cx="38" cy="50" r="4.5" fill="#2c3338"/><circle cx="62" cy="50" r="4.5" fill="#2c3338"/><circle cx="39.5" cy="48.5" r="1.5" fill="#fff"/><circle cx="63.5" cy="48.5" r="1.5" fill="#fff"/><path d="M45,58 Q50,63 55,58" stroke="#2c3338" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="24" cy="28" r="7" fill="#a8ddf8" opacity="0.8"/><circle cx="78" cy="24" r="5" fill="#a8ddf8" opacity="0.8"/></svg>`
-  },
-  grass: {
-    name: "葉耳兔", type: "草系夥伴",
-    svg: `<svg viewBox="0 0 100 100"><ellipse cx="36" cy="24" rx="9" ry="20" transform="rotate(-15 36 24)" fill="#58b970"/><ellipse cx="64" cy="24" rx="9" ry="20" transform="rotate(15 64 24)" fill="#58b970"/><circle cx="50" cy="58" r="27" fill="#88d498"/><ellipse cx="50" cy="66" rx="15" ry="11" fill="#f3fbf4"/><circle cx="39" cy="53" r="4.5" fill="#2c3338"/><circle cx="61" cy="53" r="4.5" fill="#2c3338"/><circle cx="40.5" cy="51.5" r="1.5" fill="#fff"/><circle cx="62.5" cy="51.5" r="1.5" fill="#fff"/><path d="M46,61 Q50,65 54,61" stroke="#2c3338" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`
-  },
-  detective: {
-    name: "搗蛋幽靈貓", type: "找碴魔王",
-    svg: `<svg viewBox="0 0 100 100"><path d="M24,62 C24,30 76,30 76,62 L76,82 L64,74 L50,82 L36,74 L24,82 Z" fill="#8e72cf"/><polygon points="28,38 24,18 42,30" fill="#7c5cbf"/><polygon points="72,38 76,18 58,30" fill="#7c5cbf"/><circle cx="40" cy="52" r="5" fill="#ffe066"/><circle cx="60" cy="52" r="5" fill="#ffe066"/><circle cx="40" cy="52" r="2.2" fill="#2c3338"/><circle cx="60" cy="52" r="2.2" fill="#2c3338"/><path d="M44,64 Q50,60 56,64" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`
-  },
-  leg_fraction: {
-    name: "熔岩鳳凰", type: "分數火山島傳說神獸",
-    svg: `<svg viewBox="0 0 100 100"><path d="M12,50 Q30,20 50,42 Q70,20 88,50 Q70,62 50,56 Q30,62 12,50 Z" fill="#f26b3a"/><circle cx="50" cy="48" r="18" fill="#ffb830"/><polygon points="50,14 43,32 57,32" fill="#ffe066"/><circle cx="44" cy="45" r="3.5" fill="#2c3338"/><circle cx="56" cy="45" r="3.5" fill="#2c3338"/><polygon points="47,51 53,51 50,57" fill="#d64545"/></svg>`
-  },
-  leg_geometry: {
-    name: "翡翠巨龍", type: "幾何遺跡傳說神獸",
-    svg: `<svg viewBox="0 0 100 100"><polygon points="50,14 82,42 70,84 30,84 18,42" fill="#2fa37c"/><polygon points="50,24 72,44 63,76 37,76 28,44" fill="#7ae0b8"/><circle cx="40" cy="48" r="4.5" fill="#2c3338"/><circle cx="60" cy="48" r="4.5" fill="#2c3338"/><polygon points="50,54 44,62 56,62" fill="#fff"/></svg>`
-  },
-  leg_time: {
-    name: "星辰時鐘梟", type: "時光海灣傳說神獸",
-    svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="30" fill="#3a6ea5"/><circle cx="50" cy="54" r="22" fill="#eef6fc"/><line x1="50" y1="54" x2="50" y2="38" stroke="#2c3338" stroke-width="3" stroke-linecap="round"/><line x1="50" y1="54" x2="62" y2="54" stroke="#d99b26" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="54" r="3.5" fill="#2c3338"/><polygon points="32,26 24,14 42,22" fill="#d99b26"/><polygon points="68,26 76,14 58,22" fill="#d99b26"/></svg>`
-  },
-  leg_cube: {
-    name: "冰晶聖鹿", type: "方塊雪山傳說神獸",
-    svg: `<svg viewBox="0 0 100 100"><polygon points="50,16 78,34 78,66 50,84 22,66 22,34" fill="#7bc8f6"/><polygon points="50,16 78,34 50,50 22,34" fill="#c7ebff"/><polygon points="50,50 78,34 78,66 50,84" fill="#4aa3df"/><circle cx="40" cy="48" r="4" fill="#2c3338"/><circle cx="60" cy="48" r="4" fill="#2c3338"/><path d="M46,58 Q50,62 54,58" stroke="#2c3338" stroke-width="2.5" fill="none"/></svg>`
-  }
+// ================= DUAL-THEME VISUAL ASSETS (SVG) =================
+const MC_GRASS_BLOCK = `<svg viewBox="0 0 32 32" width="28" height="28"><rect x="2" y="2" width="28" height="28" fill="#8b5a2b" stroke="#2c2218" stroke-width="2"/><rect x="3" y="3" width="26" height="9" fill="#5da636"/><rect x="7" y="12" width="5" height="3" fill="#5da636"/><rect x="19" y="12" width="6" height="4" fill="#5da636"/><rect x="6" y="18" width="4" height="4" fill="#6e4420"/><rect x="20" y="21" width="5" height="4" fill="#6e4420"/></svg>`;
+const MC_STEVE_HEAD = `<svg viewBox="0 0 32 32" width="38" height="38"><rect x="2" y="2" width="28" height="28" fill="#d9a57e" stroke="#2c2218" stroke-width="2"/><rect x="3" y="3" width="26" height="7" fill="#4b321e"/><rect x="3" y="10" width="4" height="4" fill="#4b321e"/><rect x="25" y="10" width="4" height="4" fill="#4b321e"/><rect x="7" y="14" width="4" height="3" fill="#fff"/><rect x="11" y="14" width="3" height="3" fill="#3a4d8f"/><rect x="21" y="14" width="4" height="3" fill="#fff"/><rect x="18" y="14" width="3" height="3" fill="#3a4d8f"/><rect x="13" y="18" width="6" height="3" fill="#a87654"/><rect x="10" y="22" width="12" height="4" fill="#5c3a21"/></svg>`;
+const MC_DIAMOND_ORE = `<svg viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" fill="#8b8f94" stroke="#2b2d30" stroke-width="5"/><rect x="16" y="16" width="68" height="12" fill="#9ea3a8"/><rect x="24" y="28" width="14" height="12" fill="#4be3f0"/><rect x="56" y="24" width="16" height="14" fill="#4be3f0"/><rect x="38" y="54" width="18" height="14" fill="#4be3f0"/><rect x="64" y="62" width="12" height="12" fill="#4be3f0"/><rect x="22" y="64" width="10" height="10" fill="#6c7075"/><path d="M22,22 L78,78 M78,22 L22,78" stroke="#222" stroke-width="4" stroke-dasharray="8,6" opacity="0.55"/></svg>`;
+
+// Pixel Biome Banners for Minecraft Mode
+const MC_BIOME_SVG = {
+  fraction: `<svg viewBox="0 0 260 92" preserveAspectRatio="xMidYMid slice"><rect width="260" height="92" fill="#4a1c17"/><rect y="64" width="260" height="28" fill="#f26b1d"/><rect x="18" y="70" width="40" height="10" fill="#ffb830"/><rect x="120" y="72" width="55" height="10" fill="#ffb830"/><rect x="0" y="0" width="52" height="64" fill="#6b2b23"/><rect x="200" y="0" width="60" height="64" fill="#6b2b23"/><rect x="92" y="18" width="36" height="36" fill="#2b1715" stroke="#ff7722" stroke-width="3"/><rect x="100" y="28" width="7" height="7" fill="#ffe066"/><rect x="114" y="28" width="7" height="7" fill="#ffe066"/></svg>`,
+  geometry: `<svg viewBox="0 0 260 92" preserveAspectRatio="xMidYMid slice"><rect width="260" height="92" fill="#8fd3a8"/><rect y="66" width="260" height="26" fill="#4c9a2a"/><rect x="75" y="20" width="110" height="52" fill="#8b948c" stroke="#4a524b" stroke-width="3"/><rect x="108" y="38" width="44" height="34" fill="#3a403b"/><rect x="82" y="26" width="16" height="14" fill="#5da636"/><rect x="160" y="32" width="18" height="18" fill="#5da636"/><rect x="15" y="12" width="34" height="56" fill="#6e4826"/><rect x="4" y="4" width="56" height="26" fill="#3e8226"/></svg>`,
+  time: `<svg viewBox="0 0 260 92" preserveAspectRatio="xMidYMid slice"><rect width="260" height="92" fill="#2e88b5"/><rect y="68" width="260" height="24" fill="#d8c38c"/><polygon points="55,68 130,18 205,68" fill="#4ba8a0" stroke="#246661" stroke-width="3"/><rect x="114" y="46" width="32" height="22" fill="#1e4f59"/><rect x="122" y="28" width="16" height="10" fill="#b7f4e8"/><circle cx="38" cy="24" r="6" fill="#9de3f7" opacity="0.6"/><circle cx="220" cy="30" r="8" fill="#9de3f7" opacity="0.6"/></svg>`,
+  cube: `<svg viewBox="0 0 260 92" preserveAspectRatio="xMidYMid slice"><rect width="260" height="92" fill="#c7e4f7"/><rect y="66" width="260" height="26" fill="#f0f8ff"/><rect x="34" y="24" width="28" height="44" fill="#7bc8f6" stroke="#3f8ec4" stroke-width="2"/><rect x="86" y="10" width="34" height="58" fill="#9ad8fa" stroke="#3f8ec4" stroke-width="2"/><rect x="168" y="18" width="42" height="50" fill="#7bc8f6" stroke="#3f8ec4" stroke-width="2"/><rect x="180" y="30" width="18" height="16" fill="#d9f2ff"/></svg>`
 };
 
-// ================= ISLANDS METADATA =================
+const CREATURES_POKE = {
+  fire: { name: "炎尾狐", type: "火系夥伴", svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="28" fill="#ff8a5b"/><polygon points="28,36 22,12 44,28" fill="#e85d3f"/><polygon points="72,36 78,12 56,28" fill="#e85d3f"/><ellipse cx="50" cy="64" rx="16" ry="12" fill="#fff2e2"/><circle cx="39" cy="49" r="4.5" fill="#2c3338"/><circle cx="61" cy="49" r="4.5" fill="#2c3338"/><circle cx="40.5" cy="47.5" r="1.5" fill="#fff"/><circle cx="62.5" cy="47.5" r="1.5" fill="#fff"/><path d="M46,58 Q50,62 54,58" stroke="#2c3338" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M76,68 Q94,52 84,34 Q78,44 72,54" fill="#ffbe3b" stroke="#e85d3f" stroke-width="2"/></svg>` },
+  water: { name: "泡泡龜", type: "水系夥伴", svg: `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="58" rx="30" ry="24" fill="#5ab2e6"/><ellipse cx="50" cy="66" rx="22" ry="14" fill="#dff2fc"/><circle cx="38" cy="50" r="4.5" fill="#2c3338"/><circle cx="62" cy="50" r="4.5" fill="#2c3338"/><circle cx="39.5" cy="48.5" r="1.5" fill="#fff"/><circle cx="63.5" cy="48.5" r="1.5" fill="#fff"/><path d="M45,58 Q50,63 55,58" stroke="#2c3338" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="24" cy="28" r="7" fill="#a8ddf8" opacity="0.8"/><circle cx="78" cy="24" r="5" fill="#a8ddf8" opacity="0.8"/></svg>` },
+  grass: { name: "葉耳兔", type: "草系夥伴", svg: `<svg viewBox="0 0 100 100"><ellipse cx="36" cy="24" rx="9" ry="20" transform="rotate(-15 36 24)" fill="#58b970"/><ellipse cx="64" cy="24" rx="9" ry="20" transform="rotate(15 64 24)" fill="#58b970"/><circle cx="50" cy="58" r="27" fill="#88d498"/><ellipse cx="50" cy="66" rx="15" ry="11" fill="#f3fbf4"/><circle cx="39" cy="53" r="4.5" fill="#2c3338"/><circle cx="61" cy="53" r="4.5" fill="#2c3338"/><circle cx="40.5" cy="51.5" r="1.5" fill="#fff"/><circle cx="62.5" cy="51.5" r="1.5" fill="#fff"/><path d="M46,61 Q50,65 54,61" stroke="#2c3338" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>` },
+  detective: { name: "搗蛋幽靈貓", type: "找碴魔王", svg: `<svg viewBox="0 0 100 100"><path d="M24,62 C24,30 76,30 76,62 L76,82 L64,74 L50,82 L36,74 L24,82 Z" fill="#8e72cf"/><polygon points="28,38 24,18 42,30" fill="#7c5cbf"/><polygon points="72,38 76,18 58,30" fill="#7c5cbf"/><circle cx="40" cy="52" r="5" fill="#ffe066"/><circle cx="60" cy="52" r="5" fill="#ffe066"/><circle cx="40" cy="52" r="2.2" fill="#2c3338"/><circle cx="60" cy="52" r="2.2" fill="#2c3338"/><path d="M44,64 Q50,60 56,64" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>` },
+  leg_fraction: { name: "熔岩鳳凰", type: "分數火山島傳說神獸", svg: `<svg viewBox="0 0 100 100"><path d="M12,50 Q30,20 50,42 Q70,20 88,50 Q70,62 50,56 Q30,62 12,50 Z" fill="#f26b3a"/><circle cx="50" cy="48" r="18" fill="#ffb830"/><polygon points="50,14 43,32 57,32" fill="#ffe066"/><circle cx="44" cy="45" r="3.5" fill="#2c3338"/><circle cx="56" cy="45" r="3.5" fill="#2c3338"/><polygon points="47,51 53,51 50,57" fill="#d64545"/></svg>` },
+  leg_geometry: { name: "翡翠巨龍", type: "幾何遺跡傳說神獸", svg: `<svg viewBox="0 0 100 100"><polygon points="50,14 82,42 70,84 30,84 18,42" fill="#2fa37c"/><polygon points="50,24 72,44 63,76 37,76 28,44" fill="#7ae0b8"/><circle cx="40" cy="48" r="4.5" fill="#2c3338"/><circle cx="60" cy="48" r="4.5" fill="#2c3338"/><polygon points="50,54 44,62 56,62" fill="#fff"/></svg>` },
+  leg_time: { name: "星辰時鐘梟", type: "時光海灣傳說神獸", svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="30" fill="#3a6ea5"/><circle cx="50" cy="54" r="22" fill="#eef6fc"/><line x1="50" y1="54" x2="50" y2="38" stroke="#2c3338" stroke-width="3" stroke-linecap="round"/><line x1="50" y1="54" x2="62" y2="54" stroke="#d99b26" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="54" r="3.5" fill="#2c3338"/><polygon points="32,26 24,14 42,22" fill="#d99b26"/><polygon points="68,26 76,14 58,22" fill="#d99b26"/></svg>` },
+  leg_cube: { name: "冰晶聖鹿", type: "方塊雪山傳說神獸", svg: `<svg viewBox="0 0 100 100"><polygon points="50,16 78,34 78,66 50,84 22,66 22,34" fill="#7bc8f6"/><polygon points="50,16 78,34 50,50 22,34" fill="#c7ebff"/><polygon points="50,50 78,34 78,66 50,84" fill="#4aa3df"/><circle cx="40" cy="48" r="4" fill="#2c3338"/><circle cx="60" cy="48" r="4" fill="#2c3338"/><path d="M46,58 Q50,62 54,58" stroke="#2c3338" stroke-width="2.5" fill="none"/></svg>` }
+};
+
+const CREATURES_MC = {
+  fire: { name: "熔岩小史萊姆", type: "地獄夥伴", svg: `<svg viewBox="0 0 100 100"><rect x="18" y="22" width="64" height="60" fill="#4a1d17" stroke="#22100d" stroke-width="4"/><rect x="18" y="42" width="64" height="8" fill="#f26b1d"/><rect x="18" y="58" width="64" height="8" fill="#ffb830"/><rect x="28" y="34" width="12" height="10" fill="#ffe066"/><rect x="60" y="34" width="12" height="10" fill="#ffe066"/></svg>` },
+  water: { name: "海洋方塊龜", type: "深海夥伴", svg: `<svg viewBox="0 0 100 100"><rect x="20" y="34" width="60" height="40" fill="#3a9d5d" stroke="#1f4d2e" stroke-width="4"/><rect x="30" y="42" width="40" height="24" fill="#5cc27e"/><rect x="34" y="18" width="32" height="20" fill="#7fd696" stroke="#1f4d2e" stroke-width="3"/><rect x="40" y="24" width="6" height="6" fill="#23272a"/><rect x="54" y="24" width="6" height="6" fill="#23272a"/><rect x="12" y="44" width="10" height="18" fill="#7fd696" stroke="#1f4d2e" stroke-width="3"/><rect x="78" y="44" width="10" height="18" fill="#7fd696" stroke="#1f4d2e" stroke-width="3"/></svg>` },
+  grass: { name: "叢林方塊兔", type: "叢林夥伴", svg: `<svg viewBox="0 0 100 100"><rect x="28" y="10" width="14" height="28" fill="#88c96b" stroke="#2d4d1e" stroke-width="3"/><rect x="58" y="10" width="14" height="28" fill="#88c96b" stroke="#2d4d1e" stroke-width="3"/><rect x="22" y="36" width="56" height="48" fill="#a2de86" stroke="#2d4d1e" stroke-width="4"/><rect x="34" y="50" width="9" height="9" fill="#23272a"/><rect x="57" y="50" width="9" height="9" fill="#23272a"/><rect x="45" y="62" width="10" height="8" fill="#e87a7a"/></svg>` },
+  detective: { name: "紅石苦力怕", type: "陷阱拆除目標", svg: `<svg viewBox="0 0 100 100"><rect x="20" y="16" width="60" height="68" fill="#52b848" stroke="#204a1c" stroke-width="4"/><rect x="30" y="30" width="14" height="14" fill="#1b1e1b"/><rect x="56" y="30" width="14" height="14" fill="#1b1e1b"/><rect x="44" y="44" width="12" height="14" fill="#1b1e1b"/><rect x="34" y="52" width="10" height="20" fill="#1b1e1b"/><rect x="56" y="52" width="10" height="20" fill="#1b1e1b"/><rect x="44" y="58" width="12" height="6" fill="#d64545"/></svg>` },
+  leg_fraction: { name: "烈焰獄王", type: "地獄岩漿礦坑 Boss", svg: `<svg viewBox="0 0 100 100"><rect x="30" y="20" width="40" height="40" fill="#f5a623" stroke="#6e3509" stroke-width="4"/><rect x="38" y="34" width="8" height="8" fill="#fff"/><rect x="54" y="34" width="8" height="8" fill="#fff"/><rect x="14" y="28" width="10" height="46" fill="#ffbe3b" stroke="#6e3509" stroke-width="3"/><rect x="76" y="28" width="10" height="46" fill="#ffbe3b" stroke="#6e3509" stroke-width="3"/><rect x="42" y="66" width="16" height="20" fill="#e85d3f"/></svg>` },
+  leg_geometry: { name: "叢林鐵巨人", type: "叢林神殿 Boss", svg: `<svg viewBox="0 0 100 100"><rect x="24" y="14" width="52" height="58" fill="#d9dcd6" stroke="#4a4e4a" stroke-width="4"/><rect x="34" y="30" width="10" height="8" fill="#c93636"/><rect x="56" y="30" width="10" height="8" fill="#c93636"/><rect x="45" y="38" width="10" height="22" fill="#b7bbb4" stroke="#4a4e4a" stroke-width="2"/><rect x="24" y="14" width="22" height="12" fill="#5da636"/><rect x="64" y="52" width="12" height="20" fill="#5da636"/></svg>` },
+  leg_time: { name: "深海守衛者", type: "海底遺跡 Boss", svg: `<svg viewBox="0 0 100 100"><rect x="22" y="22" width="56" height="56" fill="#46a39c" stroke="#1e4f4b" stroke-width="4"/><rect x="34" y="38" width="32" height="24" fill="#e8f5f3" stroke="#1e4f4b" stroke-width="3"/><rect x="44" y="44" width="12" height="12" fill="#d9532f"/><polygon points="50,6 42,22 58,22" fill="#f09248"/><polygon points="50,94 42,78 58,78" fill="#f09248"/><polygon points="6,50 22,42 22,58" fill="#f09248"/><polygon points="94,50 78,42 78,58" fill="#f09248"/></svg>` },
+  leg_cube: { name: "終界冰龍", type: "雪原冰刺 Boss", svg: `<svg viewBox="0 0 100 100"><rect x="20" y="24" width="60" height="54" fill="#2c2b38" stroke="#121117" stroke-width="4"/><rect x="28" y="12" width="12" height="14" fill="#7bc8f6"/><rect x="60" y="12" width="12" height="14" fill="#7bc8f6"/><rect x="30" y="42" width="14" height="10" fill="#c77dff"/><rect x="56" y="42" width="14" height="10" fill="#c77dff"/><rect x="36" y="60" width="28" height="12" fill="#444254"/></svg>` }
+};
+
+function getCreature(k) {
+  return (currentTheme === "mc" ? CREATURES_MC[k] : CREATURES_POKE[k]) || CREATURES_POKE.fire;
+}
+
+// ================= ISLANDS / BIOMES METADATA =================
 const ISLANDS = [
   {
-    id: "fraction", name: "分數火山島", icon: "🌋", unit: "異分母分數加減",
+    id: "fraction",
+    namePoke: "分數火山島", nameMc: "地獄岩漿礦坑",
+    icon: "🌋", unit: "異分母分數加減",
     legendary: "leg_fraction",
     gyms: [
-      { key: "fire", name: "火系道館", desc: "大數字「先約分、再通分」" },
-      { key: "water", name: "水系道館", desc: "帶分數借位減法（防漏減整數）" },
-      { key: "grass", name: "草系道館", desc: "假分數混合運算與生活應用" }
+      { key: "fire", namePoke: "火系道館", nameMc: "熔岩礦脈", desc: "大數字「先約分、再通分」" },
+      { key: "water", namePoke: "水系道館", nameMc: "黑曜石水池", desc: "帶分數借位減法（防漏減整數）" },
+      { key: "grass", namePoke: "草系道館", nameMc: "緋紅森林", desc: "假分數混合運算與生活應用" }
     ]
   },
   {
-    id: "geometry", name: "幾何遺跡", icon: "🏛️", unit: "平行四邊形、三角形與梯形面積",
+    id: "geometry",
+    namePoke: "幾何遺跡", nameMc: "叢林神殿",
+    icon: "🏛️", unit: "平行四邊形、三角形與梯形面積",
     legendary: "leg_geometry",
     gyms: [
-      { key: "fire", name: "火系道館", desc: "找對「底和高」（避開斜邊干擾）" },
-      { key: "water", name: "水系道館", desc: "三大面積公式（防忘記 ÷ 2）" },
-      { key: "grass", name: "草系道館", desc: "已知面積反推底或高" }
+      { key: "fire", namePoke: "火系道館", nameMc: "紅石機關門", desc: "找對「底和高」（避開斜邊干擾）" },
+      { key: "water", namePoke: "水系道館", nameMc: "藤蔓水渠", desc: "三大面積公式（防忘記 ÷ 2）" },
+      { key: "grass", namePoke: "草系道館", nameMc: "藏寶密室", desc: "已知面積反推底或高" }
     ]
   },
   {
-    id: "time", name: "時光海灣", icon: "⏳", unit: "時間的乘除與進位換算",
+    id: "time",
+    namePoke: "時光海灣", nameMc: "海底遺跡",
+    icon: "⏳", unit: "時間的乘除與進位換算",
     legendary: "leg_time",
     gyms: [
-      { key: "fire", name: "火系道館", desc: "時間乘法與 60 / 24 進位" },
-      { key: "water", name: "水系道館", desc: "時間除法與餘數換算" },
-      { key: "grass", name: "草系道館", desc: "生活排程與分段耗時應用" }
+      { key: "fire", namePoke: "火系道館", nameMc: "海燈籠塔", desc: "時間乘法與 60 / 24 進位" },
+      { key: "water", namePoke: "水系道館", nameMc: "海晶石殿", desc: "時間除法與餘數換算" },
+      { key: "grass", namePoke: "草系道館", nameMc: "珊瑚航道", desc: "生活排程與分段耗時應用" }
     ]
   },
   {
-    id: "cube", name: "方塊雪山", icon: "🧊", unit: "正方體與長方體",
+    id: "cube",
+    namePoke: "方塊雪山", nameMc: "雪原冰刺",
+    icon: "🧊", unit: "正方體與長方體",
     legendary: "leg_cube",
     gyms: [
-      { key: "fire", name: "火系道館", desc: "頂點、邊、面與展開圖特性" },
-      { key: "water", name: "水系道館", desc: "邊長總和與表面積計算" },
-      { key: "grass", name: "草系道館", desc: "無蓋容器與包裝應用題" }
+      { key: "fire", namePoke: "火系道館", nameMc: "冰屋工作台", desc: "頂點、邊、面與展開圖特性" },
+      { key: "water", namePoke: "水系道館", nameMc: "藍冰礦場", desc: "邊長總和與表面積計算" },
+      { key: "grass", namePoke: "草系道館", nameMc: "雪山補給站", desc: "無蓋容器與包裝應用題" }
     ]
   }
 ];
+
+function islandName(isl) { return currentTheme === "mc" ? isl.nameMc : isl.namePoke; }
+function gymName(g) { return currentTheme === "mc" ? g.nameMc : g.namePoke; }
+function tierLabel(lv) {
+  if (currentTheme === "mc") {
+    return lv===3 ? "💎 鑽石" : lv===2 ? "🟨 黃金錠" : lv===1 ? "⬜ 鐵錠" : "未獲得";
+  }
+  return lv===3 ? "🥇 金" : lv===2 ? "🥈 銀" : lv===1 ? "🥉 銅" : "未獲得";
+}
+
+// ================= THEME SWITCHER =================
+let currentTheme = localStorage.getItem("mg_theme") || "poke"; // "poke" | "mc"
+let currentView = "home";
+
+function applyThemeUI() {
+  document.body.classList.toggle("theme-mc", currentTheme === "mc");
+  const isMc = currentTheme === "mc";
+  document.getElementById("brand-icon").innerHTML = isMc ? MC_GRASS_BLOCK : `<span class="brand-ball"></span>`;
+  document.getElementById("brand-title").textContent = isMc ? "五年級數學方塊聯盟" : "五年級數學道館聯盟";
+  document.getElementById("btn-theme").textContent = isMc ? "🔴 切換精靈道館" : "⛏️ 切換麥塊風格";
+  document.getElementById("btn-dex-nav").textContent = isMc ? "💎 礦物圖鑑" : "🏆 徽章圖鑑";
+  document.getElementById("hero-avatar").innerHTML = isMc ? MC_STEVE_HEAD : CREATURES_POKE.fire.svg;
+  document.getElementById("hero-role-label").textContent = isMc ? "⛏️ 方塊冒險家" : "🎒 訓練家";
+  document.getElementById("hero-heading").textContent = isMc ? "選擇生態域特訓，開採全部礦物徽章！" : "選擇挑戰島嶼，收集全部道館徽章！";
+  document.getElementById("hero-sub").textContent = isMc
+    ? "每個生態域都有「鐵錠 → 黃金 → 鑽石」階梯特訓與「紅石拆彈找碴關」，集滿 3 顆鑽石召喚終極 Boss！"
+    : "每座島嶼都有「三星階梯特訓」與「精靈偵探找碴關」，集滿單島 3 枚金徽章即可解鎖傳說神獸。";
+  document.getElementById("lbl-badges").textContent = isMc ? "礦物徽章" : "獲得徽章";
+  document.getElementById("map-section-title").textContent = isMc ? "🗺️ 選擇生態域特訓（麥塊世界）" : "🗺️ 數學道館地圖（精靈世界）";
+}
+
+function toggleTheme() {
+  currentTheme = currentTheme === "mc" ? "poke" : "mc";
+  localStorage.setItem("mg_theme", currentTheme);
+  applyThemeUI();
+  if (currentView === "home") renderHome();
+  else if (currentView === "island") renderIsland(activeIslandId);
+  else if (currentView === "dex") renderDex();
+  else if (currentView === "battle" && battle) {
+    const isl = ISLANDS.find(x => x.id === battle.islandId);
+    document.getElementById("fighter-player").innerHTML = getCreature(battle.mode === "detective" ? "fire" : battle.gymKey).svg;
+    document.getElementById("fighter-boss").innerHTML = getCreature(battle.mode === "detective" ? "detective" : isl.legendary).svg;
+  }
+}
 
 // ================= STATE & CLOUD SYNC =================
 function defaultState() {
   return {
     unlockedCube: false,
-    badges: {}, // key: `${island}_${gym}` -> 0..3 (1=bronze,2=silver,3=gold)
-    detective: {}, // key: island -> count of wins
-    legendaries: {}, // key: leg_xxx -> true
+    badges: {},
+    detective: {},
+    legendaries: {},
     stats: {
       fraction: { right: 0, total: 0 },
       geometry: { right: 0, total: 0 },
@@ -758,10 +1003,7 @@ function localKey(pid) { return "mg_save_" + (pid || "guest"); }
 function loadLocal(pid) {
   try {
     const raw = localStorage.getItem(localKey(pid));
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      return Object.assign(defaultState(), parsed);
-    }
+    if (raw) return Object.assign(defaultState(), JSON.parse(raw));
   } catch(e){}
   return defaultState();
 }
@@ -816,11 +1058,7 @@ async function syncUpload() {
       })
     });
     const json = await res.json();
-    if (json.status === "ok") {
-      setSyncUI("ok", "☁️ 已同步");
-    } else {
-      setSyncUI("err", "⚠️ 同步失敗");
-    }
+    setSyncUI(json.status === "ok" ? "ok" : "err", json.status === "ok" ? "☁️ 已同步" : "⚠️ 同步失敗");
   } catch (e) {
     setSyncUI("err", "⚠️ 離線暫存");
   }
@@ -836,7 +1074,6 @@ async function syncDownload(pid) {
     if (json.status === "ok" && json.found && json.data) {
       const local = loadLocal(pid);
       const remote = Object.assign(defaultState(), json.data);
-      // Merge: prefer newer timestamp or higher progress
       state = (remote.updatedAt || 0) >= (local.updatedAt || 0) ? remote : local;
       saveLocal();
       setSyncUI("ok", "☁️ 已同步");
@@ -893,7 +1130,6 @@ function rawFracHTML(n, d) {
 // ================= DYNAMIC QUESTION GENERATORS =================
 function genFractionQuestion(gymKey, star) {
   if (gymKey === "fire") {
-    // Reduce first then add/sub with larger denominators
     const pairs = [[3,4],[3,5],[4,5],[5,6],[3,8],[4,9],[5,8],[2,3],[5,12],[3,10]];
     const [d1, d2] = pick(pairs);
     const k1 = star === 1 ? randInt(2, 3) : randInt(3, 6);
@@ -917,11 +1153,9 @@ function genFractionQuestion(gymKey, star) {
     );
   }
   if (gymKey === "water") {
-    // Mixed number borrowing subtraction
     const pairs = [[3,4],[4,5],[5,6],[3,8],[5,8],[4,6],[6,8],[5,10],[4,12]];
     let [d1, d2] = pick(pairs);
     let n1 = randInt(1, d1 - 1), n2 = randInt(1, d2 - 1);
-    // ensure n1/d1 < n2/d2 so borrowing is required!
     if (n1 * d2 >= n2 * d1) { [d1, d2] = [d2, d1]; [n1, n2] = [n2, n1]; }
     if (n1 * d2 >= n2 * d1) { n1 = 1; d1 = 4; n2 = 5; d2 = 6; }
     const w2 = randInt(1, 4);
@@ -929,7 +1163,6 @@ function genFractionQuestion(gymKey, star) {
     const L = lcm(d1, d2);
     const diffN = (w1 * L + n1 * (L / d1)) - (w2 * L + n2 * (L / d2));
     const ans = normFrac(0, diffN, L);
-    // Classic misconception: forgot to subtract w2, or forgot to borrow 1 from w1
     const dForgotW = normFrac(ans.w + w2, ans.n, ans.d);
     const dForgotBorrow = normFrac(ans.w + 1, ans.n, ans.d);
     const dWrongSub = normFrac(ans.w, Math.max(1, (ans.n + 2) % ans.d || 1), ans.d);
@@ -942,7 +1175,6 @@ function genFractionQuestion(gymKey, star) {
       star
     );
   }
-  // grass: improper + mixed or word problem
   const mode = randInt(0, 1);
   const d1 = pick([4, 5, 6, 8]), d2 = pick([3, 4, 6, 8, 10]);
   const L = lcm(d1, d2);
@@ -989,26 +1221,15 @@ function buildFracQ(text, ans, distList, hint, star) {
   for (const d of distList) {
     if (d.w < 0) continue;
     const k = keyOf(d);
-    if (!seen.has(k) && opts.length < 4) {
-      seen.add(k);
-      opts.push({ html: fracHTML(d.w, d.n, d.d), correct: false });
-    }
+    if (!seen.has(k) && opts.length < 4) { seen.add(k); opts.push({ html: fracHTML(d.w, d.n, d.d), correct: false }); }
   }
   while (opts.length < 4) {
     const f = normFrac(ans.w + randInt(0, 2), randInt(1, Math.max(2, ans.d - 1)), ans.d);
     if (!seen.has(keyOf(f))) { seen.add(keyOf(f)); opts.push({ html: fracHTML(f.w, f.n, f.d), correct: false }); }
   }
-  return {
-    type: star === 3 ? "manual_frac" : "mcq",
-    text, svg: "",
-    options: shuffle(opts),
-    answer: ans,
-    answerHTML: fracHTML(ans.w, ans.n, ans.d),
-    hint
-  };
+  return { type: star === 3 ? "manual_frac" : "mcq", text, svg: "", options: shuffle(opts), answer: ans, answerHTML: fracHTML(ans.w, ans.n, ans.d), hint };
 }
 
-// Geometry SVG + Questions
 function makeGeoSVG(shape, b, h, slant, topB) {
   if (shape === "para") {
     return `<svg width="260" height="135" viewBox="0 0 260 135">
@@ -1073,7 +1294,6 @@ function genGeometryQuestion(gymKey, star) {
         `梯形面積＝(上底＋下底) × 高 ÷ 2＝(${topB}＋${botB}) × ${h} ÷ 2＝${ans}！`, star);
     }
   }
-  // grass: reverse find height or base
   const kind = pick(["tri", "trap"]);
   if (kind === "tri") {
     const b = randInt(6, 16), h = randInt(5, 14);
@@ -1093,7 +1313,6 @@ function genGeometryQuestion(gymKey, star) {
   }
 }
 
-// Time Questions
 function genTimeQuestion(gymKey, star) {
   if (gymKey === "fire") {
     const isDay = randInt(0, 1) === 0;
@@ -1136,7 +1355,6 @@ function genTimeQuestion(gymKey, star) {
       star
     );
   }
-  // grass: word problem
   const perM = randInt(25, 50), cnt = randInt(4, 7);
   const totM = perM * cnt;
   const ansH = Math.floor(totM / 60), ansM = totM % 60;
@@ -1163,17 +1381,9 @@ function buildTimeQ(text, u1, u2, lbl1, lbl2, distPairs, hint, star) {
     const s = fmt(a, b);
     if (!seen.has(s)) { seen.add(s); opts.push({ html: s, correct: false }); }
   }
-  return {
-    type: star === 3 ? "manual_time" : "mcq",
-    text, svg: "",
-    options: shuffle(opts),
-    answer: { u1, u2, lbl1, lbl2 },
-    answerHTML: fmt(u1, u2),
-    hint
-  };
+  return { type: star === 3 ? "manual_time" : "mcq", text, svg: "", options: shuffle(opts), answer: { u1, u2, lbl1, lbl2 }, answerHTML: fmt(u1, u2), hint };
 }
 
-// Cube & Cuboid Questions
 function makeBoxSVG(l, w, h) {
   return `<svg width="240" height="145" viewBox="0 0 240 145">
     <polygon points="45,45 145,45 185,20 85,20" fill="#dff2fc" stroke="#2b82c9" stroke-width="2"/>
@@ -1198,17 +1408,14 @@ function genCubeQuestion(gymKey, star) {
         hint: "長方體有三組相對的面，每一組相對面都完全全等且互相平行！" }
     ];
     const item = pick(bank);
-    if (item.num !== undefined) {
-      return buildNumQ(item.q, "", item.num, item.unit, item.dist, item.hint, star);
-    }
+    if (item.num !== undefined) return buildNumQ(item.q, "", item.num, item.unit, item.dist, item.hint, star);
     const opts = shuffle([{ html: item.ans, correct: true }, ...item.dist.map(d => ({ html: d, correct: false }))]);
     return { type: "mcq", text: item.q, svg: "", options: opts, answer: item.ans, answerHTML: item.ans, hint: item.hint };
   }
   if (gymKey === "water") {
     const isCube = randInt(0, 1) === 0;
     if (isCube) {
-      const s = randInt(4, 11);
-      const ans = s * s * 6;
+      const s = randInt(4, 11), ans = s * s * 6;
       return buildNumQ(`一個邊長為 ${s} 公分的正方體，它的「表面積」是多少平方公分？`, makeBoxSVG(s, s, s),
         ans, "平方公分", [s * s * 4, s * s * s, s * 12],
         `正方體表面積＝邊長 × 邊長 × 6＝${s} × ${s} × 6＝${ans} 平方公分！`, star);
@@ -1220,7 +1427,6 @@ function genCubeQuestion(gymKey, star) {
         `長方體表面積＝(長×寬 ＋ 寬×高 ＋ 長×高) × 2＝(${l*w}＋${w*h}＋${l*h}) × 2＝${ans}！`, star);
     }
   }
-  // grass: open-top container surface area
   const l = randInt(8, 15), w = randInt(5, 10), h = randInt(4, 8);
   const ans = l * w + (l * h + w * h) * 2;
   const full = (l * w + l * h + w * h) * 2;
@@ -1239,19 +1445,12 @@ function buildNumQ(text, svg, ans, unit, distList, hint, star) {
     const d = Math.max(1, ans + randInt(-12, 18));
     if (!seen.has(d)) { seen.add(d); opts.push({ html: `${d} ${unit}`, correct: false }); }
   }
-  return {
-    type: star === 3 ? "manual_num" : "mcq",
-    text, svg, unit,
-    options: shuffle(opts),
-    answer: ans,
-    answerHTML: `${ans} ${unit}`,
-    hint
-  };
+  return { type: star === 3 ? "manual_num" : "mcq", text, svg, unit, options: shuffle(opts), answer: ans, answerHTML: `${ans} ${unit}`, hint };
 }
 
-// ================= DETECTIVE BUG-HUNT GENERATOR =================
+// ================= DETECTIVE / REDSTONE DEFUSAL GENERATOR =================
 function genDetectiveRound(islandId) {
-  const isClean = Math.random() < 0.25; // 25% chance the solution is actually 100% correct!
+  const isClean = Math.random() < 0.25;
   if (islandId === "fraction") {
     if (isClean) {
       return {
@@ -1261,11 +1460,10 @@ function genDetectiveRound(islandId) {
           `找最小公倍數 6 通分：${fracHTML(3, 4, 6)} ＋ ${fracHTML(1, 3, 6)}`,
           `相加並進位：${fracHTML(4, 7, 6)} ＝ ${fracHTML(5, 1, 6)}`
         ],
-        bugIndex: -1,
-        explain: "每一步的約分、通分和進位都完全正確，檢驗合格！"
+        bugIndex: -1, explain: "每一步的約分、通分和進位都完全正確，檢驗合格！"
       };
     }
-    const variants = [
+    return pick([
       {
         prompt: `檢查帶分數借位減法：${fracHTML(4, 3, 10)} － ${fracHTML(1, 3, 4)}`,
         steps: [
@@ -1275,8 +1473,7 @@ function genDetectiveRound(islandId) {
         ],
         bugIndex: 1,
         reasons: ["借位時不小心把後面的整數 1 弄丟了", "通分後的分母應該要是 40", "借 1 應該把分子加 10 不是加 20"],
-        correctReason: 0,
-        explain: "步驟 ② 把原本的 1 又 15/20 漏寫了整數 1！正確答案應為 2 又 11/20。"
+        correctReason: 0, explain: "步驟 ② 把原本的 1 又 15/20 漏寫了整數 1！正確答案應為 2 又 11/20。"
       },
       {
         prompt: `檢查異分母加法：${fracHTML(2, 5, 6)} ＋ ${fracHTML(3, 7, 12)}`,
@@ -1287,11 +1484,9 @@ function genDetectiveRound(islandId) {
         ],
         bugIndex: 2,
         reasons: ["17 ÷ 12 餘數是 5，不是 7", "通分時 5/6 應該變成 5/12", "整數相加應該是 6"],
-        correctReason: 0,
-        explain: "17/12 換成帶分數是 1 又 5/12，所以答案應該是 6 又 5/12！"
+        correctReason: 0, explain: "17/12 換成帶分數是 1 又 5/12，所以答案應該是 6 又 5/12！"
       }
-    ];
-    return pick(variants);
+    ]);
   }
   if (islandId === "geometry") {
     if (isClean) {
@@ -1307,16 +1502,14 @@ function genDetectiveRound(islandId) {
         steps: [`找出底是 12 公分`, `底乘以高：12 × 8 ＝ 96`, `答：面積是 96 平方公分`],
         bugIndex: 2,
         reasons: ["三角形面積算完忘記除以 2", "應該要拿斜邊 10 公分來乘", "12 × 8 算錯了"],
-        correctReason: 0,
-        explain: "三角形面積＝底 × 高 ÷ 2，忘記除以 2 啦！正確應為 48 平方公分。"
+        correctReason: 0, explain: "三角形面積＝底 × 高 ÷ 2，忘記除以 2 啦！正確應為 48 平方公分。"
       },
       {
         prompt: `檢查平行四邊形面積（底 15 cm、垂直高 6 cm、鄰邊 8 cm）：`,
         steps: [`找出底是 15 公分`, `用底乘以旁邊的斜邊：15 × 8 ＝ 120`, `答：面積是 120 平方公分`],
         bugIndex: 1,
         reasons: ["拿斜邊當成高來乘了，應該要乘垂直高 6", "平行四邊形面積最後還要除以 2", "15 × 8 應該是 105"],
-        correctReason: 0,
-        explain: "高一定要和底互相垂直！應該用 15 × 6 ＝ 90 平方公分。"
+        correctReason: 0, explain: "高一定要和底互相垂直！應該用 15 × 6 ＝ 90 平方公分。"
       }
     ]);
   }
@@ -1333,11 +1526,9 @@ function genDetectiveRound(islandId) {
       steps: [`小時：1 × 4 ＝ 4 小時`, `分鐘：35 × 4 ＝ 140 分 ＝ 1 小時 40 分`, `合併：4 ＋ 1 ＝ 5 小時 40 分`],
       bugIndex: 1,
       reasons: ["用了 100 進位！140 分應是 2 小時 20 分", "35 × 4 應該是 120", "1 × 4 算錯了"],
-      correctReason: 0,
-      explain: "1 小時＝60 分鐘，140 ÷ 60 ＝ 2 餘 20，所以是 2 小時 20 分，總共 6 小時 20 分！"
+      correctReason: 0, explain: "1 小時＝60 分鐘，140 ÷ 60 ＝ 2 餘 20，所以是 2 小時 20 分，總共 6 小時 20 分！"
     };
   }
-  // cube
   if (isClean) {
     return {
       prompt: `檢查正方體表面積（邊長 5 公分）：`,
@@ -1350,8 +1541,7 @@ function genDetectiveRound(islandId) {
     steps: [`算出三種面的面積：10×6＝60、6×4＝24、10×4＝40`, `把三種面加起來再乘以 2：(60＋24＋40)×2 ＝ 248`, `答：需要 248 平方公分的紙板`],
     bugIndex: 1,
     reasons: ["題目是「無蓋」盒子，多算了上面那一塊 60", "長方體應該有 8 個面", "60＋24＋40 算錯了"],
-    correctReason: 0,
-    explain: "「無蓋」盒子只有 5 個面，要把上面那塊 10×6＝60 扣掉，正確是 188 平方公分！"
+    correctReason: 0, explain: "「無蓋」盒子只有 5 個面，要把上面那塊 10×6＝60 扣掉，正確是 188 平方公分！"
   };
 }
 
@@ -1359,6 +1549,7 @@ function genDetectiveRound(islandId) {
 let activeIslandId = null;
 
 function showView(name) {
+  currentView = name;
   ["home", "island", "battle", "dex"].forEach(v => {
     document.getElementById("view-" + v).classList.toggle("hidden", v !== name);
   });
@@ -1370,26 +1561,43 @@ function showView(name) {
 
 function renderHome() {
   const s = computeSummary();
+  const isMc = currentTheme === "mc";
   document.getElementById("nav-trainer").textContent = currentPlayerId ? currentPlayerId.split("#")[0] : "未登入";
   document.getElementById("home-trainer-name").textContent = currentPlayerId || "尚未登入（點擊右上角報到）";
   document.getElementById("st-badges").textContent = s.badgeCount;
   document.getElementById("st-answered").textContent = s.totalAnswered;
   document.getElementById("st-acc").textContent = s.overallAcc;
 
+  // MC XP Bar calc
+  const lv = 1 + Math.floor(s.badgeCount / 2);
+  const pct = Math.min(100, Math.max(8, Math.round((s.badgeCount / 40) * 100)));
+  document.getElementById("mc-xp-txt").textContent = `Lv.${lv}（已收集 ${s.badgeCount} 枚）`;
+  document.getElementById("mc-xp-fill").style.width = pct + "%";
+
   const grid = document.getElementById("island-grid");
   grid.innerHTML = ISLANDS.map(isl => {
     const locked = isl.id === "cube" && !state.unlockedCube;
     const dots = isl.gyms.map(g => {
       const lv = state.badges[`${isl.id}_${g.key}`] || 0;
-      const cls = lv === 3 ? "gold" : lv === 2 ? "silver" : lv === 1 ? "bronze" : "";
-      const txt = lv === 3 ? "金" : lv === 2 ? "銀" : lv === 1 ? "銅" : "・";
-      return `<span class="b-dot ${cls}" title="${g.name}">${txt}</span>`;
-    }).join("") + `<span class="b-dot ${(state.detective[isl.id]||0)>0?'det':''}" title="偵探徽章">🔍</span>`;
-    return `<div class="island-card ${locked?'locked':''}" onclick="${locked ? 'alert(\'這座島嶼尚未教到喔！請家長到右上角「家長專區」解鎖。\')' : `openIsland('${isl.id}')`}">
+      if (isMc) {
+        const cls = lv === 3 ? "mc-diamond" : lv === 2 ? "mc-gold" : lv === 1 ? "mc-iron" : "";
+        const txt = lv === 3 ? "💎" : lv === 2 ? "🟨" : lv === 1 ? "⬜" : "・";
+        return `<span class="b-dot ${cls}" title="${gymName(g)}">${txt}</span>`;
+      } else {
+        const cls = lv === 3 ? "gold" : lv === 2 ? "silver" : lv === 1 ? "bronze" : "";
+        const txt = lv === 3 ? "金" : lv === 2 ? "銀" : lv === 1 ? "銅" : "・";
+        return `<span class="b-dot ${cls}" title="${gymName(g)}">${txt}</span>`;
+      }
+    }).join("") + (isMc
+      ? `<span class="b-dot ${(state.detective[isl.id]||0)>0?'mc-emerald':''}" title="紅石拆彈綠寶石">${(state.detective[isl.id]||0)>0?'💚':'🧨'}</span>`
+      : `<span class="b-dot ${(state.detective[isl.id]||0)>0?'det':''}" title="偵探徽章">🔍</span>`);
+
+    return `<div class="island-card ${locked?'locked':''}" onclick="${locked ? 'alert(\'這區還沒教到喔！請家長到右上角「家長專區」解鎖。\')' : `openIsland('${isl.id}')`}">
       ${locked ? '<span class="lock-tag">🔒 待解鎖</span>' : ''}
       <div>
+        <div class="biome-banner">${MC_BIOME_SVG[isl.id]}</div>
         <div class="island-icon">${isl.icon}</div>
-        <h3 class="island-name">${isl.name}</h3>
+        <h3 class="island-name">${islandName(isl)}</h3>
         <div class="island-sub">${isl.unit}</div>
       </div>
       <div class="badge-dots">${dots}</div>
@@ -1404,58 +1612,64 @@ function openIsland(id) {
 
 function renderIsland(id) {
   const isl = ISLANDS.find(x => x.id === id);
+  const isMc = currentTheme === "mc";
   const legOwned = !!state.legendaries[isl.legendary];
-  const legInfo = CREATURES[isl.legendary];
+  const legInfo = getCreature(isl.legendary);
   document.getElementById("island-header-card").innerHTML = `
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
       <div>
-        <h2 style="margin:0;">${isl.icon} ${isl.name} — ${isl.unit}</h2>
+        <h2 style="margin:0;">${isMc ? "⛏️" : isl.icon} ${islandName(isl)} — ${isl.unit}</h2>
         <p style="margin:4px 0 0;color:var(--muted);font-size:0.9rem;">
-          集滿 3 枚金徽章可解鎖傳說神獸：<strong>${legInfo.name}</strong> ${legOwned ? "✅ 已收服！" : "🔒 尚未解鎖"}
+          ${isMc ? "集滿 3 顆💎鑽石可召喚終極 Boss：" : "集滿 3 枚🥇金徽章可解鎖傳說神獸："}
+          <strong>${legInfo.name}</strong> ${legOwned ? "✅ 已征服！" : "🔒 尚未解鎖"}
         </p>
       </div>
-      <div style="width:64px;height:64px;opacity:${legOwned?1:0.25};filter:${legOwned?'none':'grayscale(1)'};">${legInfo.svg}</div>
+      <div style="width:66px;height:66px;opacity:${legOwned?1:0.28};filter:${legOwned?'none':'grayscale(1)'};">${legInfo.svg}</div>
     </div>`;
 
   const gymGrid = document.getElementById("gym-grid");
   const cards = isl.gyms.map(g => {
     const lv = state.badges[`${isl.id}_${g.key}`] || 0;
-    const pet = CREATURES[g.key];
+    const pet = getCreature(g.key);
+    const t1 = isMc ? "★ 鐵錠級（選擇暖身）" : "★ 見習級（選擇暖身）";
+    const t2 = isMc ? "★★ 黃金級（陷阱進階）" : "★★ 精英級（陷阱進階）";
+    const t3 = isMc ? "★★★ 鑽石級（手動填答）" : "★★★ 大師級（手動填答）";
     return `<div class="gym-card ${g.key}">
       <div class="gym-head">
         <div class="pet-avatar">${pet.svg}</div>
         <div>
-          <h3 class="gym-title">${g.name}（${pet.name}）</h3>
+          <h3 class="gym-title">${gymName(g)}（${pet.name}）</h3>
           <div class="gym-desc">${g.desc}</div>
         </div>
       </div>
       <div class="star-btns">
         <button class="star-btn ${lv>=1?'cleared':''}" onclick="startGym('${isl.id}','${g.key}',1)">
-          <span>★ 見習級（選擇暖身）</span><span class="tag">${lv>=1?'🥉 已拿銅牌':'5 題'}</span>
+          <span>${t1}</span><span class="tag">${lv>=1 ? (isMc?'⬜ 已獲鐵錠':'🥉 已拿銅牌') : '5 題'}</span>
         </button>
         <button class="star-btn ${lv>=2?'cleared':''}" onclick="startGym('${isl.id}','${g.key}',2)">
-          <span>★★ 精英級（陷阱進階）</span><span class="tag">${lv>=2?'🥈 已拿銀牌':'6 題'}</span>
+          <span>${t2}</span><span class="tag">${lv>=2 ? (isMc?'🟨 已獲黃金':'🥈 已拿銀牌') : '6 題'}</span>
         </button>
         <button class="star-btn ${lv>=3?'cleared':''}" onclick="startGym('${isl.id}','${g.key}',3)">
-          <span>★★★ 大師級（手動填答）</span><span class="tag">${lv>=3?'🥇 已拿金牌':'6 題＋錯題再戰'}</span>
+          <span>${t3}</span><span class="tag">${lv>=3 ? (isMc?'💎 已獲鑽石':'🥇 已拿金牌') : '6 題＋錯題再戰'}</span>
         </button>
       </div>
     </div>`;
   }).join("");
 
   const detWins = state.detective[isl.id] || 0;
+  const detPet = getCreature("detective");
   const detCard = `<div class="gym-card detective">
     <div class="gym-head">
-      <div class="pet-avatar">${CREATURES.detective.svg}</div>
+      <div class="pet-avatar">${detPet.svg}</div>
       <div>
-        <h3 class="gym-title">🕵️ 精靈偵探：抓出搗蛋鬼</h3>
-        <div class="gym-desc">當老師抓出算式裡的粗心錯誤，訓練考卷檢查力！</div>
+        <h3 class="gym-title">${isMc ? "🧨 拆除紅石陷阱（苦力怕找碴）" : "🕵️ 精靈偵探：抓出搗蛋鬼"}</h3>
+        <div class="gym-desc">${isMc ? "找出算式裡的錯誤步驟，安全拆除紅石機關！" : "當老師抓出算式裡的粗心錯誤，訓練考卷檢查力！"}</div>
       </div>
     </div>
     <div class="star-btns">
       <button class="star-btn ${detWins>0?'cleared':''}" onclick="startDetective('${isl.id}')">
-        <span>🔍 開始 5 回合找碴挑戰</span>
-        <span class="tag">${detWins>0 ? `已通關 ${detWins} 次` : '金眼徽章'}</span>
+        <span>${isMc ? "✂️ 開始 5 回合拆彈挑戰" : "🔍 開始 5 回合找碴挑戰"}</span>
+        <span class="tag">${detWins>0 ? `已通關 ${detWins} 次` : (isMc ? '💚 綠寶石' : '金眼徽章')}</span>
       </button>
     </div>
   </div>`;
@@ -1469,19 +1683,17 @@ let battle = null;
 function startGym(islandId, gymKey, star) {
   const count = star === 1 ? 5 : 6;
   const queue = [];
-  for (let i = 0; i < count; i++) {
-    queue.push(generateOne(islandId, gymKey, star, false));
-  }
-  battle = {
-    mode: "gym", islandId, gymKey, star,
-    queue, idx: 0, right: 0, total: 0, combo: 0, maxCombo: 0, answered: false
-  };
+  for (let i = 0; i < count; i++) queue.push(generateOne(islandId, gymKey, star, false));
+  battle = { mode: "gym", islandId, gymKey, star, queue, idx: 0, right: 0, total: 0, combo: 0, maxCombo: 0, answered: false };
   const isl = ISLANDS.find(x => x.id === islandId);
   const gym = isl.gyms.find(x => x.key === gymKey);
-  document.getElementById("battle-title").textContent = `${isl.name}・${gym.name}`;
-  document.getElementById("battle-sub").textContent = star===1?"★ 見習級":star===2?"★★ 精英級":"★★★ 大師級（手動填答＋弱點再戰）";
-  document.getElementById("fighter-player").innerHTML = CREATURES[gymKey].svg;
-  document.getElementById("fighter-boss").innerHTML = CREATURES[isl.legendary].svg;
+  const isMc = currentTheme === "mc";
+  document.getElementById("battle-title").textContent = `${islandName(isl)}・${gymName(gym)}`;
+  document.getElementById("battle-sub").textContent = isMc
+    ? (star===1?"★ 鐵錠級":star===2?"★★ 黃金級":"★★★ 鑽石級（手動填答＋弱點再戰）")
+    : (star===1?"★ 見習級":star===2?"★★ 精英級":"★★★ 大師級（手動填答＋弱點再戰）");
+  document.getElementById("fighter-player").innerHTML = getCreature(gymKey).svg;
+  document.getElementById("fighter-boss").innerHTML = getCreature(isl.legendary).svg;
   showView("battle");
   renderQuestion();
 }
@@ -1499,28 +1711,22 @@ function generateOne(islandId, gymKey, star, isRetry) {
 function startDetective(islandId) {
   const queue = [];
   for (let i = 0; i < 5; i++) queue.push(genDetectiveRound(islandId));
-  battle = {
-    mode: "detective", islandId, gymKey: "detective", star: 3,
-    queue, idx: 0, right: 0, total: 0, combo: 0, maxCombo: 0, answered: false, pickedStep: null
-  };
+  battle = { mode: "detective", islandId, gymKey: "detective", star: 3, queue, idx: 0, right: 0, total: 0, combo: 0, maxCombo: 0, answered: false };
   const isl = ISLANDS.find(x => x.id === islandId);
-  document.getElementById("battle-title").textContent = `${isl.name}・🕵️ 精靈偵探挑戰`;
+  const isMc = currentTheme === "mc";
+  document.getElementById("battle-title").textContent = `${islandName(isl)}・${isMc ? "🧨 紅石陷阱拆除" : "🕵️ 精靈偵探挑戰"}`;
   document.getElementById("battle-sub").textContent = "找出哪一步有粗心錯誤，或判斷完全沒錯！";
-  document.getElementById("fighter-player").innerHTML = CREATURES.fire.svg;
-  document.getElementById("fighter-boss").innerHTML = CREATURES.detective.svg;
+  document.getElementById("fighter-player").innerHTML = getCreature("fire").svg;
+  document.getElementById("fighter-boss").innerHTML = getCreature("detective").svg;
   showView("battle");
   renderQuestion();
 }
 
-function exitBattle() {
-  battle = null;
-  showView("island");
-}
+function exitBattle() { battle = null; showView("island"); }
 
 function renderQuestion() {
   const q = battle.queue[battle.idx];
   battle.answered = false;
-  battle.pickedStep = null;
   const pct = Math.round((battle.idx / battle.queue.length) * 100);
   document.getElementById("battle-prog").style.width = pct + "%";
   document.getElementById("battle-step-txt").textContent = `${battle.idx + 1} / ${battle.queue.length}`;
@@ -1531,7 +1737,8 @@ function renderQuestion() {
   document.getElementById("btn-next-q").classList.add("hidden");
 
   if (battle.mode === "detective") {
-    document.getElementById("q-tag-wrap").innerHTML = `<span class="q-tag">🕵️ 偵探回合 ${battle.idx + 1}</span>`;
+    const isMc = currentTheme === "mc";
+    document.getElementById("q-tag-wrap").innerHTML = `<span class="q-tag">${isMc ? "🧨 拆彈回合" : "🕵️ 偵探回合"} ${battle.idx + 1}</span>`;
     document.getElementById("q-text").innerHTML = q.prompt;
     document.getElementById("q-svg").innerHTML = "";
     const stepsHTML = q.steps.map((s, i) => `
@@ -1557,7 +1764,7 @@ function renderQuestion() {
       q.options.map((o, i) => `<button class="opt-btn" id="opt-${i}" onclick="answerMCQ(${i})">${o.html}</button>`).join("") +
       `</div>`;
   } else if (q.type === "manual_frac") {
-    inter.innerHTML = `<div class="manual-box">
+    inter.innerHTML = `<div class="manual-box" onkeydown="if(event.key==='Enter')submitManualFrac()">
       <div style="text-align:center;"><div style="font-size:0.78rem;color:var(--muted);">整數（沒有留白）</div><input class="manual-input" id="in-w" inputmode="numeric" placeholder="0"></div>
       <div class="frac-input-stack">
         <input class="manual-input" id="in-n" inputmode="numeric" placeholder="分子">
@@ -1567,13 +1774,13 @@ function renderQuestion() {
       <button class="submit-btn" onclick="submitManualFrac()">送出答案</button>
     </div>`;
   } else if (q.type === "manual_num") {
-    inter.innerHTML = `<div class="manual-box">
+    inter.innerHTML = `<div class="manual-box" onkeydown="if(event.key==='Enter')submitManualNum()">
       <input class="manual-input" style="width:120px;" id="in-num" inputmode="numeric" placeholder="輸入數字">
       <span style="font-weight:800;">${q.unit || ""}</span>
       <button class="submit-btn" onclick="submitManualNum()">送出答案</button>
     </div>`;
   } else if (q.type === "manual_time") {
-    inter.innerHTML = `<div class="manual-box">
+    inter.innerHTML = `<div class="manual-box" onkeydown="if(event.key==='Enter')submitManualTime()">
       <input class="manual-input" id="in-u1" inputmode="numeric" placeholder="0">
       <span style="font-weight:800;">${q.answer.lbl1}</span>
       <input class="manual-input" id="in-u2" inputmode="numeric" placeholder="0">
@@ -1609,7 +1816,6 @@ function recordOutcome(isCorrect, hintText) {
     pEl.classList.add("shake");
     fb.className = "feedback-box show err";
     let extra = "";
-    // Star 3 retry with fresh numbers!
     if (battle.mode === "gym" && battle.star === 3 && battle.queue.length < 10) {
       battle.queue.push(generateOne(battle.islandId, battle.gymKey, 3, true));
       extra = "<br><strong>⚡ 沒關係！系統已經把同題型「換新數字」排在後面讓你復仇再戰！</strong>";
@@ -1666,40 +1872,22 @@ function pickDetStep(stepIdx) {
   const q = battle.queue[battle.idx];
   document.querySelectorAll(".step-card").forEach(b => b.classList.remove("selected"));
   document.getElementById("step-btn-" + stepIdx).classList.add("selected");
-  if (q.bugIndex === -1) {
-    recordOutcome(false, `其實這題每一步都沒錯喔！${q.explain}`);
-    return;
-  }
-  if (stepIdx !== q.bugIndex) {
-    recordOutcome(false, `步驟 ${stepIdx+1} 沒問題喔，出錯的是「步驟 ${q.bugIndex+1}」！${q.explain}`);
-    return;
-  }
-  // Found the buggy step! Ask why
+  if (q.bugIndex === -1) { recordOutcome(false, `其實這題每一步都沒錯喔！${q.explain}`); return; }
+  if (stepIdx !== q.bugIndex) { recordOutcome(false, `步驟 ${stepIdx+1} 沒問題喔，出錯的是「步驟 ${q.bugIndex+1}」！${q.explain}`); return; }
   const area = document.getElementById("det-reason-area");
   const shuffled = shuffle(q.reasons.map((r, i) => ({ r, ok: i === q.correctReason })));
   area.innerHTML = `<div style="font-weight:800;margin-bottom:8px;color:var(--detective);">🎯 抓到了！步驟 ${stepIdx+1} 錯在哪裡呢？</div>` +
     `<div class="options-grid">` +
-    shuffled.map((x, idx) => `<button class="opt-btn" style="font-size:0.94rem;" onclick="pickDetReason(${x.ok})">${x.r}</button>`).join("") +
+    shuffled.map(x => `<button class="opt-btn" style="font-size:0.94rem;" onclick="pickDetReason(${x.ok})">${x.r}</button>`).join("") +
     `</div>`;
 }
-function pickDetReason(ok) {
-  if (battle.answered) return;
-  const q = battle.queue[battle.idx];
-  recordOutcome(ok, q.explain);
-}
-function pickNoBug() {
-  if (battle.answered) return;
-  const q = battle.queue[battle.idx];
-  recordOutcome(q.bugIndex === -1, q.explain);
-}
+function pickDetReason(ok) { if (!battle.answered) recordOutcome(ok, battle.queue[battle.idx].explain); }
+function pickNoBug() { if (!battle.answered) recordOutcome(battle.queue[battle.idx].bugIndex === -1, battle.queue[battle.idx].explain); }
 
 function nextQuestion() {
   battle.idx++;
-  if (battle.idx >= battle.queue.length) {
-    finishBattle();
-  } else {
-    renderQuestion();
-  }
+  if (battle.idx >= battle.queue.length) finishBattle();
+  else renderQuestion();
 }
 
 function finishBattle() {
@@ -1709,77 +1897,82 @@ function finishBattle() {
   let unlockedLeg = false;
 
   if (battle.mode === "detective") {
-    if (acc >= 60) {
-      state.detective[battle.islandId] = (state.detective[battle.islandId] || 0) + 1;
-    }
-  } else {
-    if (acc >= 60) {
-      const k = `${battle.islandId}_${battle.gymKey}`;
-      state.badges[k] = Math.max(state.badges[k] || 0, battle.star);
-      // Check if all 3 gold badges earned on this island!
-      const allGold = isl.gyms.every(g => (state.badges[`${isl.id}_${g.key}`] || 0) >= 3);
-      if (allGold && !state.legendaries[isl.legendary]) {
-        state.legendaries[isl.legendary] = true;
-        unlockedLeg = true;
-      }
+    if (acc >= 60) state.detective[battle.islandId] = (state.detective[battle.islandId] || 0) + 1;
+  } else if (acc >= 60) {
+    const k = `${battle.islandId}_${battle.gymKey}`;
+    state.badges[k] = Math.max(state.badges[k] || 0, battle.star);
+    const allGold = isl.gyms.every(g => (state.badges[`${isl.id}_${g.key}`] || 0) >= 3);
+    if (allGold && !state.legendaries[isl.legendary]) {
+      state.legendaries[isl.legendary] = true;
+      unlockedLeg = true;
     }
   }
 
   syncUpload();
-  sfxFanfare();
+  const isMc = currentTheme === "mc";
+  const badgeLabel = battle.mode === "detective"
+    ? (isMc ? "💚 紅石拆彈綠寶石" : "🔍 金眼偵探徽章")
+    : tierLabel(battle.star) + "徽章";
   runCelebration({
     passed: acc >= 60,
-    islandName: isl.name,
-    badgeLabel: battle.mode === "detective" ? "🔍 金眼偵探徽章" : (battle.star===3?"🥇 金徽章":battle.star===2?"🥈 銀徽章":"🥉 銅徽章"),
+    islandName: islandName(isl),
+    badgeLabel,
     creatureKey: unlockedLeg ? isl.legendary : battle.gymKey,
-    unlockedLeg,
-    acc, maxCombo: battle.maxCombo
+    unlockedLeg, acc, maxCombo: battle.maxCombo
   });
 }
 
-// ================= 3-STAGE CELEBRATION ANIMATION =================
+// ================= DUAL-THEME 3-STAGE CELEBRATION =================
 function runCelebration(info) {
   const modal = document.getElementById("modal-cel");
   const el = document.getElementById("cel-content");
   modal.classList.add("show");
-  const pet = CREATURES[info.creatureKey] || CREATURES.fire;
+  const pet = getCreature(info.creatureKey);
+  const isMc = currentTheme === "mc";
 
   if (!info.passed) {
     el.innerHTML = `
       <h2>💪 差一點點就過關了！</h2>
       <div style="width:90px;height:90px;margin:10px auto;">${pet.svg}</div>
-      <p>本次正確率 <strong>${info.acc}%</strong>（達 60% 就能拿徽章喔！）。<br>夥伴幫你加油，再挑戰一次一定行！</p>
-      <button class="submit-btn" onclick="closeCelebration()">回到道館</button>`;
+      <p>本次正確率 <strong>${info.acc}%</strong>（達 60% 就能拿獎勵喔！）。<br>再挑戰一次一定行！</p>
+      <button class="submit-btn" onclick="closeCelebration()">返回關卡</button>`;
     return;
   }
 
-  // Stage 1: Pokeball Capture
-  el.innerHTML = `
-    <h2>✨ 丟出精靈球收服勝利！</h2>
-    <div class="pokeball-anim"></div>
-    <p style="color:var(--muted);">喀嚓、喀嚓、喀嚓……</p>`;
-
-  setTimeout(() => {
-    // Stage 2: Evolution / Legendary Glow
+  // Stage 1
+  if (isMc) {
+    sfxMineHit();
+    el.innerHTML = `
+      <h2>⛏️ 揮動鑽石稿開採稀有礦石！</h2>
+      <div class="mine-anim">${MC_DIAMOND_ORE}</div>
+      <p style="color:var(--muted);">鏗、鏗、鏗……礦石裂開了！</p>`;
+  } else {
     sfxFanfare();
     el.innerHTML = `
-      <h2>${info.unlockedLeg ? "🌟 傳說神獸降臨！" : "⚡ 夥伴力量覺醒！"}</h2>
+      <h2>✨ 丟出精靈球收服勝利！</h2>
+      <div class="pokeball-anim"></div>
+      <p style="color:var(--muted);">喀嚓、喀嚓、喀嚓……</p>`;
+  }
+
+  setTimeout(() => {
+    sfxFanfare();
+    el.innerHTML = `
+      <h2>${isMc ? (info.unlockedLeg ? "🌟 終極方塊 Boss 覺醒！" : "✨ 經驗值升級！附魔金光閃耀！") : (info.unlockedLeg ? "🌟 傳說神獸降臨！" : "⚡ 夥伴力量覺醒！")}</h2>
       <div class="evo-glow"><div style="width:96px;height:96px;">${pet.svg}</div></div>
-      <p style="font-weight:800;font-size:1.1rem;">${pet.name} 開心地向你致敬！</p>`;
+      <p style="font-weight:800;font-size:1.1rem;">${pet.name} 加入你的收藏！</p>`;
   }, 1900);
 
   setTimeout(() => {
-    // Stage 3: Certificate
     el.innerHTML = `
       <div class="cert-card">
-        <div class="cert-title">🏅 道館榮譽通關證書</div>
+        <div class="cert-title">${isMc ? "💎 方塊冒險榮譽成就" : "🏅 道館榮譽通關證書"}</div>
         <div style="width:76px;height:76px;margin:6px auto;">${pet.svg}</div>
-        <p style="margin:6px 0;font-weight:800;">訓練家：${currentPlayerId ? currentPlayerId.split("#")[0] : "冒險者"}</p>
+        <p style="margin:6px 0;font-weight:800;">${isMc ? "冒險家" : "訓練家"}：${currentPlayerId ? currentPlayerId.split("#")[0] : "冒險者"}</p>
         <p style="margin:4px 0;">成功征服 <strong>${info.islandName}</strong></p>
         <p style="margin:6px 0;font-size:1.05rem;">獲得：<strong>${info.badgeLabel}</strong></p>
         <p style="margin:6px 0;font-size:0.88rem;color:var(--muted);">正確率 ${info.acc}% ｜ 最高連擊 ${info.maxCombo} Combo ｜ ☁️ 已同步雲端</p>
       </div>
-      <button class="submit-btn" style="width:100%;" onclick="closeCelebration()">收進徽章牆！</button>`;
+      <button class="submit-btn" style="width:100%;" onclick="closeCelebration()">${isMc ? "收進礦物寶箱！" : "收進徽章牆！"}</button>`;
   }, 3700);
 }
 
@@ -1790,30 +1983,40 @@ function closeCelebration() {
 
 function previewCelebration() {
   closeModal("modal-parent");
-  sfxFanfare();
+  const isMc = currentTheme === "mc";
   runCelebration({
-    passed: true, islandName: "分數火山島", badgeLabel: "🥇 金徽章（預覽模式）",
+    passed: true,
+    islandName: isMc ? "地獄岩漿礦坑" : "分數火山島",
+    badgeLabel: isMc ? "💎 鑽石徽章（預覽模式）" : "🥇 金徽章（預覽模式）",
     creatureKey: "leg_fraction", unlockedLeg: true, acc: 100, maxCombo: 6
   });
 }
 
 // ================= DEX & BADGE WALL =================
 function renderDex() {
+  const isMc = currentTheme === "mc";
+  document.getElementById("dex-wall-title").textContent = isMc ? "💎 礦物徽章寶箱" : "🏆 徽章收藏牆";
+  document.getElementById("dex-wall-sub").textContent = isMc
+    ? "每個礦區依難度分為 鐵錠(★) → 黃金錠(★★) → 鑽石(★★★)，加上每區的「紅石拆彈綠寶石」。"
+    : "每個道館依難度分為 銅(★) → 銀(★★) → 金(★★★)，加上每座島的「金眼偵探徽章」。";
+  document.getElementById("dex-grid-title").textContent = isMc
+    ? "📖 方塊生物圖鑑（點擊已解鎖角色可重播動畫）"
+    : "📖 精靈圖鑑（點擊已解鎖精靈可重播動畫）";
+
   document.getElementById("badge-wall").innerHTML = ISLANDS.map(isl => {
     const items = isl.gyms.map(g => {
       const lv = state.badges[`${isl.id}_${g.key}`] || 0;
-      const lbl = lv===3?"🥇 金":lv===2?"🥈 銀":lv===1?"🥉 銅":"未獲得";
-      return `<span class="pill-btn" style="cursor:default;">${g.name}：${lbl}</span>`;
-    }).join("") + `<span class="pill-btn" style="cursor:default;">🕵️ 偵探：${(state.detective[isl.id]||0)>0?"🏅 已獲得":"未獲得"}</span>`;
+      return `<span class="pill-btn" style="cursor:default;">${gymName(g)}：${tierLabel(lv)}</span>`;
+    }).join("") + `<span class="pill-btn" style="cursor:default;">${isMc ? "🧨 拆彈" : "🕵️ 偵探"}：${(state.detective[isl.id]||0)>0?(isMc?"💚 綠寶石":"🏅 已獲得"):"未獲得"}</span>`;
     return `<div style="margin-bottom:12px;">
-      <div style="font-weight:800;margin-bottom:6px;">${isl.icon} ${isl.name}</div>
+      <div style="font-weight:800;margin-bottom:6px;">${isMc ? "⛏️" : isl.icon} ${islandName(isl)}</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">${items}</div>
     </div>`;
   }).join("");
 
   const keys = ["fire","water","grass","detective","leg_fraction","leg_geometry","leg_time","leg_cube"];
   document.getElementById("dex-grid").innerHTML = keys.map(k => {
-    const c = CREATURES[k];
+    const c = getCreature(k);
     const owned = ["fire","water","grass"].includes(k) ||
       (k === "detective" && Object.values(state.detective).some(v => v > 0)) ||
       !!state.legendaries[k];
@@ -1821,15 +2024,15 @@ function renderDex() {
       ${c.svg}
       <div style="font-weight:800;margin-top:4px;">${c.name}</div>
       <div style="font-size:0.78rem;color:var(--muted);">${c.type}</div>
-      <div style="font-size:0.75rem;margin-top:4px;color:${owned?'var(--grass)':'var(--muted)'};">${owned?'▶ 重播動畫':'🔒 尚未收服'}</div>
+      <div style="font-size:0.75rem;margin-top:4px;color:${owned?'var(--grass)':'var(--muted)'};">${owned?'▶ 重播動畫':'🔒 尚未解鎖'}</div>
     </div>`;
   }).join("");
 }
 
 function replayDex(k) {
-  sfxFanfare();
+  const c = getCreature(k);
   runCelebration({
-    passed: true, islandName: "精靈圖鑑重播", badgeLabel: CREATURES[k].name,
+    passed: true, islandName: "圖鑑動畫重播", badgeLabel: c.name,
     creatureKey: k, unlockedLeg: k.startsWith("leg_"), acc: 100, maxCombo: 5
   });
 }
@@ -1865,7 +2068,8 @@ async function submitLogin() {
 }
 
 function openParentModal() {
-  document.getElementById("btn-toggle-cube").textContent = state.unlockedCube ? "🔒 重新封印「方塊雪山」" : "🔓 解鎖「方塊雪山」";
+  const cubeName = currentTheme === "mc" ? "雪原冰刺" : "方塊雪山";
+  document.getElementById("btn-toggle-cube").textContent = state.unlockedCube ? `🔒 重新封印「${cubeName}」` : `🔓 解鎖「${cubeName}」`;
   document.getElementById("cfg-url").value = cloudUrl;
   document.getElementById("cfg-token").value = cloudToken;
   document.getElementById("cfg-status").textContent = "";
@@ -1873,7 +2077,7 @@ function openParentModal() {
   const rows = ISLANDS.map(isl => {
     const s = state.stats[isl.id] || { right:0, total:0 };
     const acc = s.total ? Math.round(s.right / s.total * 100) + "%" : "—";
-    return `<tr><td>${isl.icon} ${isl.name}</td><td>${s.total} 題</td><td>${acc}</td></tr>`;
+    return `<tr><td>${isl.icon} ${islandName(isl)}</td><td>${s.total} 題</td><td>${acc}</td></tr>`;
   }).join("");
   document.getElementById("parent-stats-table").innerHTML = `<tr><th>單元</th><th>累計練習</th><th>正確率</th></tr>${rows}`;
   document.getElementById("modal-parent").classList.add("show");
@@ -1920,6 +2124,7 @@ function importBackup() {
 
 // ================= BOOT =================
 (async function init() {
+  applyThemeUI();
   if (currentPlayerId) {
     state = loadLocal(currentPlayerId);
     renderHome();
