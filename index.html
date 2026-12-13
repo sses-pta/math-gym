@@ -578,24 +578,61 @@ const DEFAULT_SECRET_TOKEN = "MATH_GYM_2026";
 // ================= AUDIO (8-BIT WEB AUDIO) =================
 let soundOn = true;
 let audioCtx = null;
+let audioUnlocked = false;
 function getCtx() {
-  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (!audioCtx) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    if (navigator.audioSession) {
+      try { navigator.audioSession.type = "playback"; } catch(e) {}
+    }
+    audioCtx = new AudioCtx();
+  }
   return audioCtx;
 }
-function playTone(freq, dur, type = "square", delay = 0, vol = 0.08) {
+function unlockAudio() {
+  try {
+    const ctx = getCtx();
+    if (!ctx) return;
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    if (!audioUnlocked) {
+      const buf = ctx.createBuffer(1, 1, 22050);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(ctx.destination);
+      src.start(0);
+      audioUnlocked = true;
+    }
+  } catch(e) {}
+}
+["pointerdown", "touchstart", "click", "keydown"].forEach(ev => {
+  document.addEventListener(ev, unlockAudio, { passive: true });
+});
+function playTone(freq, dur, type = "square", delay = 0, vol = 0.12) {
   if (!soundOn) return;
   try {
     const ctx = getCtx();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
-    gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
-    osc.connect(gain); gain.connect(ctx.destination);
-    osc.start(ctx.currentTime + delay);
-    osc.stop(ctx.currentTime + delay + dur);
-  } catch(e){}
+    if (!ctx) return;
+    const scheduleNote = () => {
+      try {
+        const start = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(Math.max(vol, 0.001), start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + dur + 0.02);
+      } catch(e) {}
+    };
+    if (ctx.state === "suspended") {
+      ctx.resume().then(scheduleNote).catch(() => {});
+    } else {
+      scheduleNote();
+    }
+  } catch(e) {}
 }
 function sfxCorrect(combo) {
   const base = 523 + Math.min(combo, 6) * 40;
@@ -612,6 +649,10 @@ function sfxFanfare() {
 function toggleSound() {
   soundOn = !soundOn;
   document.getElementById("btn-sound").textContent = soundOn ? "🔊 音效" : "🔇 靜音";
+  if (soundOn) {
+    unlockAudio();
+    playTone(660, 0.09, "square", 0);
+  }
 }
 
 // ================= CUTE ORIGINAL SVG CREATURES =================
