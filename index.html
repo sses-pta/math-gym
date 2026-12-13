@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>五年級數學道館聯盟｜精靈 ⇄ 麥塊雙主題特訓</title>
+<title>五年級數學道館聯盟｜精靈 ⇄ 麥塊雙主題高畫質版</title>
 <style>
   :root {
     --bg: #f6f4ef;
@@ -25,8 +25,7 @@
     --detective-bg: #f4f0fb;
     --danger: #d64545;
     --radius: 18px;
-    --shadow: 0 6px 20px rgba(44, 51, 56, 0.07);
-    --btn-shadow: none;
+    --shadow: 0 6px 20px rgba(44, 51, 56, 0.08);
   }
 
   /* ================= MINECRAFT THEME OVERRIDES ================= */
@@ -48,8 +47,7 @@
     --detective-bg: #fceaea;
     --radius: 4px;
     --shadow: 0 5px 0 rgba(35, 39, 42, 0.16);
-    background-image:
-      linear-gradient(180deg, #cbe6f8 0%, #e4f2fb 55%, #d6ebd1 100%);
+    background-image: linear-gradient(180deg, #cbe6f8 0%, #e4f2fb 55%, #d6ebd1 100%);
     background-attachment: fixed;
   }
   body.theme-mc .topbar {
@@ -156,9 +154,7 @@
     width: 9px; height: 9px; border-radius: 50%;
     background: #fff; border: 2px solid #2c3338;
   }
-  .nav-actions {
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  }
+  .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .pill-btn {
     background: #f2efe9; color: var(--ink);
     padding: 7px 13px; border-radius: 999px;
@@ -176,9 +172,7 @@
   }
   .theme-switch-btn:hover { background: #e0effe; }
 
-  .container {
-    max-width: 980px; margin: 0 auto; padding: 20px 16px 60px;
-  }
+  .container { max-width: 980px; margin: 0 auto; padding: 20px 16px 60px; }
 
   /* Cards & Hero */
   .card {
@@ -194,15 +188,11 @@
     background: linear-gradient(135deg, #ffffff 0%, #f9f6ee 100%);
     margin-bottom: 20px;
   }
-  body.theme-mc .hero-banner {
-    background: #f5f5f0;
-  }
+  body.theme-mc .hero-banner { background: #f5f5f0; }
   .hero-left { flex: 1; min-width: 260px; }
   .hero-left h1 { margin: 0 0 6px; font-size: 1.42rem; }
   .hero-left p { margin: 0; color: var(--muted); font-size: 0.94rem; }
-  .trainer-row {
-    display: flex; align-items: center; gap: 12px; margin-bottom: 10px;
-  }
+  .trainer-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
   .trainer-avatar-box {
     width: 48px; height: 48px; border-radius: 10px;
     border: 2px solid var(--border); background: #fff;
@@ -218,9 +208,7 @@
   body.theme-mc .trainer-chip { border-radius: 3px; border: 2px solid #5a5a5a; }
 
   /* MC XP Bar */
-  .mc-xp-wrap {
-    margin-top: 10px; display: none;
-  }
+  .mc-xp-wrap { margin-top: 10px; display: none; }
   body.theme-mc .mc-xp-wrap { display: block; }
   .mc-xp-label {
     display: flex; justify-content: space-between; font-size: 0.8rem;
@@ -250,30 +238,39 @@
     display: flex; align-items: center; gap: 8px;
   }
 
-  /* Island / Biome Grid */
+  /* Island / Biome Grid with High-Res Artwork */
   .island-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 14px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+    gap: 16px;
   }
   .island-card {
     background: var(--card); border: 2px solid var(--border);
-    border-radius: var(--radius); padding: 16px;
+    border-radius: var(--radius); padding: 14px;
     box-shadow: var(--shadow); cursor: pointer;
-    position: relative; transition: transform .15s ease, border-color .15s ease;
+    position: relative; transition: transform .16s ease, border-color .16s ease;
     display: flex; flex-direction: column; justify-content: space-between;
     overflow: hidden;
   }
-  .island-card:hover:not(.locked) { transform: translateY(-3px); border-color: var(--ink); }
-  .island-card.locked { background: #eceae4; opacity: 0.8; cursor: not-allowed; }
-  .biome-banner {
-    width: 100%; height: 92px; border-radius: 10px; overflow: hidden;
-    margin-bottom: 10px; border: 2px solid rgba(0,0,0,0.12);
-    display: none;
+  .island-card:hover:not(.locked) { transform: translateY(-4px); border-color: var(--ink); }
+  .island-card.locked { background: #eceae4; opacity: 0.85; cursor: not-allowed; }
+  .island-card.locked .art-banner img { filter: grayscale(0.85) brightness(0.75); }
+
+  .art-banner {
+    width: 100%; aspect-ratio: 16 / 9; border-radius: 12px;
+    overflow: hidden; margin-bottom: 12px; position: relative;
+    background: #e9e5dc; border: 1.5px solid rgba(0,0,0,0.08);
   }
-  body.theme-mc .biome-banner { display: block; border-radius: 2px; border: 2.5px solid #4a4a4a; }
-  body.theme-mc .island-icon { display: none; }
-  .island-icon { font-size: 2.2rem; margin-bottom: 6px; }
-  .island-name { font-size: 1.1rem; font-weight: 800; margin: 0; }
+  body.theme-mc .art-banner {
+    border-radius: 2px; border: 2.5px solid #4a4a4a;
+  }
+  .art-banner img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform .25s ease;
+  }
+  .island-card:hover:not(.locked) .art-banner img { transform: scale(1.04); }
+  .art-banner svg { width: 100%; height: 100%; display: block; }
+
+  .island-name { font-size: 1.12rem; font-weight: 800; margin: 0; }
   .island-sub { font-size: 0.84rem; color: var(--muted); margin: 4px 0 12px; }
   .badge-dots { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   .b-dot {
@@ -293,11 +290,30 @@
   .b-dot.mc-emerald { background: #d9f7e3; border-color: #1f9d55; color: #136e3a; }
 
   .lock-tag {
-    position: absolute; top: 12px; right: 12px; z-index: 2;
-    background: #2c3338; color: #fff; font-size: 0.74rem;
-    padding: 3px 9px; border-radius: 999px; font-weight: 700;
+    position: absolute; top: 20px; right: 20px; z-index: 3;
+    background: rgba(30, 34, 38, 0.88); color: #fff; font-size: 0.76rem;
+    padding: 4px 10px; border-radius: 999px; font-weight: 800;
   }
   body.theme-mc .lock-tag { border-radius: 2px; border: 2px solid #000; }
+
+  /* Island Detail Banner Header */
+  .island-hero-card {
+    position: relative; overflow: hidden; padding: 0;
+    min-height: 150px; display: flex; align-items: flex-end;
+  }
+  .island-hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+  }
+  .island-hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+  .island-hero-overlay {
+    position: relative; z-index: 1; width: 100%;
+    padding: 20px;
+    background: linear-gradient(180deg, rgba(20,24,28,0.18) 0%, rgba(20,24,28,0.78) 100%);
+    color: #fff;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .island-hero-overlay p { color: rgba(255,255,255,0.92); }
 
   /* Gym Selector */
   .gym-grid {
@@ -349,7 +365,7 @@
   .frac .num { border-bottom: 2px solid currentColor; padding: 0 4px 2px; min-width: 18px; text-align: center; }
   .frac .den { padding: 2px 4px 0; min-width: 18px; text-align: center; }
 
-  /* Battle Arena */
+  /* Battle Arena with Scenic Backdrop */
   .battle-header {
     display: flex; align-items: center; justify-content: space-between;
     gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
@@ -368,20 +384,28 @@
   }
   body.theme-mc .combo-pill { border-radius: 3px; border: 2px solid #8c6205; }
   .battle-stage {
+    position: relative; overflow: hidden;
     display: flex; align-items: center; justify-content: space-between;
-    background: linear-gradient(180deg, #faf8f3 0%, #f1ede4 100%);
-    border: 1px solid var(--border); border-radius: 16px;
-    padding: 14px 20px; margin-bottom: 16px;
+    border: 2px solid var(--border); border-radius: 16px;
+    padding: 18px 22px; margin-bottom: 16px;
+    min-height: 112px;
+    background-size: cover; background-position: center;
   }
-  body.theme-mc .battle-stage {
-    border: 3px solid #4a4a4a; border-radius: 4px;
-    background: linear-gradient(180deg, #b8e0fa 0 65%, #6aa84f 65% 76%, #8b5a2b 76% 100%);
+  body.theme-mc .battle-stage { border: 3px solid #4a4a4a; border-radius: 4px; }
+  .battle-stage::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0.68) 100%);
+    z-index: 0;
   }
-  body.theme-mc .battle-stage-title {
-    background: rgba(255,255,255,0.88); padding: 4px 12px; border: 2px solid #4a4a4a; border-radius: 3px;
+  .battle-stage > * { position: relative; z-index: 1; }
+  .battle-stage-title {
+    background: rgba(255,255,255,0.9); padding: 6px 14px;
+    border-radius: 12px; border: 1.5px solid rgba(0,0,0,0.12);
+    text-align: center;
   }
-  .fighter { display: flex; align-items: center; gap: 10px; }
-  .fighter svg { width: 66px; height: 66px; }
+  body.theme-mc .battle-stage-title { border: 2.5px solid #4a4a4a; border-radius: 3px; }
+  .fighter { display: flex; align-items: center; gap: 10px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.22)); }
+  .fighter svg { width: 68px; height: 68px; }
   .fighter.shake { animation: shake .35s ease; }
   .fighter.hop { animation: hop .45s ease; }
   @keyframes shake {
@@ -628,7 +652,7 @@
   <!-- ISLAND DETAIL VIEW -->
   <section id="view-island" class="hidden">
     <button class="pill-btn" onclick="showView('home')" style="margin-bottom:12px;">← 返回地圖總覽</button>
-    <div class="card" id="island-header-card"></div>
+    <div class="card island-hero-card" id="island-header-card"></div>
     <div class="gym-grid" id="gym-grid"></div>
   </section>
 
@@ -641,9 +665,9 @@
       <span class="combo-pill" id="battle-combo">🔥 Combo 0</span>
     </div>
 
-    <div class="battle-stage">
+    <div class="battle-stage" id="battle-stage">
       <div class="fighter" id="fighter-player"></div>
-      <div class="battle-stage-title" style="text-align:center;">
+      <div class="battle-stage-title">
         <div id="battle-title" style="font-weight:800;font-size:0.95rem;"></div>
         <div id="battle-sub" style="font-size:0.8rem;color:var(--muted);"></div>
       </div>
@@ -703,7 +727,7 @@
     <h2>⚙️ 家長專區與戰績小抄</h2>
 
     <div class="card" style="background:#faf8f4;box-shadow:none;margin-bottom:14px;padding:14px;">
-      <div style="font-weight:800;margin-bottom:8px;">🔓 關卡控制與動畫預覽</div>
+      <div style="font-weight:800;margin-bottom:8px;">🔓 關卡控制與音效／動畫測試</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="pill-btn primary" id="btn-toggle-cube" onclick="toggleCubeIsland()">解鎖第四單元</button>
         <button class="pill-btn" onclick="previewCelebration()">🎉 預覽目前主題破關動畫</button>
@@ -748,7 +772,7 @@
 const DEFAULT_CLOUD_URL = "https://script.google.com/macros/s/AKfycbxt86jrt7nurMDavItVwuoRxKZuyYRqVPxkBAIfwBI9Z5SFIiuZ-zEyDdL81-NiKrfeVA/exec";
 const DEFAULT_SECRET_TOKEN = "MATH_GYM_2026";
 
-// ================= AUDIO (8-BIT & MINECRAFT XP SFX) =================
+// ================= DUAL-THEME AUDIO ENGINE (8-BIT vs MINECRAFT) =================
 let soundOn = true;
 let audioCtx = null;
 let audioUnlocked = false;
@@ -781,81 +805,154 @@ function unlockAudio() {
 ["pointerdown", "touchstart", "click", "keydown"].forEach(ev => {
   document.addEventListener(ev, unlockAudio, { passive: true });
 });
-function playTone(freq, dur, type = "square", delay = 0, vol = 0.12) {
+function playTone(freq, dur, type = "square", delay = 0, vol = 0.08, endFreq = null) {
   if (!soundOn) return;
   try {
     const ctx = getCtx();
     if (!ctx) return;
-    const scheduleNote = () => {
+    const schedule = () => {
       try {
-        const start = ctx.currentTime + delay;
+        const t = ctx.currentTime + delay;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = type;
-        osc.frequency.setValueAtTime(freq, start);
-        gain.gain.setValueAtTime(Math.max(vol, 0.001), start);
-        gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+        osc.frequency.setValueAtTime(freq, t);
+        if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+        gain.gain.setValueAtTime(Math.max(vol, 0.001), t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
         osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(start);
-        osc.stop(start + dur + 0.02);
+        osc.start(t); osc.stop(t + dur + 0.02);
       } catch(e) {}
     };
     if (ctx.state === "suspended") {
-      ctx.resume().then(scheduleNote).catch(() => {});
+      ctx.resume().then(schedule).catch(() => {});
     } else {
-      scheduleNote();
+      schedule();
     }
   } catch(e) {}
 }
+function playNoise(dur, delay = 0, vol = 0.09, filterFreq = 1800, filterType = "bandpass") {
+  if (!soundOn) return;
+  try {
+    const ctx = getCtx();
+    if (!ctx) return;
+    const schedule = () => {
+      try {
+        const t = ctx.currentTime + delay;
+        const bufSize = Math.floor(ctx.sampleRate * dur);
+        const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+        const src = ctx.createBufferSource();
+        src.buffer = buffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = filterType;
+        filter.frequency.setValueAtTime(filterFreq, t);
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(Math.max(vol, 0.001), t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+        src.start(t); src.stop(t + dur + 0.02);
+      } catch(e) {}
+    };
+    if (ctx.state === "suspended") {
+      ctx.resume().then(schedule).catch(() => {});
+    } else {
+      schedule();
+    }
+  } catch(e) {}
+}
+function sfxThemeSwitch(toMc) {
+  if (toMc) {
+    // Minecraft wooden block place thud + crisp XP tick
+    playNoise(0.06, 0, 0.14, 420, "lowpass");
+    playTone(140, 0.08, "triangle", 0, 0.14, 70);
+    playTone(1175, 0.14, "sine", 0.06, 0.09);
+  } else {
+    // Retro Pokeball chirp
+    playTone(587, 0.08, "square", 0, 0.07);
+    playTone(880, 0.14, "square", 0.07, 0.07);
+  }
+}
 function sfxCorrect(combo) {
   if (currentTheme === "mc") {
-    // Crisp MC XP orb ding!
-    const f = 880 + Math.min(combo, 6) * 65;
-    playTone(f, 0.09, "triangle", 0, 0.14);
-    playTone(f * 1.33, 0.16, "triangle", 0.07, 0.14);
+    // Iconic Minecraft XP Orb pickup chime (shimmering dual sine/triangle)
+    const base = 920 + Math.min(combo, 7) * 70;
+    playTone(base, 0.11, "sine", 0, 0.13, base * 1.12);
+    playTone(base * 1.5, 0.22, "triangle", 0.06, 0.11, base * 1.6);
   } else {
+    // Classic 8-bit Pokemon correct chime
     const base = 523 + Math.min(combo, 6) * 40;
-    playTone(base, 0.1, "square", 0);
-    playTone(base * 1.25, 0.16, "square", 0.09);
+    playTone(base, 0.1, "square", 0, 0.08);
+    playTone(base * 1.25, 0.16, "square", 0.09, 0.08);
   }
 }
 function sfxWrong() {
-  playTone(210, 0.14, "sawtooth", 0);
-  playTone(155, 0.22, "sawtooth", 0.12);
+  if (currentTheme === "mc") {
+    // Minecraft Creeper hiss + block break thud
+    playNoise(0.32, 0, 0.11, 3200, "highpass");
+    playTone(130, 0.16, "sawtooth", 0.05, 0.08, 75);
+  } else {
+    playTone(210, 0.14, "sawtooth", 0, 0.08);
+    playTone(155, 0.22, "sawtooth", 0.12, 0.08);
+  }
 }
 function sfxMineHit() {
-  playTone(180, 0.06, "square", 0, 0.12);
-  playTone(260, 0.06, "square", 0.25, 0.12);
-  playTone(320, 0.08, "square", 0.5, 0.12);
+  // 3x Minecraft pickaxe hitting stone/diamond ore
+  [0, 0.45, 0.9].forEach((d, idx) => {
+    playNoise(0.08, d, 0.15, 1400 + idx * 300, "bandpass");
+    playTone(220 + idx * 45, 0.07, "triangle", d, 0.12, 95);
+  });
+  // Final ore shatter + crystal drop
+  playNoise(0.14, 1.35, 0.16, 2600, "highpass");
+  playTone(1318, 0.18, "sine", 1.38, 0.12);
 }
 function sfxFanfare() {
   if (currentTheme === "mc") {
-    // MC Level-Up chime!
-    [587, 740, 880, 1175].forEach((f, i) => playTone(f, i===3?0.42:0.13, "triangle", i*0.1, 0.15));
+    // Minecraft Level-Up shimmering arpeggio
+    [587, 740, 880, 1175, 1480].forEach((f, i) => {
+      playTone(f, i === 4 ? 0.48 : 0.14, "sine", i * 0.085, 0.13);
+      playTone(f * 0.5, i === 4 ? 0.45 : 0.12, "triangle", i * 0.085, 0.06);
+    });
   } else {
-    [523, 659, 784, 1046].forEach((f, i) => playTone(f, i===3?0.35:0.12, "square", i*0.11));
+    [523, 659, 784, 1046].forEach((f, i) => playTone(f, i===3?0.35:0.12, "square", i*0.11, 0.08));
   }
 }
 function toggleSound() {
   soundOn = !soundOn;
   document.getElementById("btn-sound").textContent = soundOn ? "🔊 音效" : "🔇 靜音";
-  if (soundOn) {
-    unlockAudio();
-    playTone(660, 0.09, "square", 0);
-  }
 }
 
-// ================= DUAL-THEME VISUAL ASSETS (SVG) =================
+// ================= HIGH-RES IMAGE HELPER WITH SMART AUTO-FALLBACK =================
+// Tries images/<prefix>_<id>.jpg -> .png -> built-in SVG fallback
+function artPath(theme, id) {
+  return `images/${theme === "mc" ? "mc" : "poke"}_${id}`;
+}
+function artImgHTML(theme, id, altText) {
+  const base = artPath(theme, id);
+  return `<img src="${base}.jpg" alt="${altText}"
+    onerror="if(!this.dataset.t){this.dataset.t='1';this.src='${base}.png';}else{this.style.display='none';this.nextElementSibling.style.display='block';}">
+    <div style="display:none;width:100%;height:100%;">${FALLBACK_SVG[theme][id]}</div>`;
+}
+
+// ================= BUILT-IN FALLBACK SVGs & AVATARS =================
 const MC_GRASS_BLOCK = `<svg viewBox="0 0 32 32" width="28" height="28"><rect x="2" y="2" width="28" height="28" fill="#8b5a2b" stroke="#2c2218" stroke-width="2"/><rect x="3" y="3" width="26" height="9" fill="#5da636"/><rect x="7" y="12" width="5" height="3" fill="#5da636"/><rect x="19" y="12" width="6" height="4" fill="#5da636"/><rect x="6" y="18" width="4" height="4" fill="#6e4420"/><rect x="20" y="21" width="5" height="4" fill="#6e4420"/></svg>`;
 const MC_STEVE_HEAD = `<svg viewBox="0 0 32 32" width="38" height="38"><rect x="2" y="2" width="28" height="28" fill="#d9a57e" stroke="#2c2218" stroke-width="2"/><rect x="3" y="3" width="26" height="7" fill="#4b321e"/><rect x="3" y="10" width="4" height="4" fill="#4b321e"/><rect x="25" y="10" width="4" height="4" fill="#4b321e"/><rect x="7" y="14" width="4" height="3" fill="#fff"/><rect x="11" y="14" width="3" height="3" fill="#3a4d8f"/><rect x="21" y="14" width="4" height="3" fill="#fff"/><rect x="18" y="14" width="3" height="3" fill="#3a4d8f"/><rect x="13" y="18" width="6" height="3" fill="#a87654"/><rect x="10" y="22" width="12" height="4" fill="#5c3a21"/></svg>`;
 const MC_DIAMOND_ORE = `<svg viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" fill="#8b8f94" stroke="#2b2d30" stroke-width="5"/><rect x="16" y="16" width="68" height="12" fill="#9ea3a8"/><rect x="24" y="28" width="14" height="12" fill="#4be3f0"/><rect x="56" y="24" width="16" height="14" fill="#4be3f0"/><rect x="38" y="54" width="18" height="14" fill="#4be3f0"/><rect x="64" y="62" width="12" height="12" fill="#4be3f0"/><rect x="22" y="64" width="10" height="10" fill="#6c7075"/><path d="M22,22 L78,78 M78,22 L22,78" stroke="#222" stroke-width="4" stroke-dasharray="8,6" opacity="0.55"/></svg>`;
 
-// Pixel Biome Banners for Minecraft Mode
-const MC_BIOME_SVG = {
-  fraction: `<svg viewBox="0 0 260 92" preserveAspectRatio="xMidYMid slice"><rect width="260" height="92" fill="#4a1c17"/><rect y="64" width="260" height="28" fill="#f26b1d"/><rect x="18" y="70" width="40" height="10" fill="#ffb830"/><rect x="120" y="72" width="55" height="10" fill="#ffb830"/><rect x="0" y="0" width="52" height="64" fill="#6b2b23"/><rect x="200" y="0" width="60" height="64" fill="#6b2b23"/><rect x="92" y="18" width="36" height="36" fill="#2b1715" stroke="#ff7722" stroke-width="3"/><rect x="100" y="28" width="7" height="7" fill="#ffe066"/><rect x="114" y="28" width="7" height="7" fill="#ffe066"/></svg>`,
-  geometry: `<svg viewBox="0 0 260 92" preserveAspectRatio="xMidYMid slice"><rect width="260" height="92" fill="#8fd3a8"/><rect y="66" width="260" height="26" fill="#4c9a2a"/><rect x="75" y="20" width="110" height="52" fill="#8b948c" stroke="#4a524b" stroke-width="3"/><rect x="108" y="38" width="44" height="34" fill="#3a403b"/><rect x="82" y="26" width="16" height="14" fill="#5da636"/><rect x="160" y="32" width="18" height="18" fill="#5da636"/><rect x="15" y="12" width="34" height="56" fill="#6e4826"/><rect x="4" y="4" width="56" height="26" fill="#3e8226"/></svg>`,
-  time: `<svg viewBox="0 0 260 92" preserveAspectRatio="xMidYMid slice"><rect width="260" height="92" fill="#2e88b5"/><rect y="68" width="260" height="24" fill="#d8c38c"/><polygon points="55,68 130,18 205,68" fill="#4ba8a0" stroke="#246661" stroke-width="3"/><rect x="114" y="46" width="32" height="22" fill="#1e4f59"/><rect x="122" y="28" width="16" height="10" fill="#b7f4e8"/><circle cx="38" cy="24" r="6" fill="#9de3f7" opacity="0.6"/><circle cx="220" cy="30" r="8" fill="#9de3f7" opacity="0.6"/></svg>`,
-  cube: `<svg viewBox="0 0 260 92" preserveAspectRatio="xMidYMid slice"><rect width="260" height="92" fill="#c7e4f7"/><rect y="66" width="260" height="26" fill="#f0f8ff"/><rect x="34" y="24" width="28" height="44" fill="#7bc8f6" stroke="#3f8ec4" stroke-width="2"/><rect x="86" y="10" width="34" height="58" fill="#9ad8fa" stroke="#3f8ec4" stroke-width="2"/><rect x="168" y="18" width="42" height="50" fill="#7bc8f6" stroke="#3f8ec4" stroke-width="2"/><rect x="180" y="30" width="18" height="16" fill="#d9f2ff"/></svg>`
+const FALLBACK_SVG = {
+  mc: {
+    fraction: `<svg viewBox="0 0 260 146" preserveAspectRatio="xMidYMid slice"><rect width="260" height="146" fill="#4a1c17"/><rect y="96" width="260" height="50" fill="#f26b1d"/><rect x="92" y="34" width="48" height="48" fill="#2b1715" stroke="#ff7722" stroke-width="4"/></svg>`,
+    geometry: `<svg viewBox="0 0 260 146" preserveAspectRatio="xMidYMid slice"><rect width="260" height="146" fill="#8fd3a8"/><rect y="100" width="260" height="46" fill="#4c9a2a"/><rect x="75" y="30" width="110" height="72" fill="#8b948c" stroke="#4a524b" stroke-width="3"/></svg>`,
+    time: `<svg viewBox="0 0 260 146" preserveAspectRatio="xMidYMid slice"><rect width="260" height="146" fill="#2e88b5"/><rect y="104" width="260" height="42" fill="#d8c38c"/><polygon points="55,104 130,30 205,104" fill="#4ba8a0" stroke="#246661" stroke-width="3"/></svg>`,
+    cube: `<svg viewBox="0 0 260 146" preserveAspectRatio="xMidYMid slice"><rect width="260" height="146" fill="#c7e4f7"/><rect y="102" width="260" height="44" fill="#f0f8ff"/><rect x="86" y="20" width="38" height="84" fill="#7bc8f6" stroke="#3f8ec4" stroke-width="2"/></svg>`
+  },
+  poke: {
+    fraction: `<svg viewBox="0 0 260 146" preserveAspectRatio="xMidYMid slice"><rect width="260" height="146" fill="#ffd9c4"/><polygon points="30,146 110,36 190,146" fill="#7a4635"/><path d="M104,48 L124,146 L94,146 Z" fill="#ff7324"/></svg>`,
+    geometry: `<svg viewBox="0 0 260 146" preserveAspectRatio="xMidYMid slice"><rect width="260" height="146" fill="#ccefd8"/><rect y="95" width="260" height="51" fill="#66b877"/><rect x="70" y="42" width="120" height="60" rx="8" fill="#d9e0d5" stroke="#5a7360" stroke-width="3"/></svg>`,
+    time: `<svg viewBox="0 0 260 146" preserveAspectRatio="xMidYMid slice"><rect width="260" height="146" fill="#bde4f7"/><rect y="90" width="260" height="56" fill="#4aa3df"/><circle cx="195" cy="48" r="22" fill="#ffe082"/></svg>`,
+    cube: `<svg viewBox="0 0 260 146" preserveAspectRatio="xMidYMid slice"><rect width="260" height="146" fill="#dceefb"/><polygon points="20,146 105,34 190,146" fill="#b4daf2"/><polygon points="100,146 185,48 255,146" fill="#8cc5eb"/></svg>`
+  }
 };
 
 const CREATURES_POKE = {
@@ -887,10 +984,8 @@ function getCreature(k) {
 // ================= ISLANDS / BIOMES METADATA =================
 const ISLANDS = [
   {
-    id: "fraction",
-    namePoke: "分數火山島", nameMc: "地獄岩漿礦坑",
-    icon: "🌋", unit: "異分母分數加減",
-    legendary: "leg_fraction",
+    id: "fraction", namePoke: "分數火山島", nameMc: "地獄岩漿礦坑",
+    icon: "🌋", unit: "異分母分數加減", legendary: "leg_fraction",
     gyms: [
       { key: "fire", namePoke: "火系道館", nameMc: "熔岩礦脈", desc: "大數字「先約分、再通分」" },
       { key: "water", namePoke: "水系道館", nameMc: "黑曜石水池", desc: "帶分數借位減法（防漏減整數）" },
@@ -898,10 +993,8 @@ const ISLANDS = [
     ]
   },
   {
-    id: "geometry",
-    namePoke: "幾何遺跡", nameMc: "叢林神殿",
-    icon: "🏛️", unit: "平行四邊形、三角形與梯形面積",
-    legendary: "leg_geometry",
+    id: "geometry", namePoke: "幾何遺跡", nameMc: "叢林神殿",
+    icon: "🏛️", unit: "平行四邊形、三角形與梯形面積", legendary: "leg_geometry",
     gyms: [
       { key: "fire", namePoke: "火系道館", nameMc: "紅石機關門", desc: "找對「底和高」（避開斜邊干擾）" },
       { key: "water", namePoke: "水系道館", nameMc: "藤蔓水渠", desc: "三大面積公式（防忘記 ÷ 2）" },
@@ -909,10 +1002,8 @@ const ISLANDS = [
     ]
   },
   {
-    id: "time",
-    namePoke: "時光海灣", nameMc: "海底遺跡",
-    icon: "⏳", unit: "時間的乘除與進位換算",
-    legendary: "leg_time",
+    id: "time", namePoke: "時光海灣", nameMc: "海底遺跡",
+    icon: "⏳", unit: "時間的乘除與進位換算", legendary: "leg_time",
     gyms: [
       { key: "fire", namePoke: "火系道館", nameMc: "海燈籠塔", desc: "時間乘法與 60 / 24 進位" },
       { key: "water", namePoke: "水系道館", nameMc: "海晶石殿", desc: "時間除法與餘數換算" },
@@ -920,10 +1011,8 @@ const ISLANDS = [
     ]
   },
   {
-    id: "cube",
-    namePoke: "方塊雪山", nameMc: "雪原冰刺",
-    icon: "🧊", unit: "正方體與長方體",
-    legendary: "leg_cube",
+    id: "cube", namePoke: "方塊雪山", nameMc: "雪原冰刺",
+    icon: "🧊", unit: "正方體與長方體", legendary: "leg_cube",
     gyms: [
       { key: "fire", namePoke: "火系道館", nameMc: "冰屋工作台", desc: "頂點、邊、面與展開圖特性" },
       { key: "water", namePoke: "水系道館", nameMc: "藍冰礦場", desc: "邊長總和與表面積計算" },
@@ -935,14 +1024,12 @@ const ISLANDS = [
 function islandName(isl) { return currentTheme === "mc" ? isl.nameMc : isl.namePoke; }
 function gymName(g) { return currentTheme === "mc" ? g.nameMc : g.namePoke; }
 function tierLabel(lv) {
-  if (currentTheme === "mc") {
-    return lv===3 ? "💎 鑽石" : lv===2 ? "🟨 黃金錠" : lv===1 ? "⬜ 鐵錠" : "未獲得";
-  }
+  if (currentTheme === "mc") return lv===3 ? "💎 鑽石" : lv===2 ? "🟨 黃金錠" : lv===1 ? "⬜ 鐵錠" : "未獲得";
   return lv===3 ? "🥇 金" : lv===2 ? "🥈 銀" : lv===1 ? "🥉 銅" : "未獲得";
 }
 
 // ================= THEME SWITCHER =================
-let currentTheme = localStorage.getItem("mg_theme") || "poke"; // "poke" | "mc"
+let currentTheme = localStorage.getItem("mg_theme") || "poke";
 let currentView = "home";
 
 function applyThemeUI() {
@@ -962,15 +1049,23 @@ function applyThemeUI() {
   document.getElementById("map-section-title").textContent = isMc ? "🗺️ 選擇生態域特訓（麥塊世界）" : "🗺️ 數學道館地圖（精靈世界）";
 }
 
+function setBattleBackdrop(islandId) {
+  const stage = document.getElementById("battle-stage");
+  const base = artPath(currentTheme, islandId);
+  stage.style.backgroundImage = `url('${base}.jpg'), url('${base}.png')`;
+}
+
 function toggleTheme() {
   currentTheme = currentTheme === "mc" ? "poke" : "mc";
   localStorage.setItem("mg_theme", currentTheme);
+  sfxThemeSwitch(currentTheme === "mc");
   applyThemeUI();
   if (currentView === "home") renderHome();
   else if (currentView === "island") renderIsland(activeIslandId);
   else if (currentView === "dex") renderDex();
   else if (currentView === "battle" && battle) {
     const isl = ISLANDS.find(x => x.id === battle.islandId);
+    setBattleBackdrop(battle.islandId);
     document.getElementById("fighter-player").innerHTML = getCreature(battle.mode === "detective" ? "fire" : battle.gymKey).svg;
     document.getElementById("fighter-boss").innerHTML = getCreature(battle.mode === "detective" ? "detective" : isl.legendary).svg;
   }
@@ -979,46 +1074,30 @@ function toggleTheme() {
 // ================= STATE & CLOUD SYNC =================
 function defaultState() {
   return {
-    unlockedCube: false,
-    badges: {},
-    detective: {},
-    legendaries: {},
-    stats: {
-      fraction: { right: 0, total: 0 },
-      geometry: { right: 0, total: 0 },
-      time: { right: 0, total: 0 },
-      cube: { right: 0, total: 0 }
-    },
+    unlockedCube: false, badges: {}, detective: {}, legendaries: {},
+    stats: { fraction:{right:0,total:0}, geometry:{right:0,total:0}, time:{right:0,total:0}, cube:{right:0,total:0} },
     updatedAt: 0
   };
 }
-
 let currentPlayerId = localStorage.getItem("mg_last_player") || "";
 let cloudUrl = localStorage.getItem("mg_cloud_url") || DEFAULT_CLOUD_URL;
 let cloudToken = localStorage.getItem("mg_cloud_token") || DEFAULT_SECRET_TOKEN;
 let state = defaultState();
 
 function localKey(pid) { return "mg_save_" + (pid || "guest"); }
-
 function loadLocal(pid) {
-  try {
-    const raw = localStorage.getItem(localKey(pid));
-    if (raw) return Object.assign(defaultState(), JSON.parse(raw));
-  } catch(e){}
+  try { const raw = localStorage.getItem(localKey(pid)); if (raw) return Object.assign(defaultState(), JSON.parse(raw)); } catch(e){}
   return defaultState();
 }
-
 function saveLocal() {
   state.updatedAt = Date.now();
   localStorage.setItem(localKey(currentPlayerId), JSON.stringify(state));
 }
-
 function setSyncUI(status, text) {
   const btn = document.getElementById("btn-sync");
   btn.className = "pill-btn " + (status === "ok" ? "sync-ok" : status === "busy" ? "sync-busy" : "sync-err");
   btn.textContent = text;
 }
-
 function computeSummary() {
   let total = 0, right = 0, badges = 0, legs = 0, detWins = 0;
   Object.values(state.stats).forEach(s => { total += s.total; right += s.right; });
@@ -1030,40 +1109,25 @@ function computeSummary() {
     return s.total ? `${Math.round(s.right/s.total*100)}% (${s.total}題)` : "尚未練習";
   };
   return {
-    totalAnswered: total,
-    overallAcc: total ? Math.round(right / total * 100) + "%" : "0%",
-    badgeCount: badges,
-    legendaryCount: legs,
-    island_fraction: fmt("fraction"),
-    island_geometry: fmt("geometry"),
-    island_time: fmt("time"),
-    island_cube: fmt("cube"),
-    detectiveWins: detWins
+    totalAnswered: total, overallAcc: total ? Math.round(right / total * 100) + "%" : "0%",
+    badgeCount: badges, legendaryCount: legs,
+    island_fraction: fmt("fraction"), island_geometry: fmt("geometry"),
+    island_time: fmt("time"), island_cube: fmt("cube"), detectiveWins: detWins
   };
 }
-
 async function syncUpload() {
   saveLocal();
   if (!currentPlayerId || !cloudUrl) return;
   setSyncUI("busy", "🔄 同步中...");
   try {
     const res = await fetch(cloudUrl, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({
-        token: cloudToken,
-        playerId: currentPlayerId,
-        data: state,
-        summary: computeSummary()
-      })
+      method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ token: cloudToken, playerId: currentPlayerId, data: state, summary: computeSummary() })
     });
     const json = await res.json();
     setSyncUI(json.status === "ok" ? "ok" : "err", json.status === "ok" ? "☁️ 已同步" : "⚠️ 同步失敗");
-  } catch (e) {
-    setSyncUI("err", "⚠️ 離線暫存");
-  }
+  } catch (e) { setSyncUI("err", "⚠️ 離線暫存"); }
 }
-
 async function syncDownload(pid) {
   if (!pid || !cloudUrl) return false;
   setSyncUI("busy", "🔄 讀取雲端...");
@@ -1075,47 +1139,26 @@ async function syncDownload(pid) {
       const local = loadLocal(pid);
       const remote = Object.assign(defaultState(), json.data);
       state = (remote.updatedAt || 0) >= (local.updatedAt || 0) ? remote : local;
-      saveLocal();
-      setSyncUI("ok", "☁️ 已同步");
-      return true;
+      saveLocal(); setSyncUI("ok", "☁️ 已同步"); return true;
     } else if (json.status === "ok") {
-      state = loadLocal(pid);
-      await syncUpload();
-      return true;
-    } else {
-      setSyncUI("err", "⚠️ 密語錯誤");
-      return false;
-    }
-  } catch(e) {
-    state = loadLocal(pid);
-    setSyncUI("err", "⚠️ 離線模式");
-    return false;
-  }
+      state = loadLocal(pid); await syncUpload(); return true;
+    } else { setSyncUI("err", "⚠️ 密語錯誤"); return false; }
+  } catch(e) { state = loadLocal(pid); setSyncUI("err", "⚠️ 離線模式"); return false; }
 }
-
-async function manualCloudSync() {
-  if (!currentPlayerId) { openLoginModal(); return; }
-  await syncUpload();
-}
+async function manualCloudSync() { if (!currentPlayerId) { openLoginModal(); return; } await syncUpload(); }
 
 // ================= MATH HELPERS =================
 function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 function shuffle(arr) {
   const a = arr.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
 function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a || 1; }
 function lcm(a, b) { return Math.abs(a * b) / gcd(a, b); }
-
 function normFrac(w, n, d) {
-  const totalN = w * d + n;
-  const g = gcd(totalN, d);
-  const sn = totalN / g, sd = d / g;
+  const totalN = w * d + n, g = gcd(totalN, d), sn = totalN / g, sd = d / g;
   return { w: Math.floor(sn / sd), n: sn % sd, d: sd };
 }
 function fracHTML(w, n, d) {
@@ -1123,328 +1166,153 @@ function fracHTML(w, n, d) {
   const f = `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
   return w > 0 ? `<span class="mixed"><span class="whole">${w}</span>${f}</span>` : `<span class="mixed">${f}</span>`;
 }
-function rawFracHTML(n, d) {
-  return `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
-}
+function rawFracHTML(n, d) { return `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`; }
 
 // ================= DYNAMIC QUESTION GENERATORS =================
 function genFractionQuestion(gymKey, star) {
   if (gymKey === "fire") {
     const pairs = [[3,4],[3,5],[4,5],[5,6],[3,8],[4,9],[5,8],[2,3],[5,12],[3,10]];
     const [d1, d2] = pick(pairs);
-    const k1 = star === 1 ? randInt(2, 3) : randInt(3, 6);
-    const k2 = star === 1 ? randInt(2, 3) : randInt(3, 5);
+    const k1 = star === 1 ? randInt(2, 3) : randInt(3, 6), k2 = star === 1 ? randInt(2, 3) : randInt(3, 5);
     let n1 = randInt(1, d1 - 1); while (gcd(n1, d1) !== 1) n1 = randInt(1, d1 - 1);
     let n2 = randInt(1, d2 - 1); while (gcd(n2, d2) !== 1) n2 = randInt(1, d2 - 1);
-    const w1 = randInt(1, 5), w2 = randInt(1, 4);
-    const L = lcm(d1, d2);
+    const w1 = randInt(1, 5), w2 = randInt(1, 4), L = lcm(d1, d2);
     const ans = normFrac(w1 + w2, n1 * (L / d1) + n2 * (L / d2), L);
     const expr = `${fracHTML(w1, n1*k1, d1*k1)} ＋ ${fracHTML(w2, n2*k2, d2*k2)}`;
-    const distractors = [
-      normFrac(w1 + w2, n1 * (L / d1) + n2 * (L / d2) + 1, L),
-      normFrac(Math.max(1, ans.w - 1), ans.n, ans.d),
-      normFrac(ans.w, (ans.n + 2) % ans.d || 1, ans.d)
-    ];
-    return buildFracQ(
-      `計算（請化為最簡分數）：<div class="math-expr" style="margin-top:8px;">${expr} ＝ ？</div>`,
-      ans, distractors,
-      `先約分再通分！${fracHTML(w1, n1*k1, d1*k1)}＝${fracHTML(w1, n1, d1)}，${fracHTML(w2, n2*k2, d2*k2)}＝${fracHTML(w2, n2, d2)}，再用最小公倍數 ${L} 通分。`,
-      star
-    );
+    return buildFracQ(`計算（請化為最簡分數）：<div class="math-expr" style="margin-top:8px;">${expr} ＝ ？</div>`,
+      ans, [normFrac(w1 + w2, n1 * (L / d1) + n2 * (L / d2) + 1, L), normFrac(Math.max(1, ans.w - 1), ans.n, ans.d), normFrac(ans.w, (ans.n + 2) % ans.d || 1, ans.d)],
+      `先約分再通分！${fracHTML(w1, n1*k1, d1*k1)}＝${fracHTML(w1, n1, d1)}，${fracHTML(w2, n2*k2, d2*k2)}＝${fracHTML(w2, n2, d2)}，再用最小公倍數 ${L} 通分。`, star);
   }
   if (gymKey === "water") {
     const pairs = [[3,4],[4,5],[5,6],[3,8],[5,8],[4,6],[6,8],[5,10],[4,12]];
-    let [d1, d2] = pick(pairs);
-    let n1 = randInt(1, d1 - 1), n2 = randInt(1, d2 - 1);
+    let [d1, d2] = pick(pairs), n1 = randInt(1, d1 - 1), n2 = randInt(1, d2 - 1);
     if (n1 * d2 >= n2 * d1) { [d1, d2] = [d2, d1]; [n1, n2] = [n2, n1]; }
     if (n1 * d2 >= n2 * d1) { n1 = 1; d1 = 4; n2 = 5; d2 = 6; }
-    const w2 = randInt(1, 4);
-    const w1 = w2 + randInt(1, 4);
-    const L = lcm(d1, d2);
-    const diffN = (w1 * L + n1 * (L / d1)) - (w2 * L + n2 * (L / d2));
-    const ans = normFrac(0, diffN, L);
-    const dForgotW = normFrac(ans.w + w2, ans.n, ans.d);
-    const dForgotBorrow = normFrac(ans.w + 1, ans.n, ans.d);
-    const dWrongSub = normFrac(ans.w, Math.max(1, (ans.n + 2) % ans.d || 1), ans.d);
+    const w2 = randInt(1, 4), w1 = w2 + randInt(1, 4), L = lcm(d1, d2);
+    const ans = normFrac(0, (w1 * L + n1 * (L / d1)) - (w2 * L + n2 * (L / d2)), L);
     const k1 = star >= 2 ? randInt(2, 3) : 1;
     const expr = `${fracHTML(w1, n1*k1, d1*k1)} － ${fracHTML(w2, n2, d2)}`;
-    return buildFracQ(
-      `計算帶分數借位減法（最簡分數）：<div class="math-expr" style="margin-top:8px;">${expr} ＝ ？</div>`,
-      ans, [dForgotW, dForgotBorrow, dWrongSub],
-      `通分後分數不夠減，要向整數 ${w1} 借 1 變成 ${w1-1}，且記得減去後面的整數 ${w2}！`,
-      star
-    );
+    return buildFracQ(`計算帶分數借位減法（最簡分數）：<div class="math-expr" style="margin-top:8px;">${expr} ＝ ？</div>`,
+      ans, [normFrac(ans.w + w2, ans.n, ans.d), normFrac(ans.w + 1, ans.n, ans.d), normFrac(ans.w, Math.max(1, (ans.n + 2) % ans.d || 1), ans.d)],
+      `通分後分數不夠減，要向整數 ${w1} 借 1 變成 ${w1-1}，且記得減去後面的整數 ${w2}！`, star);
   }
-  const mode = randInt(0, 1);
-  const d1 = pick([4, 5, 6, 8]), d2 = pick([3, 4, 6, 8, 10]);
-  const L = lcm(d1, d2);
+  const mode = randInt(0, 1), d1 = pick([4, 5, 6, 8]), d2 = pick([3, 4, 6, 8, 10]), L = lcm(d1, d2);
   if (mode === 0) {
-    const w1 = randInt(4, 7), r1 = randInt(1, d1 - 1);
-    const impN = w1 * d1 + r1;
-    const w2 = randInt(1, w1 - 2), n2 = randInt(1, d2 - 1);
-    const diffN = impN * (L / d1) - (w2 * d2 + n2) * (L / d2);
-    const ans = normFrac(0, diffN, L);
-    const expr = `${rawFracHTML(impN, d1)} － ${fracHTML(w2, n2, d2)}`;
-    return buildFracQ(
-      `計算假分數與帶分數的運算：<div class="math-expr" style="margin-top:8px;">${expr} ＝ ？</div>`,
-      ans,
-      [normFrac(ans.w + 1, ans.n, ans.d), normFrac(Math.max(0, ans.w - 1), ans.n, ans.d), normFrac(ans.w, (ans.n + 1) % ans.d || 1, ans.d)],
-      `先把假分數 ${rawFracHTML(impN, d1)} 換成帶分數 ${fracHTML(w1, r1, d1)}，再通分成同分母相減最不容易出錯！`,
-      star
-    );
-  } else {
-    const items = [
-      { a: "紅豆", b: "空桶", u: "公斤" },
-      { a: "杏仁粉", b: "鐵桶", u: "公斤" },
-      { a: "果汁", b: "水壺", u: "公升" }
-    ];
-    const it = pick(items);
-    const k1 = randInt(2, 3), k2 = randInt(2, 3);
-    const aW = randInt(2, 4), aN = randInt(1, 3), aD = 4;
-    const tW = aW + randInt(1, 3), tN = randInt(1, 4), tD = 5;
-    const diff = (tW * 20 + tN * 4) - (aW * 20 + aN * 5);
-    const ans = normFrac(0, diff, 20);
-    const txt = `師傅把 ${fracHTML(aW, aN*k1, aD*k1)} ${it.u}的${it.a}倒進${it.b}後，連${it.b}共重 ${fracHTML(tW, tN*k2, tD*k2)} ${it.u}，請問${it.b}重幾${it.u}？（最簡分數）`;
-    return buildFracQ(
-      txt, ans,
-      [normFrac(ans.w + 1, ans.n, ans.d), normFrac(ans.w + aW, ans.n, ans.d), normFrac(ans.w, (ans.n + 3) % ans.d || 1, ans.d)],
-      `總重減去${it.a}重就是${it.b}重！先約分再通分成同分母 20，計算最輕鬆。`,
-      star
-    );
+    const w1 = randInt(4, 7), r1 = randInt(1, d1 - 1), impN = w1 * d1 + r1, w2 = randInt(1, w1 - 2), n2 = randInt(1, d2 - 1);
+    const ans = normFrac(0, impN * (L / d1) - (w2 * d2 + n2) * (L / d2), L);
+    return buildFracQ(`計算假分數與帶分數的運算：<div class="math-expr" style="margin-top:8px;">${rawFracHTML(impN, d1)} － ${fracHTML(w2, n2, d2)} ＝ ？</div>`,
+      ans, [normFrac(ans.w + 1, ans.n, ans.d), normFrac(Math.max(0, ans.w - 1), ans.n, ans.d), normFrac(ans.w, (ans.n + 1) % ans.d || 1, ans.d)],
+      `先把假分數 ${rawFracHTML(impN, d1)} 換成帶分數 ${fracHTML(w1, r1, d1)}，再通分成同分母相減最不容易出錯！`, star);
   }
+  const it = pick([{ a:"紅豆", b:"空桶", u:"公斤" }, { a:"杏仁粉", b:"鐵桶", u:"公斤" }, { a:"果汁", b:"水壺", u:"公升" }]);
+  const k1 = randInt(2, 3), k2 = randInt(2, 3), aW = randInt(2, 4), aN = randInt(1, 3), tW = aW + randInt(1, 3), tN = randInt(1, 4);
+  const ans = normFrac(0, (tW * 20 + tN * 4) - (aW * 20 + aN * 5), 20);
+  return buildFracQ(`師傅把 ${fracHTML(aW, aN*k1, 4*k1)} ${it.u}的${it.a}倒進${it.b}後，連${it.b}共重 ${fracHTML(tW, tN*k2, 5*k2)} ${it.u}，請問${it.b}重幾${it.u}？（最簡分數）`,
+    ans, [normFrac(ans.w + 1, ans.n, ans.d), normFrac(ans.w + aW, ans.n, ans.d), normFrac(ans.w, (ans.n + 3) % ans.d || 1, ans.d)],
+    `總重減去${it.a}重就是${it.b}重！先約分再通分成同分母 20，計算最輕鬆。`, star);
 }
-
 function buildFracQ(text, ans, distList, hint, star) {
-  const keyOf = f => `${f.w}_${f.n}_${f.d}`;
-  const seen = new Set([keyOf(ans)]);
+  const keyOf = f => `${f.w}_${f.n}_${f.d}`, seen = new Set([keyOf(ans)]);
   const opts = [{ html: fracHTML(ans.w, ans.n, ans.d), correct: true }];
-  for (const d of distList) {
-    if (d.w < 0) continue;
-    const k = keyOf(d);
-    if (!seen.has(k) && opts.length < 4) { seen.add(k); opts.push({ html: fracHTML(d.w, d.n, d.d), correct: false }); }
-  }
-  while (opts.length < 4) {
-    const f = normFrac(ans.w + randInt(0, 2), randInt(1, Math.max(2, ans.d - 1)), ans.d);
-    if (!seen.has(keyOf(f))) { seen.add(keyOf(f)); opts.push({ html: fracHTML(f.w, f.n, f.d), correct: false }); }
-  }
+  for (const d of distList) { if (d.w >= 0 && !seen.has(keyOf(d)) && opts.length < 4) { seen.add(keyOf(d)); opts.push({ html: fracHTML(d.w, d.n, d.d), correct: false }); } }
+  while (opts.length < 4) { const f = normFrac(ans.w + randInt(0, 2), randInt(1, Math.max(2, ans.d - 1)), ans.d); if (!seen.has(keyOf(f))) { seen.add(keyOf(f)); opts.push({ html: fracHTML(f.w, f.n, f.d), correct: false }); } }
   return { type: star === 3 ? "manual_frac" : "mcq", text, svg: "", options: shuffle(opts), answer: ans, answerHTML: fracHTML(ans.w, ans.n, ans.d), hint };
 }
 
 function makeGeoSVG(shape, b, h, slant, topB) {
-  if (shape === "para") {
-    return `<svg width="260" height="135" viewBox="0 0 260 135">
-      <polygon points="65,25 225,25 185,105 25,105" fill="#e6f4ea" stroke="#2f7d4b" stroke-width="2.5"/>
-      <line x1="65" y1="25" x2="65" y2="105" stroke="#d64545" stroke-width="2" stroke-dasharray="5,4"/>
-      <rect x="65" y="95" width="10" height="10" fill="none" stroke="#d64545" stroke-width="1.5"/>
-      <text x="105" y="124" font-size="14" font-weight="700" fill="#2c3338">底 ${b} cm</text>
-      <text x="72" y="70" font-size="14" font-weight="700" fill="#d64545">高 ${h} cm</text>
-      ${slant ? `<text x="18" y="62" font-size="13" fill="#6c757d">${slant} cm</text>` : ""}
-    </svg>`;
-  }
-  if (shape === "tri") {
-    return `<svg width="260" height="140" viewBox="0 0 260 140">
-      <polygon points="150,20 225,110 45,110" fill="#edf6fc" stroke="#2b82c9" stroke-width="2.5"/>
-      <line x1="150" y1="20" x2="150" y2="110" stroke="#d64545" stroke-width="2" stroke-dasharray="5,4"/>
-      <rect x="150" y="100" width="10" height="10" fill="none" stroke="#d64545" stroke-width="1.5"/>
-      <text x="115" y="130" font-size="14" font-weight="700" fill="#2c3338">底 ${b} cm</text>
-      <text x="156" y="72" font-size="14" font-weight="700" fill="#d64545">高 ${h} cm</text>
-      ${slant ? `<text x="64" y="58" font-size="13" fill="#6c757d">${slant} cm</text>` : ""}
-    </svg>`;
-  }
-  return `<svg width="260" height="140" viewBox="0 0 260 140">
-    <polygon points="80,25 180,25 220,108 40,108" fill="#fff5e6" stroke="#d99b26" stroke-width="2.5"/>
-    <line x1="80" y1="25" x2="80" y2="108" stroke="#d64545" stroke-width="2" stroke-dasharray="5,4"/>
-    <rect x="80" y="98" width="10" height="10" fill="none" stroke="#d64545" stroke-width="1.5"/>
-    <text x="108" y="19" font-size="13" font-weight="700" fill="#2c3338">上底 ${topB} cm</text>
-    <text x="105" y="128" font-size="13" font-weight="700" fill="#2c3338">下底 ${b} cm</text>
-    <text x="86" y="72" font-size="13" font-weight="700" fill="#d64545">高 ${h} cm</text>
-  </svg>`;
+  if (shape === "para") return `<svg width="260" height="135" viewBox="0 0 260 135"><polygon points="65,25 225,25 185,105 25,105" fill="#e6f4ea" stroke="#2f7d4b" stroke-width="2.5"/><line x1="65" y1="25" x2="65" y2="105" stroke="#d64545" stroke-width="2" stroke-dasharray="5,4"/><rect x="65" y="95" width="10" height="10" fill="none" stroke="#d64545" stroke-width="1.5"/><text x="105" y="124" font-size="14" font-weight="700" fill="#2c3338">底 ${b} cm</text><text x="72" y="70" font-size="14" font-weight="700" fill="#d64545">高 ${h} cm</text>${slant ? `<text x="18" y="62" font-size="13" fill="#6c757d">${slant} cm</text>` : ""}</svg>`;
+  if (shape === "tri") return `<svg width="260" height="140" viewBox="0 0 260 140"><polygon points="150,20 225,110 45,110" fill="#edf6fc" stroke="#2b82c9" stroke-width="2.5"/><line x1="150" y1="20" x2="150" y2="110" stroke="#d64545" stroke-width="2" stroke-dasharray="5,4"/><rect x="150" y="100" width="10" height="10" fill="none" stroke="#d64545" stroke-width="1.5"/><text x="115" y="130" font-size="14" font-weight="700" fill="#2c3338">底 ${b} cm</text><text x="156" y="72" font-size="14" font-weight="700" fill="#d64545">高 ${h} cm</text>${slant ? `<text x="64" y="58" font-size="13" fill="#6c757d">${slant} cm</text>` : ""}</svg>`;
+  return `<svg width="260" height="140" viewBox="0 0 260 140"><polygon points="80,25 180,25 220,108 40,108" fill="#fff5e6" stroke="#d99b26" stroke-width="2.5"/><line x1="80" y1="25" x2="80" y2="108" stroke="#d64545" stroke-width="2" stroke-dasharray="5,4"/><rect x="80" y="98" width="10" height="10" fill="none" stroke="#d64545" stroke-width="1.5"/><text x="108" y="19" font-size="13" font-weight="700" fill="#2c3338">上底 ${topB} cm</text><text x="105" y="128" font-size="13" font-weight="700" fill="#2c3338">下底 ${b} cm</text><text x="86" y="72" font-size="13" font-weight="700" fill="#d64545">高 ${h} cm</text></svg>`;
 }
-
 function genGeometryQuestion(gymKey, star) {
   if (gymKey === "fire") {
-    const isPara = randInt(0, 1) === 0;
-    const b = randInt(6, 16) * (star > 1 ? 2 : 1);
-    const h = randInt(4, 12);
-    const slant = h + randInt(2, 5);
+    const isPara = randInt(0, 1) === 0, b = randInt(6, 16) * (star > 1 ? 2 : 1), h = randInt(4, 12), slant = h + randInt(2, 5);
     const ans = isPara ? b * h : (b * h) / 2;
-    const svg = makeGeoSVG(isPara ? "para" : "tri", b, h, slant);
-    const txt = isPara
-      ? `請算出下面平行四邊形的面積是多少平方公分？（小心干擾邊！）`
-      : `請算出下面三角形的面積是多少平方公分？（找對垂直的高！）`;
-    const dist = isPara ? [b * slant, Math.round(b * h / 2), (b + slant) * 2] : [b * h, Math.round(b * slant / 2), b + h + slant];
-    return buildNumQ(txt, svg, ans, "平方公分", dist,
-      isPara ? `平行四邊形面積＝底 × 高＝${b} × ${h}＝${ans}（斜邊 ${slant} cm 不是高喔！）` : `三角形面積＝底 × 高 ÷ 2＝${b} × ${h} ÷ 2＝${ans}！`,
-      star);
+    return buildNumQ(isPara ? `請算出下面平行四邊形的面積是多少平方公分？（小心干擾邊！）` : `請算出下面三角形的面積是多少平方公分？（找對垂直的高！）`,
+      makeGeoSVG(isPara ? "para" : "tri", b, h, slant), ans, "平方公分",
+      isPara ? [b * slant, Math.round(b * h / 2), (b + slant) * 2] : [b * h, Math.round(b * slant / 2), b + h + slant],
+      isPara ? `平行四邊形面積＝底 × 高＝${b} × ${h}＝${ans}（斜邊 ${slant} cm 不是高喔！）` : `三角形面積＝底 × 高 ÷ 2＝${b} × ${h} ÷ 2＝${ans}！`, star);
   }
   if (gymKey === "water") {
-    const kind = pick(["tri", "trap"]);
-    if (kind === "tri") {
-      const b = randInt(6, 18), h = randInt(4, 14) * 2;
-      const ans = (b * h) / 2;
-      return buildNumQ(`這個三角形的面積是多少平方公分？`, makeGeoSVG("tri", b, h, 0), ans, "平方公分",
-        [b * h, b * h + 10, (b + h) * 2],
-        `三角形面積一定要記得除以 2：${b} × ${h} ÷ 2 ＝ ${ans}！`, star);
-    } else {
-      const topB = randInt(4, 12), botB = topB + randInt(4, 12);
-      const h = randInt(3, 9) * 2;
-      const ans = ((topB + botB) * h) / 2;
-      return buildNumQ(`請算出下面梯形的面積是多少平方公分？`, makeGeoSVG("trap", botB, h, 0, topB), ans, "平方公分",
-        [(topB + botB) * h, botB * h, topB * h],
-        `梯形面積＝(上底＋下底) × 高 ÷ 2＝(${topB}＋${botB}) × ${h} ÷ 2＝${ans}！`, star);
+    if (pick(["tri", "trap"]) === "tri") {
+      const b = randInt(6, 18), h = randInt(4, 14) * 2, ans = (b * h) / 2;
+      return buildNumQ(`這個三角形的面積是多少平方公分？`, makeGeoSVG("tri", b, h, 0), ans, "平方公分", [b * h, b * h + 10, (b + h) * 2], `三角形面積一定要記得除以 2：${b} × ${h} ÷ 2 ＝ ${ans}！`, star);
     }
+    const topB = randInt(4, 12), botB = topB + randInt(4, 12), h = randInt(3, 9) * 2, ans = ((topB + botB) * h) / 2;
+    return buildNumQ(`請算出下面梯形的面積是多少平方公分？`, makeGeoSVG("trap", botB, h, 0, topB), ans, "平方公分", [(topB + botB) * h, botB * h, topB * h], `梯形面積＝(上底＋下底) × 高 ÷ 2＝(${topB}＋${botB}) × ${h} ÷ 2＝${ans}！`, star);
   }
-  const kind = pick(["tri", "trap"]);
-  if (kind === "tri") {
-    const b = randInt(6, 16), h = randInt(5, 14);
-    const area = (b * h) / 2;
+  if (pick(["tri", "trap"]) === "tri") {
+    const b = randInt(6, 16), h = randInt(5, 14), area = (b * h) / 2;
     if (area % 1 !== 0) return genGeometryQuestion(gymKey, star);
-    return buildNumQ(`有一個三角形，底是 ${b} 公分，面積是 ${area} 平方公分，請問它的「高」是多少公分？`, "",
-      h, "公分", [Math.max(1, Math.floor(area / b)), h * 2, h + 2],
-      `反推三角形的高要先把面積乘以 2 再除以底：${area} × 2 ÷ ${b} ＝ ${h} 公分！`, star);
-  } else {
-    const topB = randInt(4, 10), botB = topB + randInt(4, 10);
-    const h = randInt(4, 12);
-    const area = ((topB + botB) * h) / 2;
-    if (area % 1 !== 0) return genGeometryQuestion(gymKey, star);
-    return buildNumQ(`一個梯形的上底是 ${topB} 公分、下底是 ${botB} 公分，面積是 ${area} 平方公分，請問「高」是幾公分？`, "",
-      h, "公分", [Math.max(1, Math.floor(area / (topB + botB))), h * 2, h + 3],
-      `反推梯形的高：面積 × 2 ÷ (上底＋下底)＝${area} × 2 ÷ (${topB}＋${botB})＝${h} 公分！`, star);
+    return buildNumQ(`有一個三角形，底是 ${b} 公分，面積是 ${area} 平方公分，請問它的「高」是多少公分？`, "", h, "公分", [Math.max(1, Math.floor(area / b)), h * 2, h + 2], `反推三角形的高：面積 × 2 ÷ 底＝${area} × 2 ÷ ${b} ＝ ${h} 公分！`, star);
   }
+  const topB = randInt(4, 10), botB = topB + randInt(4, 10), h = randInt(4, 12), area = ((topB + botB) * h) / 2;
+  if (area % 1 !== 0) return genGeometryQuestion(gymKey, star);
+  return buildNumQ(`一個梯形的上底是 ${topB} 公分、下底是 ${botB} 公分，面積是 ${area} 平方公分，請問「高」是幾公分？`, "", h, "公分", [Math.max(1, Math.floor(area / (topB + botB))), h * 2, h + 3], `反推梯形的高：面積 × 2 ÷ (上底＋下底)＝${area} × 2 ÷ (${topB}＋${botB})＝${h} 公分！`, star);
 }
 
 function genTimeQuestion(gymKey, star) {
   if (gymKey === "fire") {
-    const isDay = randInt(0, 1) === 0;
-    if (!isDay) {
-      const h = randInt(1, 3), m = randInt(25, 55), mult = randInt(3, 6);
-      const totM = (h * 60 + m) * mult;
+    if (randInt(0, 1) === 0) {
+      const h = randInt(1, 3), m = randInt(25, 55), mult = randInt(3, 6), totM = (h * 60 + m) * mult;
       const ansH = Math.floor(totM / 60), ansM = totM % 60;
-      const wrong100H = h * mult + Math.floor((m * mult) / 100);
-      const wrong100M = (m * mult) % 100;
-      return buildTimeQ(
-        `計算時間乘法：${h} 小時 ${m} 分鐘 × ${mult} ＝ ？`,
-        ansH, ansM, "小時", "分鐘",
-        [[wrong100H, wrong100M], [ansH - 1, ansM], [ansH, (ansM + 10) % 60]],
-        `時間是 60 進位！${m} × ${mult}＝${m*mult} 分，換算成 ${Math.floor(m*mult/60)} 小時 ${ansM} 分，再加上 ${h*mult} 小時＝${ansH} 小時 ${ansM} 分。`,
-        star
-      );
-    } else {
-      const d = randInt(1, 3), h = randInt(8, 20), mult = randInt(3, 5);
-      const totH = (d * 24 + h) * mult;
-      const ansD = Math.floor(totH / 24), ansH = totH % 24;
-      return buildTimeQ(
-        `計算時間乘法：${d} 日 ${h} 小時 × ${mult} ＝ ？`,
-        ansD, ansH, "日", "小時",
-        [[ansD + 1, ansH], [d * mult + Math.floor(h*mult/10), (h*mult)%10], [Math.max(1, ansD - 1), ansH]],
-        `1 日＝24 小時！${h} × ${mult}＝${h*mult} 小時＝${Math.floor(h*mult/24)} 日 ${ansH} 小時，共 ${ansD} 日 ${ansH} 小時。`,
-        star
-      );
+      return buildTimeQ(`計算時間乘法：${h} 小時 ${m} 分鐘 × ${mult} ＝ ？`, ansH, ansM, "小時", "分鐘",
+        [[h * mult + Math.floor((m * mult) / 100), (m * mult) % 100], [ansH - 1, ansM], [ansH, (ansM + 10) % 60]],
+        `時間是 60 進位！${m} × ${mult}＝${m*mult} 分＝${Math.floor(m*mult/60)} 小時 ${ansM} 分，共 ${ansH} 小時 ${ansM} 分。`, star);
     }
+    const d = randInt(1, 3), h = randInt(8, 20), mult = randInt(3, 5), totH = (d * 24 + h) * mult;
+    const ansD = Math.floor(totH / 24), ansH = totH % 24;
+    return buildTimeQ(`計算時間乘法：${d} 日 ${h} 小時 × ${mult} ＝ ？`, ansD, ansH, "日", "小時",
+      [[ansD + 1, ansH], [d * mult + Math.floor(h*mult/10), (h*mult)%10], [Math.max(1, ansD - 1), ansH]],
+      `1 日＝24 小時！${h} × ${mult}＝${h*mult} 小時＝${Math.floor(h*mult/24)} 日 ${ansH} 小時，共 ${ansD} 日 ${ansH} 小時。`, star);
   }
   if (gymKey === "water") {
-    const div = randInt(3, 6);
-    const ansH = randInt(1, 3), ansM = randInt(5, 55);
-    const totM = (ansH * 60 + ansM) * div;
-    const startH = Math.floor(totM / 60), startM = totM % 60;
-    return buildTimeQ(
-      `計算時間除法：${startH} 小時 ${startM} 分鐘 ÷ ${div} ＝ ？`,
-      ansH, ansM, "小時", "分鐘",
+    const div = randInt(3, 6), ansH = randInt(1, 3), ansM = randInt(5, 55), totM = (ansH * 60 + ansM) * div;
+    return buildTimeQ(`計算時間除法：${Math.floor(totM / 60)} 小時 ${totM % 60} 分鐘 ÷ ${div} ＝ ？`, ansH, ansM, "小時", "分鐘",
       [[ansH, (ansM + 15) % 60], [ansH + 1, ansM], [ansH, Math.max(1, ansM - 10)]],
-      `先除小時，剩下的小時餘數要「乘以 60」換成分鐘，加上原本的 ${startM} 分鐘再除以 ${div}！`,
-      star
-    );
+      `先除小時，剩下的小時餘數要「乘以 60」換成分鐘，加上原本的分鐘再除以 ${div}！`, star);
   }
-  const perM = randInt(25, 50), cnt = randInt(4, 7);
-  const totM = perM * cnt;
-  const ansH = Math.floor(totM / 60), ansM = totM % 60;
-  return buildTimeQ(
-    `機器製作一個手作披薩需要 ${perM} 分鐘，連續製作 ${cnt} 個披薩共需要多少時間？`,
-    ansH, ansM, "小時", "分鐘",
-    [[Math.floor(totM / 100), totM % 100], [ansH + 1, ansM], [ansH, (ansM + 10) % 60]],
-    `${perM} × ${cnt}＝${totM} 分鐘，除以 60 得到 ${ansH} 小時 ${ansM} 分鐘！`,
-    star
-  );
+  const perM = randInt(25, 50), cnt = randInt(4, 7), totM = perM * cnt;
+  return buildTimeQ(`機器製作一個手作披薩需要 ${perM} 分鐘，連續製作 ${cnt} 個披薩共需要多少時間？`, Math.floor(totM / 60), totM % 60, "小時", "分鐘",
+    [[Math.floor(totM / 100), totM % 100], [Math.floor(totM / 60) + 1, totM % 60], [Math.floor(totM / 60), (totM % 60 + 10) % 60]],
+    `${perM} × ${cnt}＝${totM} 分鐘，除以 60 得到 ${Math.floor(totM / 60)} 小時 ${totM % 60} 分鐘！`, star);
 }
-
 function buildTimeQ(text, u1, u2, lbl1, lbl2, distPairs, hint, star) {
-  const fmt = (a, b) => `${a} ${lbl1} ${b} ${lbl2}`;
-  const seen = new Set([fmt(u1, u2)]);
+  const fmt = (a, b) => `${a} ${lbl1} ${b} ${lbl2}`, seen = new Set([fmt(u1, u2)]);
   const opts = [{ html: fmt(u1, u2), correct: true }];
-  for (const [a, b] of distPairs) {
-    if (a < 0 || b < 0) continue;
-    const s = fmt(a, b);
-    if (!seen.has(s) && opts.length < 4) { seen.add(s); opts.push({ html: s, correct: false }); }
-  }
-  while (opts.length < 4) {
-    const a = Math.max(0, u1 + randInt(-1, 2)), b = (u2 + randInt(5, 25)) % 60;
-    const s = fmt(a, b);
-    if (!seen.has(s)) { seen.add(s); opts.push({ html: s, correct: false }); }
-  }
+  for (const [a, b] of distPairs) { if (a >= 0 && b >= 0 && !seen.has(fmt(a, b)) && opts.length < 4) { seen.add(fmt(a, b)); opts.push({ html: fmt(a, b), correct: false }); } }
+  while (opts.length < 4) { const s = fmt(Math.max(0, u1 + randInt(-1, 2)), (u2 + randInt(5, 25)) % 60); if (!seen.has(s)) { seen.add(s); opts.push({ html: s, correct: false }); } }
   return { type: star === 3 ? "manual_time" : "mcq", text, svg: "", options: shuffle(opts), answer: { u1, u2, lbl1, lbl2 }, answerHTML: fmt(u1, u2), hint };
 }
 
 function makeBoxSVG(l, w, h) {
-  return `<svg width="240" height="145" viewBox="0 0 240 145">
-    <polygon points="45,45 145,45 185,20 85,20" fill="#dff2fc" stroke="#2b82c9" stroke-width="2"/>
-    <polygon points="45,45 145,45 145,115 45,115" fill="#edf6fc" stroke="#2b82c9" stroke-width="2"/>
-    <polygon points="145,45 185,20 185,90 145,115" fill="#b8ddf5" stroke="#2b82c9" stroke-width="2"/>
-    <text x="78" y="133" font-size="13" font-weight="700" fill="#2c3338">長 ${l} cm</text>
-    <text x="168" y="114" font-size="13" font-weight="700" fill="#2c3338">寬 ${w} cm</text>
-    <text x="190" y="62" font-size="13" font-weight="700" fill="#d64545">高 ${h} cm</text>
-  </svg>`;
+  return `<svg width="240" height="145" viewBox="0 0 240 145"><polygon points="45,45 145,45 185,20 85,20" fill="#dff2fc" stroke="#2b82c9" stroke-width="2"/><polygon points="45,45 145,45 145,115 45,115" fill="#edf6fc" stroke="#2b82c9" stroke-width="2"/><polygon points="145,45 185,20 185,90 145,115" fill="#b8ddf5" stroke="#2b82c9" stroke-width="2"/><text x="78" y="133" font-size="13" font-weight="700" fill="#2c3338">長 ${l} cm</text><text x="168" y="114" font-size="13" font-weight="700" fill="#2c3338">寬 ${w} cm</text><text x="190" y="62" font-size="13" font-weight="700" fill="#d64545">高 ${h} cm</text></svg>`;
 }
-
 function genCubeQuestion(gymKey, star) {
   if (gymKey === "fire") {
-    const bank = [
-      { q: "一個長方體總共有幾個「頂點」、幾條「邊」、幾個「面」？", ans: "8個頂點、12條邊、6個面",
-        dist: ["6個頂點、12條邊、8個面", "8個頂點、8條邊、6個面", "12個頂點、8條邊、6個面"],
-        hint: "正方體和長方體都是：8 個頂點、12 條邊、6 個面！" },
-      { q: "一個正方體的每條邊長都是 7 公分，請問它的「所有邊長總和」是多少公分？", num: 84, unit: "公分",
-        dist: [42, 49, 294], hint: "正方體有 12 條等長的邊：7 × 12 ＝ 84 公分！" },
-      { q: "在長方體中，互為「相對」的兩個面有什麼關係？", ans: "形狀大小完全相同且互相平行",
-        dist: ["互相垂直且大小不同", "只有面積一樣但形狀不同", "一定都是正方形"],
-        hint: "長方體有三組相對的面，每一組相對面都完全全等且互相平行！" }
-    ];
-    const item = pick(bank);
+    const item = pick([
+      { q: "一個長方體總共有幾個「頂點」、幾條「邊」、幾個「面」？", ans: "8個頂點、12條邊、6個面", dist: ["6個頂點、12條邊、8個面", "8個頂點、8條邊、6個面", "12個頂點、8條邊、6個面"], hint: "正方體和長方體都是：8 個頂點、12 條邊、6 個面！" },
+      { q: "一個正方體的每條邊長都是 7 公分，請問它的「所有邊長總和」是多少公分？", num: 84, unit: "公分", dist: [42, 49, 294], hint: "正方體有 12 條等長的邊：7 × 12 ＝ 84 公分！" },
+      { q: "在長方體中，互為「相對」的兩個面有什麼關係？", ans: "形狀大小完全相同且互相平行", dist: ["互相垂直且大小不同", "只有面積一樣但形狀不同", "一定都是正方形"], hint: "長方體有三組相對的面，每一組相對面都完全全等且互相平行！" }
+    ]);
     if (item.num !== undefined) return buildNumQ(item.q, "", item.num, item.unit, item.dist, item.hint, star);
-    const opts = shuffle([{ html: item.ans, correct: true }, ...item.dist.map(d => ({ html: d, correct: false }))]);
-    return { type: "mcq", text: item.q, svg: "", options: opts, answer: item.ans, answerHTML: item.ans, hint: item.hint };
+    return { type: "mcq", text: item.q, svg: "", options: shuffle([{ html: item.ans, correct: true }, ...item.dist.map(d => ({ html: d, correct: false }))]), answer: item.ans, answerHTML: item.ans, hint: item.hint };
   }
   if (gymKey === "water") {
-    const isCube = randInt(0, 1) === 0;
-    if (isCube) {
+    if (randInt(0, 1) === 0) {
       const s = randInt(4, 11), ans = s * s * 6;
-      return buildNumQ(`一個邊長為 ${s} 公分的正方體，它的「表面積」是多少平方公分？`, makeBoxSVG(s, s, s),
-        ans, "平方公分", [s * s * 4, s * s * s, s * 12],
-        `正方體表面積＝邊長 × 邊長 × 6＝${s} × ${s} × 6＝${ans} 平方公分！`, star);
-    } else {
-      const l = randInt(6, 12), w = randInt(4, 8), h = randInt(3, 7);
-      const ans = (l * w + w * h + l * h) * 2;
-      return buildNumQ(`請算出這個長方體的「表面積」是多少平方公分？`, makeBoxSVG(l, w, h),
-        ans, "平方公分", [l * w + w * h + l * h, l * w * h, (l + w + h) * 4],
-        `長方體表面積＝(長×寬 ＋ 寬×高 ＋ 長×高) × 2＝(${l*w}＋${w*h}＋${l*h}) × 2＝${ans}！`, star);
+      return buildNumQ(`一個邊長為 ${s} 公分的正方體，它的「表面積」是多少平方公分？`, makeBoxSVG(s, s, s), ans, "平方公分", [s * s * 4, s * s * s, s * 12], `正方體表面積＝邊長 × 邊長 × 6＝${s} × ${s} × 6＝${ans} 平方公分！`, star);
     }
+    const l = randInt(6, 12), w = randInt(4, 8), h = randInt(3, 7), ans = (l * w + w * h + l * h) * 2;
+    return buildNumQ(`請算出這個長方體的「表面積」是多少平方公分？`, makeBoxSVG(l, w, h), ans, "平方公分", [l * w + w * h + l * h, l * w * h, (l + w + h) * 4], `長方體表面積＝(長×寬 ＋ 寬×高 ＋ 長×高) × 2＝${ans}！`, star);
   }
-  const l = randInt(8, 15), w = randInt(5, 10), h = randInt(4, 8);
-  const ans = l * w + (l * h + w * h) * 2;
-  const full = (l * w + l * h + w * h) * 2;
-  return buildNumQ(`有一個「無蓋」長方體玻璃魚缸，長 ${l} 公分、寬 ${w} 公分、高 ${h} 公分，製作這個魚缸需要多少平方公分的玻璃？`,
-    makeBoxSVG(l, w, h), ans, "平方公分", [full, l * w * h, (l * h + w * h) * 2],
-    `無蓋魚缸少了「上面」那一塊！所以只算 1 個底面 (${l}×${w}) ＋ 4 個側面＝${ans} 平方公分！`, star);
+  const l = randInt(8, 15), w = randInt(5, 10), h = randInt(4, 8), ans = l * w + (l * h + w * h) * 2;
+  return buildNumQ(`有一個「無蓋」長方體玻璃魚缸，長 ${l} 公分、寬 ${w} 公分、高 ${h} 公分，製作這個魚缸需要多少平方公分的玻璃？`, makeBoxSVG(l, w, h), ans, "平方公分", [(l * w + l * h + w * h) * 2, l * w * h, (l * h + w * h) * 2], `無蓋魚缸少了「上面」那一塊！只算 1 個底面 (${l}×${w}) ＋ 4 個側面＝${ans} 平方公分！`, star);
 }
-
 function buildNumQ(text, svg, ans, unit, distList, hint, star) {
-  const seen = new Set([ans]);
-  const opts = [{ html: `${ans} ${unit}`, correct: true }];
-  for (const d of distList) {
-    if (d > 0 && !seen.has(d) && opts.length < 4) { seen.add(d); opts.push({ html: `${d} ${unit}`, correct: false }); }
-  }
-  while (opts.length < 4) {
-    const d = Math.max(1, ans + randInt(-12, 18));
-    if (!seen.has(d)) { seen.add(d); opts.push({ html: `${d} ${unit}`, correct: false }); }
-  }
+  const seen = new Set([ans]), opts = [{ html: `${ans} ${unit}`, correct: true }];
+  for (const d of distList) { if (d > 0 && !seen.has(d) && opts.length < 4) { seen.add(d); opts.push({ html: `${d} ${unit}`, correct: false }); } }
+  while (opts.length < 4) { const d = Math.max(1, ans + randInt(-12, 18)); if (!seen.has(d)) { seen.add(d); opts.push({ html: `${d} ${unit}`, correct: false }); } }
   return { type: star === 3 ? "manual_num" : "mcq", text, svg, unit, options: shuffle(opts), answer: ans, answerHTML: `${ans} ${unit}`, hint };
 }
 
@@ -1452,107 +1320,32 @@ function buildNumQ(text, svg, ans, unit, distList, hint, star) {
 function genDetectiveRound(islandId) {
   const isClean = Math.random() < 0.25;
   if (islandId === "fraction") {
-    if (isClean) {
-      return {
-        prompt: `檢查這題計算有沒有錯：${fracHTML(3, 10, 15)} ＋ ${fracHTML(1, 6, 12)}`,
-        steps: [
-          `先約分：${fracHTML(3, 2, 3)} ＋ ${fracHTML(1, 1, 2)}`,
-          `找最小公倍數 6 通分：${fracHTML(3, 4, 6)} ＋ ${fracHTML(1, 3, 6)}`,
-          `相加並進位：${fracHTML(4, 7, 6)} ＝ ${fracHTML(5, 1, 6)}`
-        ],
-        bugIndex: -1, explain: "每一步的約分、通分和進位都完全正確，檢驗合格！"
-      };
-    }
+    if (isClean) return { prompt: `檢查這題計算有沒有錯：${fracHTML(3, 10, 15)} ＋ ${fracHTML(1, 6, 12)}`, steps: [`先約分：${fracHTML(3, 2, 3)} ＋ ${fracHTML(1, 1, 2)}`, `找最小公倍數 6 通分：${fracHTML(3, 4, 6)} ＋ ${fracHTML(1, 3, 6)}`, `相加並進位：${fracHTML(4, 7, 6)} ＝ ${fracHTML(5, 1, 6)}`], bugIndex: -1, explain: "每一步的約分、通分和進位都完全正確，檢驗合格！" };
     return pick([
-      {
-        prompt: `檢查帶分數借位減法：${fracHTML(4, 3, 10)} － ${fracHTML(1, 3, 4)}`,
-        steps: [
-          `通分成同分母 20：${fracHTML(4, 6, 20)} － ${fracHTML(1, 15, 20)}`,
-          `向整數 4 借 1：${fracHTML(3, 26, 20)} － ${rawFracHTML(15, 20)}`,
-          `相減得到答案：${fracHTML(3, 11, 20)}`
-        ],
-        bugIndex: 1,
-        reasons: ["借位時不小心把後面的整數 1 弄丟了", "通分後的分母應該要是 40", "借 1 應該把分子加 10 不是加 20"],
-        correctReason: 0, explain: "步驟 ② 把原本的 1 又 15/20 漏寫了整數 1！正確答案應為 2 又 11/20。"
-      },
-      {
-        prompt: `檢查異分母加法：${fracHTML(2, 5, 6)} ＋ ${fracHTML(3, 7, 12)}`,
-        steps: [
-          `通分成同分母 12：${fracHTML(2, 10, 12)} ＋ ${fracHTML(3, 7, 12)}`,
-          `整數加整數、分子加分子：${fracHTML(5, 17, 12)}`,
-          `假分數換帶分數：${fracHTML(6, 7, 12)}`
-        ],
-        bugIndex: 2,
-        reasons: ["17 ÷ 12 餘數是 5，不是 7", "通分時 5/6 應該變成 5/12", "整數相加應該是 6"],
-        correctReason: 0, explain: "17/12 換成帶分數是 1 又 5/12，所以答案應該是 6 又 5/12！"
-      }
+      { prompt: `檢查帶分數借位減法：${fracHTML(4, 3, 10)} － ${fracHTML(1, 3, 4)}`, steps: [`通分成同分母 20：${fracHTML(4, 6, 20)} － ${fracHTML(1, 15, 20)}`, `向整數 4 借 1：${fracHTML(3, 26, 20)} － ${rawFracHTML(15, 20)}`, `相減得到答案：${fracHTML(3, 11, 20)}`], bugIndex: 1, reasons: ["借位時不小心把後面的整數 1 弄丟了", "通分後的分母應該要是 40", "借 1 應該把分子加 10 不是加 20"], correctReason: 0, explain: "步驟 ② 把原本的 1 又 15/20 漏寫了整數 1！正確答案應為 2 又 11/20。" },
+      { prompt: `檢查異分母加法：${fracHTML(2, 5, 6)} ＋ ${fracHTML(3, 7, 12)}`, steps: [`通分成同分母 12：${fracHTML(2, 10, 12)} ＋ ${fracHTML(3, 7, 12)}`, `整數加整數、分子加分子：${fracHTML(5, 17, 12)}`, `假分數換帶分數：${fracHTML(6, 7, 12)}`], bugIndex: 2, reasons: ["17 ÷ 12 餘數是 5，不是 7", "通分時 5/6 應該變成 5/12", "整數相加應該是 6"], correctReason: 0, explain: "17/12 換成帶分數是 1 又 5/12，所以答案應該是 6 又 5/12！" }
     ]);
   }
   if (islandId === "geometry") {
-    if (isClean) {
-      return {
-        prompt: `檢查梯形面積（上底 6 cm、下底 10 cm、高 8 cm）：`,
-        steps: [`上底加下底：6 ＋ 10 ＝ 16`, `乘以高：16 × 8 ＝ 128`, `除以 2 得面積：128 ÷ 2 ＝ 64 平方公分`],
-        bugIndex: -1, explain: "梯形面積公式與計算完全正確！"
-      };
-    }
+    if (isClean) return { prompt: `檢查梯形面積（上底 6 cm、下底 10 cm、高 8 cm）：`, steps: [`上底加下底：6 ＋ 10 ＝ 16`, `乘以高：16 × 8 ＝ 128`, `除以 2 得面積：128 ÷ 2 ＝ 64 平方公分`], bugIndex: -1, explain: "梯形面積公式與計算完全正確！" };
     return pick([
-      {
-        prompt: `檢查三角形面積（底 12 cm、垂直高 8 cm、斜邊 10 cm）：`,
-        steps: [`找出底是 12 公分`, `底乘以高：12 × 8 ＝ 96`, `答：面積是 96 平方公分`],
-        bugIndex: 2,
-        reasons: ["三角形面積算完忘記除以 2", "應該要拿斜邊 10 公分來乘", "12 × 8 算錯了"],
-        correctReason: 0, explain: "三角形面積＝底 × 高 ÷ 2，忘記除以 2 啦！正確應為 48 平方公分。"
-      },
-      {
-        prompt: `檢查平行四邊形面積（底 15 cm、垂直高 6 cm、鄰邊 8 cm）：`,
-        steps: [`找出底是 15 公分`, `用底乘以旁邊的斜邊：15 × 8 ＝ 120`, `答：面積是 120 平方公分`],
-        bugIndex: 1,
-        reasons: ["拿斜邊當成高來乘了，應該要乘垂直高 6", "平行四邊形面積最後還要除以 2", "15 × 8 應該是 105"],
-        correctReason: 0, explain: "高一定要和底互相垂直！應該用 15 × 6 ＝ 90 平方公分。"
-      }
+      { prompt: `檢查三角形面積（底 12 cm、垂直高 8 cm、斜邊 10 cm）：`, steps: [`找出底是 12 公分`, `底乘以高：12 × 8 ＝ 96`, `答：面積是 96 平方公分`], bugIndex: 2, reasons: ["三角形面積算完忘記除以 2", "應該要拿斜邊 10 公分來乘", "12 × 8 算錯了"], correctReason: 0, explain: "三角形面積＝底 × 高 ÷ 2，忘記除以 2 啦！正確應為 48 平方公分。" },
+      { prompt: `檢查平行四邊形面積（底 15 cm、垂直高 6 cm、鄰邊 8 cm）：`, steps: [`找出底是 15 公分`, `用底乘以旁邊的斜邊：15 × 8 ＝ 120`, `答：面積是 120 平方公分`], bugIndex: 1, reasons: ["拿斜邊當成高來乘了，應該要乘垂直高 6", "平行四邊形面積最後還要除以 2", "15 × 8 應該是 105"], correctReason: 0, explain: "高一定要和底互相垂直！應該用 15 × 6 ＝ 90 平方公分。" }
     ]);
   }
   if (islandId === "time") {
-    if (isClean) {
-      return {
-        prompt: `檢查時間乘法：2 小時 40 分 × 3`,
-        steps: [`小時：2 × 3 ＝ 6 小時`, `分鐘：40 × 3 ＝ 120 分 ＝ 2 小時`, `合併：6 ＋ 2 ＝ 8 小時`],
-        bugIndex: -1, explain: "60 進位換算完全正確！"
-      };
-    }
-    return {
-      prompt: `檢查時間乘法：1 小時 35 分 × 4`,
-      steps: [`小時：1 × 4 ＝ 4 小時`, `分鐘：35 × 4 ＝ 140 分 ＝ 1 小時 40 分`, `合併：4 ＋ 1 ＝ 5 小時 40 分`],
-      bugIndex: 1,
-      reasons: ["用了 100 進位！140 分應是 2 小時 20 分", "35 × 4 應該是 120", "1 × 4 算錯了"],
-      correctReason: 0, explain: "1 小時＝60 分鐘，140 ÷ 60 ＝ 2 餘 20，所以是 2 小時 20 分，總共 6 小時 20 分！"
-    };
+    if (isClean) return { prompt: `檢查時間乘法：2 小時 40 分 × 3`, steps: [`小時：2 × 3 ＝ 6 小時`, `分鐘：40 × 3 ＝ 120 分 ＝ 2 小時`, `合併：6 ＋ 2 ＝ 8 小時`], bugIndex: -1, explain: "60 進位換算完全正確！" };
+    return { prompt: `檢查時間乘法：1 小時 35 分 × 4`, steps: [`小時：1 × 4 ＝ 4 小時`, `分鐘：35 × 4 ＝ 140 分 ＝ 1 小時 40 分`, `合併：4 ＋ 1 ＝ 5 小時 40 分`], bugIndex: 1, reasons: ["用了 100 進位！140 分應是 2 小時 20 分", "35 × 4 應該是 120", "1 × 4 算錯了"], correctReason: 0, explain: "1 小時＝60 分鐘，140 ÷ 60 ＝ 2 餘 20，所以是 2 小時 20 分，總共 6 小時 20 分！" };
   }
-  if (isClean) {
-    return {
-      prompt: `檢查正方體表面積（邊長 5 公分）：`,
-      steps: [`先算一個面的面積：5 × 5 ＝ 25`, `正方體有 6 個面`, `表面積：25 × 6 ＝ 150 平方公分`],
-      bugIndex: -1, explain: "正方體表面積計算完全正確！"
-    };
-  }
-  return {
-    prompt: `檢查「無蓋」長方體盒子的表面積（長 10、寬 6、高 4 公分）：`,
-    steps: [`算出三種面的面積：10×6＝60、6×4＝24、10×4＝40`, `把三種面加起來再乘以 2：(60＋24＋40)×2 ＝ 248`, `答：需要 248 平方公分的紙板`],
-    bugIndex: 1,
-    reasons: ["題目是「無蓋」盒子，多算了上面那一塊 60", "長方體應該有 8 個面", "60＋24＋40 算錯了"],
-    correctReason: 0, explain: "「無蓋」盒子只有 5 個面，要把上面那塊 10×6＝60 扣掉，正確是 188 平方公分！"
-  };
+  if (isClean) return { prompt: `檢查正方體表面積（邊長 5 公分）：`, steps: [`先算一個面的面積：5 × 5 ＝ 25`, `正方體有 6 個面`, `表面積：25 × 6 ＝ 150 平方公分`], bugIndex: -1, explain: "正方體表面積計算完全正確！" };
+  return { prompt: `檢查「無蓋」長方體盒子的表面積（長 10、寬 6、高 4 公分）：`, steps: [`算出三種面的面積：10×6＝60、6×4＝24、10×4＝40`, `把三種面加起來再乘以 2：(60＋24＋40)×2 ＝ 248`, `答：需要 248 平方公分的紙板`], bugIndex: 1, reasons: ["題目是「無蓋」盒子，多算了上面那一塊 60", "長方體應該有 8 個面", "60＋24＋40 算錯了"], correctReason: 0, explain: "「無蓋」盒子只有 5 個面，要把上面那塊 10×6＝60 扣掉，正確是 188 平方公分！" };
 }
 
 // ================= NAVIGATION & RENDERING =================
 let activeIslandId = null;
-
 function showView(name) {
   currentView = name;
-  ["home", "island", "battle", "dex"].forEach(v => {
-    document.getElementById("view-" + v).classList.toggle("hidden", v !== name);
-  });
+  ["home", "island", "battle", "dex"].forEach(v => document.getElementById("view-" + v).classList.toggle("hidden", v !== name));
   if (name === "home") renderHome();
   if (name === "island") renderIsland(activeIslandId);
   if (name === "dex") renderDex();
@@ -1560,34 +1353,28 @@ function showView(name) {
 }
 
 function renderHome() {
-  const s = computeSummary();
-  const isMc = currentTheme === "mc";
+  const s = computeSummary(), isMc = currentTheme === "mc";
   document.getElementById("nav-trainer").textContent = currentPlayerId ? currentPlayerId.split("#")[0] : "未登入";
   document.getElementById("home-trainer-name").textContent = currentPlayerId || "尚未登入（點擊右上角報到）";
   document.getElementById("st-badges").textContent = s.badgeCount;
   document.getElementById("st-answered").textContent = s.totalAnswered;
   document.getElementById("st-acc").textContent = s.overallAcc;
 
-  // MC XP Bar calc
   const lv = 1 + Math.floor(s.badgeCount / 2);
   const pct = Math.min(100, Math.max(8, Math.round((s.badgeCount / 40) * 100)));
   document.getElementById("mc-xp-txt").textContent = `Lv.${lv}（已收集 ${s.badgeCount} 枚）`;
   document.getElementById("mc-xp-fill").style.width = pct + "%";
 
-  const grid = document.getElementById("island-grid");
-  grid.innerHTML = ISLANDS.map(isl => {
+  document.getElementById("island-grid").innerHTML = ISLANDS.map(isl => {
     const locked = isl.id === "cube" && !state.unlockedCube;
     const dots = isl.gyms.map(g => {
       const lv = state.badges[`${isl.id}_${g.key}`] || 0;
       if (isMc) {
         const cls = lv === 3 ? "mc-diamond" : lv === 2 ? "mc-gold" : lv === 1 ? "mc-iron" : "";
-        const txt = lv === 3 ? "💎" : lv === 2 ? "🟨" : lv === 1 ? "⬜" : "・";
-        return `<span class="b-dot ${cls}" title="${gymName(g)}">${txt}</span>`;
-      } else {
-        const cls = lv === 3 ? "gold" : lv === 2 ? "silver" : lv === 1 ? "bronze" : "";
-        const txt = lv === 3 ? "金" : lv === 2 ? "銀" : lv === 1 ? "銅" : "・";
-        return `<span class="b-dot ${cls}" title="${gymName(g)}">${txt}</span>`;
+        return `<span class="b-dot ${cls}" title="${gymName(g)}">${lv===3?"💎":lv===2?"🟨":lv===1?"⬜":"・"}</span>`;
       }
+      const cls = lv === 3 ? "gold" : lv === 2 ? "silver" : lv === 1 ? "bronze" : "";
+      return `<span class="b-dot ${cls}" title="${gymName(g)}">${lv===3?"金":lv===2?"銀":lv===1?"銅":"・"}</span>`;
     }).join("") + (isMc
       ? `<span class="b-dot ${(state.detective[isl.id]||0)>0?'mc-emerald':''}" title="紅石拆彈綠寶石">${(state.detective[isl.id]||0)>0?'💚':'🧨'}</span>`
       : `<span class="b-dot ${(state.detective[isl.id]||0)>0?'det':''}" title="偵探徽章">🔍</span>`);
@@ -1595,8 +1382,7 @@ function renderHome() {
     return `<div class="island-card ${locked?'locked':''}" onclick="${locked ? 'alert(\'這區還沒教到喔！請家長到右上角「家長專區」解鎖。\')' : `openIsland('${isl.id}')`}">
       ${locked ? '<span class="lock-tag">🔒 待解鎖</span>' : ''}
       <div>
-        <div class="biome-banner">${MC_BIOME_SVG[isl.id]}</div>
-        <div class="island-icon">${isl.icon}</div>
+        <div class="art-banner">${artImgHTML(currentTheme, isl.id, islandName(isl))}</div>
         <h3 class="island-name">${islandName(isl)}</h3>
         <div class="island-sub">${isl.unit}</div>
       </div>
@@ -1605,60 +1391,47 @@ function renderHome() {
   }).join("");
 }
 
-function openIsland(id) {
-  activeIslandId = id;
-  showView("island");
-}
+function openIsland(id) { activeIslandId = id; showView("island"); }
 
 function renderIsland(id) {
-  const isl = ISLANDS.find(x => x.id === id);
-  const isMc = currentTheme === "mc";
-  const legOwned = !!state.legendaries[isl.legendary];
-  const legInfo = getCreature(isl.legendary);
+  const isl = ISLANDS.find(x => x.id === id), isMc = currentTheme === "mc";
+  const legOwned = !!state.legendaries[isl.legendary], legInfo = getCreature(isl.legendary);
   document.getElementById("island-header-card").innerHTML = `
-    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <div class="island-hero-bg">${artImgHTML(currentTheme, isl.id, islandName(isl))}</div>
+    <div class="island-hero-overlay">
       <div>
-        <h2 style="margin:0;">${isMc ? "⛏️" : isl.icon} ${islandName(isl)} — ${isl.unit}</h2>
-        <p style="margin:4px 0 0;color:var(--muted);font-size:0.9rem;">
+        <h2 style="margin:0;text-shadow:0 2px 6px rgba(0,0,0,0.45);">${isMc ? "⛏️" : isl.icon} ${islandName(isl)} — ${isl.unit}</h2>
+        <p style="margin:6px 0 0;font-size:0.92rem;text-shadow:0 1px 4px rgba(0,0,0,0.5);">
           ${isMc ? "集滿 3 顆💎鑽石可召喚終極 Boss：" : "集滿 3 枚🥇金徽章可解鎖傳說神獸："}
           <strong>${legInfo.name}</strong> ${legOwned ? "✅ 已征服！" : "🔒 尚未解鎖"}
         </p>
       </div>
-      <div style="width:66px;height:66px;opacity:${legOwned?1:0.28};filter:${legOwned?'none':'grayscale(1)'};">${legInfo.svg}</div>
+      <div style="width:68px;height:68px;background:rgba(255,255,255,0.88);border-radius:12px;padding:4px;opacity:${legOwned?1:0.45};filter:${legOwned?'none':'grayscale(1)'};">${legInfo.svg}</div>
     </div>`;
 
-  const gymGrid = document.getElementById("gym-grid");
   const cards = isl.gyms.map(g => {
-    const lv = state.badges[`${isl.id}_${g.key}`] || 0;
-    const pet = getCreature(g.key);
-    const t1 = isMc ? "★ 鐵錠級（選擇暖身）" : "★ 見習級（選擇暖身）";
-    const t2 = isMc ? "★★ 黃金級（陷阱進階）" : "★★ 精英級（陷阱進階）";
-    const t3 = isMc ? "★★★ 鑽石級（手動填答）" : "★★★ 大師級（手動填答）";
+    const lv = state.badges[`${isl.id}_${g.key}`] || 0, pet = getCreature(g.key);
     return `<div class="gym-card ${g.key}">
       <div class="gym-head">
         <div class="pet-avatar">${pet.svg}</div>
-        <div>
-          <h3 class="gym-title">${gymName(g)}（${pet.name}）</h3>
-          <div class="gym-desc">${g.desc}</div>
-        </div>
+        <div><h3 class="gym-title">${gymName(g)}（${pet.name}）</h3><div class="gym-desc">${g.desc}</div></div>
       </div>
       <div class="star-btns">
         <button class="star-btn ${lv>=1?'cleared':''}" onclick="startGym('${isl.id}','${g.key}',1)">
-          <span>${t1}</span><span class="tag">${lv>=1 ? (isMc?'⬜ 已獲鐵錠':'🥉 已拿銅牌') : '5 題'}</span>
+          <span>${isMc?"★ 鐵錠級（選擇暖身）":"★ 見習級（選擇暖身）"}</span><span class="tag">${lv>=1?(isMc?'⬜ 已獲鐵錠':'🥉 已拿銅牌'):'5 題'}</span>
         </button>
         <button class="star-btn ${lv>=2?'cleared':''}" onclick="startGym('${isl.id}','${g.key}',2)">
-          <span>${t2}</span><span class="tag">${lv>=2 ? (isMc?'🟨 已獲黃金':'🥈 已拿銀牌') : '6 題'}</span>
+          <span>${isMc?"★★ 黃金級（陷阱進階）":"★★ 精英級（陷阱進階）"}</span><span class="tag">${lv>=2?(isMc?'🟨 已獲黃金':'🥈 已拿銀牌'):'6 題'}</span>
         </button>
         <button class="star-btn ${lv>=3?'cleared':''}" onclick="startGym('${isl.id}','${g.key}',3)">
-          <span>${t3}</span><span class="tag">${lv>=3 ? (isMc?'💎 已獲鑽石':'🥇 已拿金牌') : '6 題＋錯題再戰'}</span>
+          <span>${isMc?"★★★ 鑽石級（手動填答）":"★★★ 大師級（手動填答）"}</span><span class="tag">${lv>=3?(isMc?'💎 已獲鑽石':'🥇 已拿金牌'):'6 題＋錯題再戰'}</span>
         </button>
       </div>
     </div>`;
   }).join("");
 
-  const detWins = state.detective[isl.id] || 0;
-  const detPet = getCreature("detective");
-  const detCard = `<div class="gym-card detective">
+  const detWins = state.detective[isl.id] || 0, detPet = getCreature("detective");
+  document.getElementById("gym-grid").innerHTML = cards + `<div class="gym-card detective">
     <div class="gym-head">
       <div class="pet-avatar">${detPet.svg}</div>
       <div>
@@ -1673,67 +1446,45 @@ function renderIsland(id) {
       </button>
     </div>
   </div>`;
-
-  gymGrid.innerHTML = cards + detCard;
 }
 
 // ================= BATTLE ENGINE =================
 let battle = null;
-
 function startGym(islandId, gymKey, star) {
-  const count = star === 1 ? 5 : 6;
-  const queue = [];
+  const count = star === 1 ? 5 : 6, queue = [];
   for (let i = 0; i < count; i++) queue.push(generateOne(islandId, gymKey, star, false));
   battle = { mode: "gym", islandId, gymKey, star, queue, idx: 0, right: 0, total: 0, combo: 0, maxCombo: 0, answered: false };
-  const isl = ISLANDS.find(x => x.id === islandId);
-  const gym = isl.gyms.find(x => x.key === gymKey);
-  const isMc = currentTheme === "mc";
+  const isl = ISLANDS.find(x => x.id === islandId), gym = isl.gyms.find(x => x.key === gymKey), isMc = currentTheme === "mc";
+  setBattleBackdrop(islandId);
   document.getElementById("battle-title").textContent = `${islandName(isl)}・${gymName(gym)}`;
-  document.getElementById("battle-sub").textContent = isMc
-    ? (star===1?"★ 鐵錠級":star===2?"★★ 黃金級":"★★★ 鑽石級（手動填答＋弱點再戰）")
-    : (star===1?"★ 見習級":star===2?"★★ 精英級":"★★★ 大師級（手動填答＋弱點再戰）");
+  document.getElementById("battle-sub").textContent = isMc ? (star===1?"★ 鐵錠級":star===2?"★★ 黃金級":"★★★ 鑽石級（手動填答＋弱點再戰）") : (star===1?"★ 見習級":star===2?"★★ 精英級":"★★★ 大師級（手動填答＋弱點再戰）");
   document.getElementById("fighter-player").innerHTML = getCreature(gymKey).svg;
   document.getElementById("fighter-boss").innerHTML = getCreature(isl.legendary).svg;
-  showView("battle");
-  renderQuestion();
+  showView("battle"); renderQuestion();
 }
-
 function generateOne(islandId, gymKey, star, isRetry) {
-  let q;
-  if (islandId === "fraction") q = genFractionQuestion(gymKey, star);
-  else if (islandId === "geometry") q = genGeometryQuestion(gymKey, star);
-  else if (islandId === "time") q = genTimeQuestion(gymKey, star);
-  else q = genCubeQuestion(gymKey, star);
-  q.isRetry = isRetry;
-  return q;
+  const q = islandId === "fraction" ? genFractionQuestion(gymKey, star) : islandId === "geometry" ? genGeometryQuestion(gymKey, star) : islandId === "time" ? genTimeQuestion(gymKey, star) : genCubeQuestion(gymKey, star);
+  q.isRetry = isRetry; return q;
 }
-
 function startDetective(islandId) {
-  const queue = [];
-  for (let i = 0; i < 5; i++) queue.push(genDetectiveRound(islandId));
+  const queue = []; for (let i = 0; i < 5; i++) queue.push(genDetectiveRound(islandId));
   battle = { mode: "detective", islandId, gymKey: "detective", star: 3, queue, idx: 0, right: 0, total: 0, combo: 0, maxCombo: 0, answered: false };
-  const isl = ISLANDS.find(x => x.id === islandId);
-  const isMc = currentTheme === "mc";
+  const isl = ISLANDS.find(x => x.id === islandId), isMc = currentTheme === "mc";
+  setBattleBackdrop(islandId);
   document.getElementById("battle-title").textContent = `${islandName(isl)}・${isMc ? "🧨 紅石陷阱拆除" : "🕵️ 精靈偵探挑戰"}`;
   document.getElementById("battle-sub").textContent = "找出哪一步有粗心錯誤，或判斷完全沒錯！";
   document.getElementById("fighter-player").innerHTML = getCreature("fire").svg;
   document.getElementById("fighter-boss").innerHTML = getCreature("detective").svg;
-  showView("battle");
-  renderQuestion();
+  showView("battle"); renderQuestion();
 }
-
 function exitBattle() { battle = null; showView("island"); }
 
 function renderQuestion() {
-  const q = battle.queue[battle.idx];
-  battle.answered = false;
-  const pct = Math.round((battle.idx / battle.queue.length) * 100);
-  document.getElementById("battle-prog").style.width = pct + "%";
+  const q = battle.queue[battle.idx]; battle.answered = false;
+  document.getElementById("battle-prog").style.width = Math.round((battle.idx / battle.queue.length) * 100) + "%";
   document.getElementById("battle-step-txt").textContent = `${battle.idx + 1} / ${battle.queue.length}`;
   document.getElementById("battle-combo").textContent = `🔥 Combo ${battle.combo}`;
-
-  const fb = document.getElementById("q-feedback");
-  fb.className = "feedback-box"; fb.innerHTML = "";
+  const fb = document.getElementById("q-feedback"); fb.className = "feedback-box"; fb.innerHTML = "";
   document.getElementById("btn-next-q").classList.add("hidden");
 
   if (battle.mode === "detective") {
@@ -1741,79 +1492,38 @@ function renderQuestion() {
     document.getElementById("q-tag-wrap").innerHTML = `<span class="q-tag">${isMc ? "🧨 拆彈回合" : "🕵️ 偵探回合"} ${battle.idx + 1}</span>`;
     document.getElementById("q-text").innerHTML = q.prompt;
     document.getElementById("q-svg").innerHTML = "";
-    const stepsHTML = q.steps.map((s, i) => `
-      <button class="step-card" id="step-btn-${i}" onclick="pickDetStep(${i})">
-        <span class="step-num">步驟 ${i+1}</span><span>${s}</span>
-      </button>`).join("");
-    document.getElementById("q-interactive").innerHTML = `
-      <div class="step-list">${stepsHTML}</div>
-      <button class="no-bug-btn" id="btn-nobug" onclick="pickNoBug()">✅ 檢驗合格，這題完全沒錯！</button>
-      <div id="det-reason-area" style="margin-top:12px;"></div>`;
+    document.getElementById("q-interactive").innerHTML = `<div class="step-list">${q.steps.map((s, i) => `<button class="step-card" id="step-btn-${i}" onclick="pickDetStep(${i})"><span class="step-num">步驟 ${i+1}</span><span>${s}</span></button>`).join("")}</div><button class="no-bug-btn" id="btn-nobug" onclick="pickNoBug()">✅ 檢驗合格，這題完全沒錯！</button><div id="det-reason-area" style="margin-top:12px;"></div>`;
     return;
   }
-
-  document.getElementById("q-tag-wrap").innerHTML = q.isRetry
-    ? `<span class="q-tag retry">⚡ 弱點再戰（換新數字再試一次！）</span>`
-    : `<span class="q-tag">第 ${battle.idx + 1} 題</span>`;
+  document.getElementById("q-tag-wrap").innerHTML = q.isRetry ? `<span class="q-tag retry">⚡ 弱點再戰（換新數字再試一次！）</span>` : `<span class="q-tag">第 ${battle.idx + 1} 題</span>`;
   document.getElementById("q-text").innerHTML = q.text;
   document.getElementById("q-svg").innerHTML = q.svg || "";
 
   const inter = document.getElementById("q-interactive");
   if (q.type === "mcq") {
-    inter.innerHTML = `<div class="options-grid">` +
-      q.options.map((o, i) => `<button class="opt-btn" id="opt-${i}" onclick="answerMCQ(${i})">${o.html}</button>`).join("") +
-      `</div>`;
+    inter.innerHTML = `<div class="options-grid">${q.options.map((o, i) => `<button class="opt-btn" id="opt-${i}" onclick="answerMCQ(${i})">${o.html}</button>`).join("")}</div>`;
   } else if (q.type === "manual_frac") {
-    inter.innerHTML = `<div class="manual-box" onkeydown="if(event.key==='Enter')submitManualFrac()">
-      <div style="text-align:center;"><div style="font-size:0.78rem;color:var(--muted);">整數（沒有留白）</div><input class="manual-input" id="in-w" inputmode="numeric" placeholder="0"></div>
-      <div class="frac-input-stack">
-        <input class="manual-input" id="in-n" inputmode="numeric" placeholder="分子">
-        <div class="frac-bar"></div>
-        <input class="manual-input" id="in-d" inputmode="numeric" placeholder="分母">
-      </div>
-      <button class="submit-btn" onclick="submitManualFrac()">送出答案</button>
-    </div>`;
+    inter.innerHTML = `<div class="manual-box" onkeydown="if(event.key==='Enter')submitManualFrac()"><div style="text-align:center;"><div style="font-size:0.78rem;color:var(--muted);">整數（沒有留白）</div><input class="manual-input" id="in-w" inputmode="numeric" placeholder="0"></div><div class="frac-input-stack"><input class="manual-input" id="in-n" inputmode="numeric" placeholder="分子"><div class="frac-bar"></div><input class="manual-input" id="in-d" inputmode="numeric" placeholder="分母"></div><button class="submit-btn" onclick="submitManualFrac()">送出答案</button></div>`;
   } else if (q.type === "manual_num") {
-    inter.innerHTML = `<div class="manual-box" onkeydown="if(event.key==='Enter')submitManualNum()">
-      <input class="manual-input" style="width:120px;" id="in-num" inputmode="numeric" placeholder="輸入數字">
-      <span style="font-weight:800;">${q.unit || ""}</span>
-      <button class="submit-btn" onclick="submitManualNum()">送出答案</button>
-    </div>`;
+    inter.innerHTML = `<div class="manual-box" onkeydown="if(event.key==='Enter')submitManualNum()"><input class="manual-input" style="width:120px;" id="in-num" inputmode="numeric" placeholder="輸入數字"><span style="font-weight:800;">${q.unit || ""}</span><button class="submit-btn" onclick="submitManualNum()">送出答案</button></div>`;
   } else if (q.type === "manual_time") {
-    inter.innerHTML = `<div class="manual-box" onkeydown="if(event.key==='Enter')submitManualTime()">
-      <input class="manual-input" id="in-u1" inputmode="numeric" placeholder="0">
-      <span style="font-weight:800;">${q.answer.lbl1}</span>
-      <input class="manual-input" id="in-u2" inputmode="numeric" placeholder="0">
-      <span style="font-weight:800;">${q.answer.lbl2}</span>
-      <button class="submit-btn" onclick="submitManualTime()">送出答案</button>
-    </div>`;
+    inter.innerHTML = `<div class="manual-box" onkeydown="if(event.key==='Enter')submitManualTime()"><input class="manual-input" id="in-u1" inputmode="numeric" placeholder="0"><span style="font-weight:800;">${q.answer.lbl1}</span><input class="manual-input" id="in-u2" inputmode="numeric" placeholder="0"><span style="font-weight:800;">${q.answer.lbl2}</span><button class="submit-btn" onclick="submitManualTime()">送出答案</button></div>`;
   }
 }
 
 function recordOutcome(isCorrect, hintText) {
-  battle.answered = true;
-  battle.total++;
-  const st = state.stats[battle.islandId];
-  st.total++;
-  const pEl = document.getElementById("fighter-player");
-  const bEl = document.getElementById("fighter-boss");
-  pEl.classList.remove("hop","shake"); bEl.classList.remove("hop","shake");
-  void pEl.offsetWidth;
-
+  battle.answered = true; battle.total++;
+  const st = state.stats[battle.islandId]; st.total++;
+  const pEl = document.getElementById("fighter-player"), bEl = document.getElementById("fighter-boss");
+  pEl.classList.remove("hop","shake"); bEl.classList.remove("hop","shake"); void pEl.offsetWidth;
   const fb = document.getElementById("q-feedback");
   if (isCorrect) {
-    battle.right++;
-    battle.combo++;
-    if (battle.combo > battle.maxCombo) battle.maxCombo = battle.combo;
-    st.right++;
-    sfxCorrect(battle.combo);
-    pEl.classList.add("hop"); bEl.classList.add("shake");
+    battle.right++; battle.combo++; if (battle.combo > battle.maxCombo) battle.maxCombo = battle.combo; st.right++;
+    sfxCorrect(battle.combo); pEl.classList.add("hop"); bEl.classList.add("shake");
     fb.className = "feedback-box show ok";
     fb.innerHTML = `<strong>🎯 答對了！</strong> ${battle.combo >= 3 ? `🔥 達成 ${battle.combo} 連擊！` : ""}<br>${hintText}`;
   } else {
-    battle.combo = 0;
-    sfxWrong();
-    pEl.classList.add("shake");
+    battle.combo = 0; sfxWrong(); pEl.classList.add("shake");
     fb.className = "feedback-box show err";
     let extra = "";
     if (battle.mode === "gym" && battle.star === 3 && battle.queue.length < 10) {
@@ -1829,44 +1539,27 @@ function recordOutcome(isCorrect, hintText) {
 
 function answerMCQ(i) {
   if (battle.answered) return;
-  const q = battle.queue[battle.idx];
-  const chosen = q.options[i];
-  q.options.forEach((o, idx) => {
-    const btn = document.getElementById("opt-" + idx);
-    btn.disabled = true;
-    if (o.correct) btn.classList.add("correct");
-    else if (idx === i) btn.classList.add("wrong");
-  });
+  const q = battle.queue[battle.idx], chosen = q.options[i];
+  q.options.forEach((o, idx) => { const btn = document.getElementById("opt-" + idx); btn.disabled = true; if (o.correct) btn.classList.add("correct"); else if (idx === i) btn.classList.add("wrong"); });
   recordOutcome(chosen.correct, `正確答案：${q.answerHTML}。${q.hint}`);
 }
-
 function submitManualFrac() {
   if (battle.answered) return;
-  const q = battle.queue[battle.idx];
-  const w = parseInt(document.getElementById("in-w").value || "0", 10);
-  const n = parseInt(document.getElementById("in-n").value || "0", 10);
-  const d = parseInt(document.getElementById("in-d").value || "1", 10);
+  const q = battle.queue[battle.idx], w = parseInt(document.getElementById("in-w").value || "0", 10), n = parseInt(document.getElementById("in-n").value || "0", 10), d = parseInt(document.getElementById("in-d").value || "1", 10);
   if (isNaN(w) || isNaN(n) || isNaN(d) || d <= 0) { alert("請輸入有效的數字喔！"); return; }
-  const isExact = (w === q.answer.w && n === q.answer.n && (n === 0 || d === q.answer.d));
-  recordOutcome(isExact, `正確最簡分數為：${q.answerHTML}。${q.hint}`);
+  recordOutcome(w === q.answer.w && n === q.answer.n && (n === 0 || d === q.answer.d), `正確最簡分數為：${q.answerHTML}。${q.hint}`);
 }
-
 function submitManualNum() {
   if (battle.answered) return;
-  const q = battle.queue[battle.idx];
-  const val = parseFloat(document.getElementById("in-num").value);
+  const q = battle.queue[battle.idx], val = parseFloat(document.getElementById("in-num").value);
   if (isNaN(val)) { alert("請先輸入數字！"); return; }
   recordOutcome(Math.abs(val - q.answer) < 0.001, `正確答案：${q.answerHTML}。${q.hint}`);
 }
-
 function submitManualTime() {
   if (battle.answered) return;
-  const q = battle.queue[battle.idx];
-  const u1 = parseInt(document.getElementById("in-u1").value || "0", 10);
-  const u2 = parseInt(document.getElementById("in-u2").value || "0", 10);
+  const q = battle.queue[battle.idx], u1 = parseInt(document.getElementById("in-u1").value || "0", 10), u2 = parseInt(document.getElementById("in-u2").value || "0", 10);
   recordOutcome(u1 === q.answer.u1 && u2 === q.answer.u2, `正確答案：${q.answerHTML}。${q.hint}`);
 }
-
 function pickDetStep(stepIdx) {
   if (battle.answered) return;
   const q = battle.queue[battle.idx];
@@ -1874,266 +1567,121 @@ function pickDetStep(stepIdx) {
   document.getElementById("step-btn-" + stepIdx).classList.add("selected");
   if (q.bugIndex === -1) { recordOutcome(false, `其實這題每一步都沒錯喔！${q.explain}`); return; }
   if (stepIdx !== q.bugIndex) { recordOutcome(false, `步驟 ${stepIdx+1} 沒問題喔，出錯的是「步驟 ${q.bugIndex+1}」！${q.explain}`); return; }
-  const area = document.getElementById("det-reason-area");
   const shuffled = shuffle(q.reasons.map((r, i) => ({ r, ok: i === q.correctReason })));
-  area.innerHTML = `<div style="font-weight:800;margin-bottom:8px;color:var(--detective);">🎯 抓到了！步驟 ${stepIdx+1} 錯在哪裡呢？</div>` +
-    `<div class="options-grid">` +
-    shuffled.map(x => `<button class="opt-btn" style="font-size:0.94rem;" onclick="pickDetReason(${x.ok})">${x.r}</button>`).join("") +
-    `</div>`;
+  document.getElementById("det-reason-area").innerHTML = `<div style="font-weight:800;margin-bottom:8px;color:var(--detective);">🎯 抓到了！步驟 ${stepIdx+1} 錯在哪裡呢？</div><div class="options-grid">${shuffled.map(x => `<button class="opt-btn" style="font-size:0.94rem;" onclick="pickDetReason(${x.ok})">${x.r}</button>`).join("")}</div>`;
 }
 function pickDetReason(ok) { if (!battle.answered) recordOutcome(ok, battle.queue[battle.idx].explain); }
 function pickNoBug() { if (!battle.answered) recordOutcome(battle.queue[battle.idx].bugIndex === -1, battle.queue[battle.idx].explain); }
-
-function nextQuestion() {
-  battle.idx++;
-  if (battle.idx >= battle.queue.length) finishBattle();
-  else renderQuestion();
-}
+function nextQuestion() { battle.idx++; if (battle.idx >= battle.queue.length) finishBattle(); else renderQuestion(); }
 
 function finishBattle() {
   document.getElementById("battle-prog").style.width = "100%";
-  const acc = Math.round((battle.right / battle.total) * 100);
-  const isl = ISLANDS.find(x => x.id === battle.islandId);
+  const acc = Math.round((battle.right / battle.total) * 100), isl = ISLANDS.find(x => x.id === battle.islandId);
   let unlockedLeg = false;
-
   if (battle.mode === "detective") {
     if (acc >= 60) state.detective[battle.islandId] = (state.detective[battle.islandId] || 0) + 1;
   } else if (acc >= 60) {
     const k = `${battle.islandId}_${battle.gymKey}`;
     state.badges[k] = Math.max(state.badges[k] || 0, battle.star);
-    const allGold = isl.gyms.every(g => (state.badges[`${isl.id}_${g.key}`] || 0) >= 3);
-    if (allGold && !state.legendaries[isl.legendary]) {
-      state.legendaries[isl.legendary] = true;
-      unlockedLeg = true;
+    if (isl.gyms.every(g => (state.badges[`${isl.id}_${g.key}`] || 0) >= 3) && !state.legendaries[isl.legendary]) {
+      state.legendaries[isl.legendary] = true; unlockedLeg = true;
     }
   }
-
   syncUpload();
   const isMc = currentTheme === "mc";
-  const badgeLabel = battle.mode === "detective"
-    ? (isMc ? "💚 紅石拆彈綠寶石" : "🔍 金眼偵探徽章")
-    : tierLabel(battle.star) + "徽章";
   runCelebration({
-    passed: acc >= 60,
-    islandName: islandName(isl),
-    badgeLabel,
-    creatureKey: unlockedLeg ? isl.legendary : battle.gymKey,
-    unlockedLeg, acc, maxCombo: battle.maxCombo
+    passed: acc >= 60, islandName: islandName(isl),
+    badgeLabel: battle.mode === "detective" ? (isMc ? "💚 紅石拆彈綠寶石" : "🔍 金眼偵探徽章") : tierLabel(battle.star) + "徽章",
+    creatureKey: unlockedLeg ? isl.legendary : battle.gymKey, unlockedLeg, acc, maxCombo: battle.maxCombo
   });
 }
 
 // ================= DUAL-THEME 3-STAGE CELEBRATION =================
 function runCelebration(info) {
-  const modal = document.getElementById("modal-cel");
-  const el = document.getElementById("cel-content");
+  const modal = document.getElementById("modal-cel"), el = document.getElementById("cel-content");
   modal.classList.add("show");
-  const pet = getCreature(info.creatureKey);
-  const isMc = currentTheme === "mc";
-
+  const pet = getCreature(info.creatureKey), isMc = currentTheme === "mc";
   if (!info.passed) {
-    el.innerHTML = `
-      <h2>💪 差一點點就過關了！</h2>
-      <div style="width:90px;height:90px;margin:10px auto;">${pet.svg}</div>
-      <p>本次正確率 <strong>${info.acc}%</strong>（達 60% 就能拿獎勵喔！）。<br>再挑戰一次一定行！</p>
-      <button class="submit-btn" onclick="closeCelebration()">返回關卡</button>`;
+    el.innerHTML = `<h2>💪 差一點點就過關了！</h2><div style="width:90px;height:90px;margin:10px auto;">${pet.svg}</div><p>本次正確率 <strong>${info.acc}%</strong>（達 60% 就能拿獎勵喔！）。<br>再挑戰一次一定行！</p><button class="submit-btn" onclick="closeCelebration()">返回關卡</button>`;
     return;
   }
-
-  // Stage 1
   if (isMc) {
     sfxMineHit();
-    el.innerHTML = `
-      <h2>⛏️ 揮動鑽石稿開採稀有礦石！</h2>
-      <div class="mine-anim">${MC_DIAMOND_ORE}</div>
-      <p style="color:var(--muted);">鏗、鏗、鏗……礦石裂開了！</p>`;
+    el.innerHTML = `<h2>⛏️ 揮動鑽石稿開採稀有礦石！</h2><div class="mine-anim">${MC_DIAMOND_ORE}</div><p style="color:var(--muted);">鏗、鏗、鏗……礦石裂開了！</p>`;
   } else {
     sfxFanfare();
-    el.innerHTML = `
-      <h2>✨ 丟出精靈球收服勝利！</h2>
-      <div class="pokeball-anim"></div>
-      <p style="color:var(--muted);">喀嚓、喀嚓、喀嚓……</p>`;
+    el.innerHTML = `<h2>✨ 丟出精靈球收服勝利！</h2><div class="pokeball-anim"></div><p style="color:var(--muted);">喀嚓、喀嚓、喀嚓……</p>`;
   }
-
   setTimeout(() => {
     sfxFanfare();
-    el.innerHTML = `
-      <h2>${isMc ? (info.unlockedLeg ? "🌟 終極方塊 Boss 覺醒！" : "✨ 經驗值升級！附魔金光閃耀！") : (info.unlockedLeg ? "🌟 傳說神獸降臨！" : "⚡ 夥伴力量覺醒！")}</h2>
-      <div class="evo-glow"><div style="width:96px;height:96px;">${pet.svg}</div></div>
-      <p style="font-weight:800;font-size:1.1rem;">${pet.name} 加入你的收藏！</p>`;
+    el.innerHTML = `<h2>${isMc ? (info.unlockedLeg ? "🌟 終極方塊 Boss 覺醒！" : "✨ 經驗值升級！附魔金光閃耀！") : (info.unlockedLeg ? "🌟 傳說神獸降臨！" : "⚡ 夥伴力量覺醒！")}</h2><div class="evo-glow"><div style="width:96px;height:96px;">${pet.svg}</div></div><p style="font-weight:800;font-size:1.1rem;">${pet.name} 加入你的收藏！</p>`;
   }, 1900);
-
   setTimeout(() => {
-    el.innerHTML = `
-      <div class="cert-card">
-        <div class="cert-title">${isMc ? "💎 方塊冒險榮譽成就" : "🏅 道館榮譽通關證書"}</div>
-        <div style="width:76px;height:76px;margin:6px auto;">${pet.svg}</div>
-        <p style="margin:6px 0;font-weight:800;">${isMc ? "冒險家" : "訓練家"}：${currentPlayerId ? currentPlayerId.split("#")[0] : "冒險者"}</p>
-        <p style="margin:4px 0;">成功征服 <strong>${info.islandName}</strong></p>
-        <p style="margin:6px 0;font-size:1.05rem;">獲得：<strong>${info.badgeLabel}</strong></p>
-        <p style="margin:6px 0;font-size:0.88rem;color:var(--muted);">正確率 ${info.acc}% ｜ 最高連擊 ${info.maxCombo} Combo ｜ ☁️ 已同步雲端</p>
-      </div>
-      <button class="submit-btn" style="width:100%;" onclick="closeCelebration()">${isMc ? "收進礦物寶箱！" : "收進徽章牆！"}</button>`;
+    el.innerHTML = `<div class="cert-card"><div class="cert-title">${isMc ? "💎 方塊冒險榮譽成就" : "🏅 道館榮譽通關證書"}</div><div style="width:76px;height:76px;margin:6px auto;">${pet.svg}</div><p style="margin:6px 0;font-weight:800;">${isMc ? "冒險家" : "訓練家"}：${currentPlayerId ? currentPlayerId.split("#")[0] : "冒險者"}</p><p style="margin:4px 0;">成功征服 <strong>${info.islandName}</strong></p><p style="margin:6px 0;font-size:1.05rem;">獲得：<strong>${info.badgeLabel}</strong></p><p style="margin:6px 0;font-size:0.88rem;color:var(--muted);">正確率 ${info.acc}% ｜ 最高連擊 ${info.maxCombo} Combo ｜ ☁️ 已同步雲端</p></div><button class="submit-btn" style="width:100%;" onclick="closeCelebration()">${isMc ? "收進礦物寶箱！" : "收進徽章牆！"}</button>`;
   }, 3700);
 }
-
-function closeCelebration() {
-  closeModal("modal-cel");
-  if (battle) { battle = null; showView("island"); }
-}
-
+function closeCelebration() { closeModal("modal-cel"); if (battle) { battle = null; showView("island"); } }
 function previewCelebration() {
   closeModal("modal-parent");
   const isMc = currentTheme === "mc";
-  runCelebration({
-    passed: true,
-    islandName: isMc ? "地獄岩漿礦坑" : "分數火山島",
-    badgeLabel: isMc ? "💎 鑽石徽章（預覽模式）" : "🥇 金徽章（預覽模式）",
-    creatureKey: "leg_fraction", unlockedLeg: true, acc: 100, maxCombo: 6
-  });
+  runCelebration({ passed: true, islandName: isMc ? "地獄岩漿礦坑" : "分數火山島", badgeLabel: isMc ? "💎 鑽石徽章（預覽模式）" : "🥇 金徽章（預覽模式）", creatureKey: "leg_fraction", unlockedLeg: true, acc: 100, maxCombo: 6 });
 }
 
-// ================= DEX & BADGE WALL =================
+// ================= DEX & MODALS =================
 function renderDex() {
   const isMc = currentTheme === "mc";
   document.getElementById("dex-wall-title").textContent = isMc ? "💎 礦物徽章寶箱" : "🏆 徽章收藏牆";
-  document.getElementById("dex-wall-sub").textContent = isMc
-    ? "每個礦區依難度分為 鐵錠(★) → 黃金錠(★★) → 鑽石(★★★)，加上每區的「紅石拆彈綠寶石」。"
-    : "每個道館依難度分為 銅(★) → 銀(★★) → 金(★★★)，加上每座島的「金眼偵探徽章」。";
-  document.getElementById("dex-grid-title").textContent = isMc
-    ? "📖 方塊生物圖鑑（點擊已解鎖角色可重播動畫）"
-    : "📖 精靈圖鑑（點擊已解鎖精靈可重播動畫）";
-
-  document.getElementById("badge-wall").innerHTML = ISLANDS.map(isl => {
-    const items = isl.gyms.map(g => {
-      const lv = state.badges[`${isl.id}_${g.key}`] || 0;
-      return `<span class="pill-btn" style="cursor:default;">${gymName(g)}：${tierLabel(lv)}</span>`;
-    }).join("") + `<span class="pill-btn" style="cursor:default;">${isMc ? "🧨 拆彈" : "🕵️ 偵探"}：${(state.detective[isl.id]||0)>0?(isMc?"💚 綠寶石":"🏅 已獲得"):"未獲得"}</span>`;
-    return `<div style="margin-bottom:12px;">
-      <div style="font-weight:800;margin-bottom:6px;">${isMc ? "⛏️" : isl.icon} ${islandName(isl)}</div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;">${items}</div>
-    </div>`;
-  }).join("");
-
-  const keys = ["fire","water","grass","detective","leg_fraction","leg_geometry","leg_time","leg_cube"];
-  document.getElementById("dex-grid").innerHTML = keys.map(k => {
-    const c = getCreature(k);
-    const owned = ["fire","water","grass"].includes(k) ||
-      (k === "detective" && Object.values(state.detective).some(v => v > 0)) ||
-      !!state.legendaries[k];
-    return `<div class="dex-card ${owned?'':'unowned'}" style="cursor:${owned?'pointer':'default'};" onclick="${owned ? `replayDex('${k}')` : ''}">
-      ${c.svg}
-      <div style="font-weight:800;margin-top:4px;">${c.name}</div>
-      <div style="font-size:0.78rem;color:var(--muted);">${c.type}</div>
-      <div style="font-size:0.75rem;margin-top:4px;color:${owned?'var(--grass)':'var(--muted)'};">${owned?'▶ 重播動畫':'🔒 尚未解鎖'}</div>
-    </div>`;
+  document.getElementById("dex-wall-sub").textContent = isMc ? "每個礦區依難度分為 鐵錠(★) → 黃金錠(★★) → 鑽石(★★★)，加上每區的「紅石拆彈綠寶石」。" : "每個道館依難度分為 銅(★) → 銀(★★) → 金(★★★)，加上每座島的「金眼偵探徽章」。";
+  document.getElementById("dex-grid-title").textContent = isMc ? "📖 方塊生物圖鑑（點擊已解鎖角色可重播動畫）" : "📖 精靈圖鑑（點擊已解鎖精靈可重播動畫）";
+  document.getElementById("badge-wall").innerHTML = ISLANDS.map(isl => `<div style="margin-bottom:12px;"><div style="font-weight:800;margin-bottom:6px;">${isMc ? "⛏️" : isl.icon} ${islandName(isl)}</div><div style="display:flex;gap:6px;flex-wrap:wrap;">${isl.gyms.map(g => `<span class="pill-btn" style="cursor:default;">${gymName(g)}：${tierLabel(state.badges[`${isl.id}_${g.key}`] || 0)}</span>`).join("")}<span class="pill-btn" style="cursor:default;">${isMc ? "🧨 拆彈" : "🕵️ 偵探"}：${(state.detective[isl.id]||0)>0?(isMc?"💚 綠寶石":"🏅 已獲得"):"未獲得"}</span></div></div>`).join("");
+  document.getElementById("dex-grid").innerHTML = ["fire","water","grass","detective","leg_fraction","leg_geometry","leg_time","leg_cube"].map(k => {
+    const c = getCreature(k), owned = ["fire","water","grass"].includes(k) || (k === "detective" && Object.values(state.detective).some(v => v > 0)) || !!state.legendaries[k];
+    return `<div class="dex-card ${owned?'':'unowned'}" style="cursor:${owned?'pointer':'default'};" onclick="${owned ? `replayDex('${k}')` : ''}">${c.svg}<div style="font-weight:800;margin-top:4px;">${c.name}</div><div style="font-size:0.78rem;color:var(--muted);">${c.type}</div><div style="font-size:0.75rem;margin-top:4px;color:${owned?'var(--grass)':'var(--muted)'};">${owned?'▶ 重播動畫':'🔒 尚未解鎖'}</div></div>`;
   }).join("");
 }
-
-function replayDex(k) {
-  const c = getCreature(k);
-  runCelebration({
-    passed: true, islandName: "圖鑑動畫重播", badgeLabel: c.name,
-    creatureKey: k, unlockedLeg: k.startsWith("leg_"), acc: 100, maxCombo: 5
-  });
-}
-
-// ================= MODALS: LOGIN & PARENT =================
+function replayDex(k) { const c = getCreature(k); runCelebration({ passed: true, islandName: "圖鑑動畫重播", badgeLabel: c.name, creatureKey: k, unlockedLeg: k.startsWith("leg_"), acc: 100, maxCombo: 5 }); }
 function closeModal(id) { document.getElementById(id).classList.remove("show"); }
-
 function openLoginModal() {
-  if (currentPlayerId && currentPlayerId.includes("#")) {
-    const [n, p] = currentPlayerId.split("#");
-    document.getElementById("login-name").value = n;
-    document.getElementById("login-pin").value = p;
-  }
-  document.getElementById("login-msg").textContent = "";
-  document.getElementById("modal-login").classList.add("show");
+  if (currentPlayerId && currentPlayerId.includes("#")) { const [n, p] = currentPlayerId.split("#"); document.getElementById("login-name").value = n; document.getElementById("login-pin").value = p; }
+  document.getElementById("login-msg").textContent = ""; document.getElementById("modal-login").classList.add("show");
 }
-
 async function submitLogin() {
-  const name = document.getElementById("login-name").value.trim();
-  const pin = document.getElementById("login-pin").value.trim();
-  if (!name || pin.length < 4) {
-    document.getElementById("login-msg").textContent = "請輸入小名以及至少 4 位數的秘密代號喔！";
-    return;
-  }
-  const btn = document.getElementById("btn-login-go");
-  btn.disabled = true; btn.textContent = "正在同步雲端紀錄...";
-  currentPlayerId = `${name}#${pin}`;
-  localStorage.setItem("mg_last_player", currentPlayerId);
+  const name = document.getElementById("login-name").value.trim(), pin = document.getElementById("login-pin").value.trim();
+  if (!name || pin.length < 4) { document.getElementById("login-msg").textContent = "請輸入小名以及至少 4 位數的秘密代號喔！"; return; }
+  const btn = document.getElementById("btn-login-go"); btn.disabled = true; btn.textContent = "正在同步雲端紀錄...";
+  currentPlayerId = `${name}#${pin}`; localStorage.setItem("mg_last_player", currentPlayerId);
   await syncDownload(currentPlayerId);
-  btn.disabled = false; btn.textContent = "開始冒險並同步雲端";
-  closeModal("modal-login");
-  renderHome();
+  btn.disabled = false; btn.textContent = "開始冒險並同步雲端"; closeModal("modal-login"); renderHome();
 }
-
 function openParentModal() {
   const cubeName = currentTheme === "mc" ? "雪原冰刺" : "方塊雪山";
   document.getElementById("btn-toggle-cube").textContent = state.unlockedCube ? `🔒 重新封印「${cubeName}」` : `🔓 解鎖「${cubeName}」`;
-  document.getElementById("cfg-url").value = cloudUrl;
-  document.getElementById("cfg-token").value = cloudToken;
-  document.getElementById("cfg-status").textContent = "";
-
-  const rows = ISLANDS.map(isl => {
-    const s = state.stats[isl.id] || { right:0, total:0 };
-    const acc = s.total ? Math.round(s.right / s.total * 100) + "%" : "—";
-    return `<tr><td>${isl.icon} ${islandName(isl)}</td><td>${s.total} 題</td><td>${acc}</td></tr>`;
-  }).join("");
-  document.getElementById("parent-stats-table").innerHTML = `<tr><th>單元</th><th>累計練習</th><th>正確率</th></tr>${rows}`;
+  document.getElementById("cfg-url").value = cloudUrl; document.getElementById("cfg-token").value = cloudToken; document.getElementById("cfg-status").textContent = "";
+  document.getElementById("parent-stats-table").innerHTML = `<tr><th>單元</th><th>累計練習</th><th>正確率</th></tr>` + ISLANDS.map(isl => { const s = state.stats[isl.id] || { right:0, total:0 }; return `<tr><td>${isl.icon} ${islandName(isl)}</td><td>${s.total} 題</td><td>${s.total ? Math.round(s.right / s.total * 100) + "%" : "—"}</td></tr>`; }).join("");
   document.getElementById("modal-parent").classList.add("show");
 }
-
-function toggleCubeIsland() {
-  state.unlockedCube = !state.unlockedCube;
-  syncUpload();
-  openParentModal();
-  renderHome();
-}
-
+function toggleCubeIsland() { state.unlockedCube = !state.unlockedCube; syncUpload(); openParentModal(); renderHome(); }
 async function saveCloudConfig() {
-  cloudUrl = document.getElementById("cfg-url").value.trim();
-  cloudToken = document.getElementById("cfg-token").value.trim();
-  localStorage.setItem("mg_cloud_url", cloudUrl);
-  localStorage.setItem("mg_cloud_token", cloudToken);
-  const st = document.getElementById("cfg-status");
-  st.textContent = "測試連線中...";
+  cloudUrl = document.getElementById("cfg-url").value.trim(); cloudToken = document.getElementById("cfg-token").value.trim();
+  localStorage.setItem("mg_cloud_url", cloudUrl); localStorage.setItem("mg_cloud_token", cloudToken);
+  const st = document.getElementById("cfg-status"); st.textContent = "測試連線中...";
   try {
     const res = await fetch(`${cloudUrl}?action=ping&token=${encodeURIComponent(cloudToken)}`);
     const json = await res.json();
     st.textContent = json.status === "ok" ? "✅ 雲端試算表連線成功！" : "❌ " + (json.message || "連線失敗");
-  } catch(e) {
-    st.textContent = "❌ 無法連線，請確認網址與部署權限（須設為所有人）。";
-  }
+  } catch(e) { st.textContent = "❌ 無法連線，請確認網址與部署權限（須設為所有人）。"; }
 }
-
-function exportBackup() {
-  const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
-  prompt("請複製以下備份代碼保存：", code);
-}
+function exportBackup() { prompt("請複製以下備份代碼保存：", btoa(unescape(encodeURIComponent(JSON.stringify(state))))); }
 function importBackup() {
-  const code = prompt("請貼上之前匯出的備份代碼：");
-  if (!code) return;
-  try {
-    const parsed = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
-    state = Object.assign(defaultState(), parsed);
-    syncUpload();
-    renderHome();
-    alert("✅ 存檔已成功還原！");
-  } catch(e) { alert("❌ 代碼格式不正確。"); }
+  const code = prompt("請貼上之前匯出的備份代碼："); if (!code) return;
+  try { state = Object.assign(defaultState(), JSON.parse(decodeURIComponent(escape(atob(code.trim()))))); syncUpload(); renderHome(); alert("✅ 存檔已成功還原！"); } catch(e) { alert("❌ 代碼格式不正確。"); }
 }
 
 // ================= BOOT =================
 (async function init() {
   applyThemeUI();
-  if (currentPlayerId) {
-    state = loadLocal(currentPlayerId);
-    renderHome();
-    await syncDownload(currentPlayerId);
-    renderHome();
-  } else {
-    renderHome();
-    openLoginModal();
-  }
+  if (currentPlayerId) { state = loadLocal(currentPlayerId); renderHome(); await syncDownload(currentPlayerId); renderHome(); }
+  else { renderHome(); openLoginModal(); }
 })();
 </script>
 </body>
