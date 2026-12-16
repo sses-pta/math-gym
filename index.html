@@ -80,7 +80,7 @@
     border-color: #2f4d1e;
     box-shadow: inset -3px -3px 0 #3f6629, inset 3px 3px 0 #7eb55c;
   }
-  body.theme-mc .submit-btn:hover { background: #659c45; }
+  body.theme-mc .submit-btn:hover:not(:disabled) { background: #659c45; }
   body.theme-mc .pill-btn.primary {
     background: #5c636a;
     color: #fff;
@@ -301,9 +301,7 @@
     position: relative; overflow: hidden; padding: 0;
     min-height: 150px; display: flex; align-items: flex-end;
   }
-  .island-hero-bg {
-    position: absolute; inset: 0; z-index: 0;
-  }
+  .island-hero-bg { position: absolute; inset: 0; z-index: 0; }
   .island-hero-bg img { width: 100%; height: 100%; object-fit: cover; }
   .island-hero-overlay {
     position: relative; z-index: 1; width: 100%;
@@ -365,19 +363,26 @@
   .frac .num { border-bottom: 2px solid currentColor; padding: 0 4px 2px; min-width: 18px; text-align: center; }
   .frac .den { padding: 2px 4px 0; min-width: 18px; text-align: center; }
 
-  /* Battle Arena with Scenic Backdrop */
+  /* Battle Arena */
   .battle-header {
     display: flex; align-items: center; justify-content: space-between;
     gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
   }
   .progress-wrap {
-    flex: 1; min-width: 180px; background: #eae6dc;
+    flex: 1; min-width: 150px; background: #eae6dc;
     height: 12px; border-radius: 999px; overflow: hidden;
   }
   .progress-fill {
     height: 100%; background: var(--grass); border-radius: 999px;
     transition: width .3s ease;
   }
+  .hearts-pill {
+    background: #fff0f0; border: 1.5px solid #f5bcbc;
+    padding: 4px 10px; border-radius: 999px; font-size: 0.95rem;
+    letter-spacing: 2px; font-weight: 800;
+  }
+  body.theme-mc .hearts-pill { border-radius: 3px; border: 2px solid #8c2424; }
+  .hearts-pill.hurt { animation: shake .35s ease; }
   .combo-pill {
     background: var(--gold-bg); color: #9c6b0e; border: 1px solid #f0d799;
     padding: 4px 12px; border-radius: 999px; font-weight: 800; font-size: 0.88rem;
@@ -426,7 +431,7 @@
   }
   body.theme-mc .q-tag { border-radius: 3px; border: 1.5px solid #888; }
   .q-tag.retry { background: #fff0e6; color: #c7511f; }
-  .q-text { font-size: 1.22rem; font-weight: 700; margin: 0 0 12px; }
+  .q-text { font-size: 1.18rem; font-weight: 700; margin: 0 0 12px; line-height: 1.65; }
   .q-svg-wrap { display: flex; justify-content: center; margin: 12px 0; }
   .q-svg-wrap svg { max-width: 100%; height: auto; }
 
@@ -437,13 +442,14 @@
   .opt-btn {
     background: #fff; border: 2px solid var(--border);
     border-radius: 14px; padding: 14px 16px;
-    font-size: 1.08rem; font-weight: 700; color: var(--ink);
+    font-size: 1.05rem; font-weight: 700; color: var(--ink);
     display: flex; align-items: center; justify-content: center; gap: 8px;
     min-height: 64px;
   }
   .opt-btn:hover:not(:disabled) { border-color: var(--ink); background: #faf8f4; }
   .opt-btn.correct { border-color: var(--grass); background: var(--grass-bg); color: #1e6b3a; }
   .opt-btn.wrong { border-color: var(--danger); background: #fdeeee; color: #a82828; }
+  .opt-btn.eliminated { border-color: #d5cfc3; background: #f2f0eb; color: #9c988f; text-decoration: line-through; }
 
   /* Manual Input Mode */
   .manual-box {
@@ -473,7 +479,13 @@
   body.theme-mc .feedback-box { border-radius: 4px; }
   .feedback-box.show { display: block; }
   .feedback-box.ok { background: var(--grass-bg); border: 1.5px solid #9fd4b0; color: #1d5e35; }
+  .feedback-box.warn { background: #fff8e6; border: 1.5px solid #f0cf7b; color: #7a5409; }
   .feedback-box.err { background: #fdf0ef; border: 1.5px solid #ebb0ad; color: #8c2424; }
+  .cd-badge {
+    display: inline-block; margin-top: 8px; padding: 3px 10px;
+    border-radius: 999px; background: rgba(0,0,0,0.08);
+    font-size: 0.84rem; font-weight: 800;
+  }
 
   /* Detective Step Cards */
   .step-list { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
@@ -484,6 +496,7 @@
   }
   .step-card:hover:not(:disabled) { border-color: var(--detective); background: var(--detective-bg); }
   .step-card.selected { border-color: var(--detective); background: var(--detective-bg); }
+  .step-card.eliminated { opacity: 0.5; background: #f2f0eb; border-color: #d5cfc3; }
   .step-num {
     background: var(--detective); color: #fff; font-weight: 800;
     font-size: 0.82rem; padding: 4px 9px; border-radius: 8px; flex-shrink: 0;
@@ -495,6 +508,7 @@
     font-weight: 800; font-size: 0.98rem;
   }
   .no-bug-btn:hover:not(:disabled) { background: #dff2e5; }
+  .no-bug-btn.eliminated { opacity: 0.48; background: #f2f0eb; border-color: #d5cfc3; color: #888; }
 
   /* Modal */
   .modal-backdrop {
@@ -518,10 +532,23 @@
   body.theme-mc .modal-close { border-radius: 3px; border: 2px solid #4a4a4a; }
   .field { margin-bottom: 12px; }
   .field label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 5px; }
-  .field input {
+  .field input, .field select {
     width: 100%; padding: 10px 12px; border-radius: 10px;
     border: 1.5px solid #d5cfc3; font-size: 0.96rem; font-family: inherit;
+    background: #fff; color: var(--ink);
   }
+  .strict-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;
+  }
+  .strict-grid label {
+    display: block; font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 4px;
+  }
+  .strict-grid select {
+    width: 100%; padding: 7px 10px; border-radius: 8px;
+    border: 1.5px solid #d5cfc3; font-size: 0.9rem; font-weight: 700;
+    background: #fff; color: var(--ink); font-family: inherit;
+  }
+  body.theme-mc .strict-grid select { border-radius: 3px; border: 2px solid #4a4a4a; }
 
   /* 3-Stage Victory Celebration */
   .cel-stage { text-align: center; padding: 10px 4px; }
@@ -596,8 +623,147 @@
   .hidden { display: none !important; }
   @media (max-width: 600px) {
     .hero-left h1 { font-size: 1.22rem; }
-    .q-text { font-size: 1.08rem; }
+    .q-text { font-size: 1.06rem; }
   }
+
+  /* ================= SURPRISE ANIMATIONS & RESCUE MODAL ================= */
+  #fx-layer {
+    position: fixed; inset: 0; z-index: 250; pointer-events: none; overflow: hidden;
+  }
+  .fx-particle {
+    position: fixed; pointer-events: none; font-size: 1.5rem;
+    animation: fxFly 1.15s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+  }
+  @keyframes fxFly {
+    0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
+    75% { opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(var(--rot)); opacity: 0; }
+  }
+  .ult-overlay {
+    position: fixed; inset: 0; z-index: 220; pointer-events: none;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle, rgba(255,244,180,0.42) 0%, rgba(20,24,30,0.45) 100%);
+    animation: ultFade 1.55s ease forwards;
+  }
+  @keyframes ultFade {
+    0% { opacity: 0; }
+    15% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  .ult-card {
+    background: linear-gradient(135deg, #23272a 0%, #3a4046 100%);
+    color: #fff; padding: 18px 30px; border-radius: 20px;
+    border: 4px solid #ffd43b; box-shadow: 0 14px 40px rgba(0,0,0,0.45);
+    text-align: center;
+    animation: ultPop 0.45s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+  }
+  body.theme-mc .ult-card { border-radius: 4px; border: 4px solid #4be3f0; }
+  @keyframes ultPop {
+    0% { transform: scale(0.4) rotate(-6deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  .ult-slash {
+    font-size: 3.2rem; display: block; margin-bottom: 4px;
+    animation: slashSwing 0.55s ease-in-out 2;
+  }
+  @keyframes slashSwing {
+    0% { transform: rotate(-28deg) scale(0.9); }
+    50% { transform: rotate(28deg) scale(1.25); }
+    100% { transform: rotate(-28deg) scale(0.9); }
+  }
+
+  /* Lucky Chest Surprise */
+  .lucky-chest-wrap {
+    margin-top: 12px; display: flex; justify-content: center;
+  }
+  .lucky-chest-btn {
+    background: linear-gradient(135deg, #fff5cc 0%, #ffe066 100%);
+    border: 3px solid #c99212 !important; color: #5c3c00;
+    padding: 10px 20px; border-radius: 16px; font-weight: 900; font-size: 0.98rem;
+    display: inline-flex; align-items: center; gap: 10px;
+    box-shadow: 0 6px 18px rgba(217, 155, 38, 0.32);
+    animation: chestBounce 0.9s ease-in-out infinite;
+  }
+  body.theme-mc .lucky-chest-btn { border-radius: 4px; }
+  @keyframes chestBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-6px) scale(1.04); }
+  }
+
+  /* Rescue Modal */
+  .rescue-stage {
+    display: flex; align-items: center; justify-content: center; gap: 22px;
+    padding: 18px 12px; margin: 10px 0 14px;
+    background: linear-gradient(180deg, #eef9f1 0%, #e1f2e6 100%);
+    border: 2px solid #9fd4b0; border-radius: 16px; position: relative; overflow: hidden;
+  }
+  body.theme-mc .rescue-stage { border-radius: 4px; border: 3px solid #4a4a4a; }
+  .rescue-pet { width: 88px; height: 88px; transition: transform .3s ease; }
+  .rescue-pet.eating { animation: petChomp 0.45s ease-in-out 3; }
+  @keyframes petChomp {
+    0%, 100% { transform: scale(1) translateY(0); }
+    50% { transform: scale(1.16) translateY(-10px); }
+  }
+  .rescue-food {
+    font-size: 3rem; transition: transform 0.65s cubic-bezier(0.25, 0.9, 0.3, 1.1), opacity 0.65s ease;
+    filter: drop-shadow(0 0 10px rgba(255, 200, 40, 0.85));
+  }
+  .rescue-food.fly-eat {
+    transform: translateX(-86px) scale(0.35) rotate(-25deg);
+    opacity: 0;
+  }
+  .rescue-hearts {
+    font-size: 1.35rem; letter-spacing: 4px; margin-bottom: 10px;
+  }
+  .rescue-q-box {
+    background: #fff; border: 2px solid var(--border); border-radius: 14px;
+    padding: 14px; margin-bottom: 12px; font-size: 1.15rem; font-weight: 800;
+  }
+  body.theme-mc .rescue-q-box { border-radius: 4px; border: 2.5px solid #4a4a4a; }
+  .rescue-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .rescue-opt-btn {
+    background: #fff; border: 2px solid var(--border); border-radius: 12px;
+    padding: 12px 8px; font-size: 1.08rem; font-weight: 800; color: var(--ink);
+  }
+  .rescue-opt-btn:hover:not(:disabled) { border-color: var(--grass); background: var(--grass-bg); }
+  body.theme-mc .rescue-opt-btn { border-radius: 4px; border: 2.5px solid #4a4a4a; }
+
+  /* Dex Petting Interactive Animation */
+  .dex-card { position: relative; transition: transform .15s ease; }
+  .dex-pet-wrap { display: inline-block; cursor: pointer; position: relative; }
+  .dex-pet-wrap.pet-happy svg { animation: petSpinJump 0.75s cubic-bezier(0.2, 0.8, 0.3, 1.2); }
+  @keyframes petSpinJump {
+    0% { transform: translateY(0) rotate(0deg) scale(1); }
+    35% { transform: translateY(-16px) rotate(-14deg) scale(1.14); }
+    65% { transform: translateY(-10px) rotate(14deg) scale(1.12); }
+    100% { transform: translateY(0) rotate(0deg) scale(1); }
+  }
+  .pet-bubble {
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+    background: #2c3338; color: #fff; font-size: 0.74rem; font-weight: 800;
+    padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    pointer-events: none; z-index: 5;
+    animation: bubbleFloat 1.15s ease forwards;
+  }
+  @keyframes bubbleFloat {
+    0% { opacity: 0; transform: translate(-50%, 6px) scale(0.8); }
+    20% { opacity: 1; transform: translate(-50%, -6px) scale(1); }
+    80% { opacity: 1; transform: translate(-50%, -14px) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -22px) scale(0.95); }
+  }
+  .dex-replay-btn {
+    margin-top: 8px; padding: 4px 10px; border-radius: 999px;
+    background: #f2efe9; color: var(--ink); font-size: 0.74rem; font-weight: 700;
+  }
+  .dex-replay-btn:hover { background: #e5e0d5; }
+  body.theme-mc .dex-replay-btn { border-radius: 3px; border: 1.5px solid #555; }
+  .perfect-stamp {
+    display: inline-block; margin: 6px 0; padding: 4px 12px;
+    border-radius: 999px; background: #fff3cc; border: 2px solid #d99b26;
+    color: #9c6b0e; font-size: 0.85rem; font-weight: 900;
+  }
+
 </style>
 </head>
 <body>
@@ -662,6 +828,7 @@
       <button class="pill-btn" onclick="exitBattle()">← 退出特訓</button>
       <div class="progress-wrap"><div class="progress-fill" id="battle-prog" style="width:0%"></div></div>
       <span id="battle-step-txt" style="font-weight:800;font-size:0.9rem;">1 / 5</span>
+      <span class="hearts-pill" id="battle-hearts" title="剩餘愛心（扣完即挑戰失敗）">❤️❤️❤️</span>
       <span class="combo-pill" id="battle-combo">🔥 Combo 0</span>
     </div>
 
@@ -680,6 +847,7 @@
       <div class="q-svg-wrap" id="q-svg"></div>
       <div id="q-interactive"></div>
       <div class="feedback-box" id="q-feedback"></div>
+      <div class="lucky-chest-wrap hidden" id="lucky-chest-slot"></div>
       <div style="margin-top:14px;text-align:right;">
         <button id="btn-next-q" class="submit-btn hidden" onclick="nextQuestion()">下一題 →</button>
       </div>
@@ -727,11 +895,34 @@
     <h2>⚙️ 家長專區與戰績小抄</h2>
 
     <div class="card" style="background:#faf8f4;box-shadow:none;margin-bottom:14px;padding:14px;">
-      <div style="font-weight:800;margin-bottom:8px;">🔓 關卡控制與音效／動畫測試</div>
+      <div style="font-weight:800;margin-bottom:8px;">🔓 關卡控制與防猜題設定</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="pill-btn primary" id="btn-toggle-strict" onclick="toggleStrictMode()">🛡️ 防猜模式：開啟</button>
         <button class="pill-btn primary" id="btn-toggle-cube" onclick="toggleCubeIsland()">解鎖第四單元</button>
-        <button class="pill-btn" onclick="previewCelebration()">🎉 預覽目前主題破關動畫</button>
+        <button class="pill-btn" onclick="previewCelebration()">🎉 預覽破關動畫</button>
+        <button class="pill-btn" onclick="closeModal('modal-parent');triggerUltimateFX('fire');">⚡ 預覽連擊大絕招</button>
       </div>
+      <div class="strict-grid">
+        <div>
+          <label for="cfg-hearts">❤️ 每關愛心數量</label>
+          <select id="cfg-hearts" onchange="updateStrictSettings()">
+            <option value="3">3 顆心（嚴格）</option>
+            <option value="5">5 顆心（推薦）</option>
+            <option value="8">8 顆心（寬鬆）</option>
+          </select>
+        </div>
+        <div>
+          <label for="cfg-cooldown">⏳ 答錯冷卻秒數</label>
+          <select id="cfg-cooldown" onchange="updateStrictSettings()">
+            <option value="0">0 秒（不冷卻）</option>
+            <option value="2">2 秒</option>
+            <option value="3">3 秒（預設）</option>
+            <option value="5">5 秒</option>
+            <option value="8">8 秒</option>
+          </select>
+        </div>
+      </div>
+      <p id="strict-desc" style="margin:8px 0 0;font-size:0.8rem;color:var(--muted);">防猜模式開啟時：第 1 次答錯不顯示答案且強制重算；愛心用完「不會退關」，而是觸發「夥伴補血救援」答對 1 題暖身題即可原地滿血繼續！</p>
     </div>
 
     <div style="font-weight:800;margin-bottom:6px;">📊 各單元正確率統計</div>
@@ -759,6 +950,25 @@
     </div>
   </div>
 </div>
+
+<!-- RESCUE MODAL (PARTNER HEALING) -->
+<div class="modal-backdrop" id="modal-rescue">
+  <div class="modal" style="text-align:center;">
+    <h2 id="rescue-title" style="color:var(--grass);margin-bottom:4px;">❤️ 夥伴補血救援！</h2>
+    <p id="rescue-sub" style="margin:0 0 8px;font-size:0.9rem;color:var(--muted);">愛心用完沒關係！答對 1 題暖身小題，餵食金蘋果就能原地滿血繼續挑戰！</p>
+    <div class="rescue-hearts" id="rescue-hearts">🖤🖤🖤🖤🖤</div>
+    <div class="rescue-stage">
+      <div class="rescue-pet" id="rescue-pet"></div>
+      <div class="rescue-food" id="rescue-food">🍎</div>
+    </div>
+    <div class="rescue-q-box" id="rescue-q-text"></div>
+    <div class="rescue-opts" id="rescue-opts"></div>
+    <div id="rescue-msg" style="margin-top:10px;font-size:0.9rem;font-weight:800;min-height:22px;"></div>
+  </div>
+</div>
+
+<!-- FX PARTICLE LAYER -->
+<div id="fx-layer"></div>
 
 <!-- CELEBRATION MODAL -->
 <div class="modal-backdrop" id="modal-cel">
@@ -864,24 +1074,20 @@ function playNoise(dur, delay = 0, vol = 0.09, filterFreq = 1800, filterType = "
 }
 function sfxThemeSwitch(toMc) {
   if (toMc) {
-    // Minecraft wooden block place thud + crisp XP tick
     playNoise(0.06, 0, 0.14, 420, "lowpass");
     playTone(140, 0.08, "triangle", 0, 0.14, 70);
     playTone(1175, 0.14, "sine", 0.06, 0.09);
   } else {
-    // Retro Pokeball chirp
     playTone(587, 0.08, "square", 0, 0.07);
     playTone(880, 0.14, "square", 0.07, 0.07);
   }
 }
 function sfxCorrect(combo) {
   if (currentTheme === "mc") {
-    // Iconic Minecraft XP Orb pickup chime (shimmering dual sine/triangle)
     const base = 920 + Math.min(combo, 7) * 70;
     playTone(base, 0.11, "sine", 0, 0.13, base * 1.12);
     playTone(base * 1.5, 0.22, "triangle", 0.06, 0.11, base * 1.6);
   } else {
-    // Classic 8-bit Pokemon correct chime
     const base = 523 + Math.min(combo, 6) * 40;
     playTone(base, 0.1, "square", 0, 0.08);
     playTone(base * 1.25, 0.16, "square", 0.09, 0.08);
@@ -889,7 +1095,6 @@ function sfxCorrect(combo) {
 }
 function sfxWrong() {
   if (currentTheme === "mc") {
-    // Minecraft Creeper hiss + block break thud
     playNoise(0.32, 0, 0.11, 3200, "highpass");
     playTone(130, 0.16, "sawtooth", 0.05, 0.08, 75);
   } else {
@@ -898,18 +1103,15 @@ function sfxWrong() {
   }
 }
 function sfxMineHit() {
-  // 3x Minecraft pickaxe hitting stone/diamond ore
   [0, 0.45, 0.9].forEach((d, idx) => {
     playNoise(0.08, d, 0.15, 1400 + idx * 300, "bandpass");
     playTone(220 + idx * 45, 0.07, "triangle", d, 0.12, 95);
   });
-  // Final ore shatter + crystal drop
   playNoise(0.14, 1.35, 0.16, 2600, "highpass");
   playTone(1318, 0.18, "sine", 1.38, 0.12);
 }
 function sfxFanfare() {
   if (currentTheme === "mc") {
-    // Minecraft Level-Up shimmering arpeggio
     [587, 740, 880, 1175, 1480].forEach((f, i) => {
       playTone(f, i === 4 ? 0.48 : 0.14, "sine", i * 0.085, 0.13);
       playTone(f * 0.5, i === 4 ? 0.45 : 0.12, "triangle", i * 0.085, 0.06);
@@ -922,12 +1124,205 @@ function toggleSound() {
   soundOn = !soundOn;
   document.getElementById("btn-sound").textContent = soundOn ? "🔊 音效" : "🔇 靜音";
 }
-
-// ================= HIGH-RES IMAGE HELPER WITH SMART AUTO-FALLBACK =================
-// Tries images/<prefix>_<id>.jpg -> .png -> built-in SVG fallback
-function artPath(theme, id) {
-  return `images/${theme === "mc" ? "mc" : "poke"}_${id}`;
+function sfxUltimate() {
+  if (currentTheme === "mc") {
+    playNoise(0.12, 0, 0.14, 2400, "bandpass");
+    [659, 880, 1175, 1568].forEach((f, i) => playTone(f, 0.16, "triangle", i * 0.06, 0.13));
+  } else {
+    [440, 587, 784, 1046, 1318].forEach((f, i) => playTone(f, 0.12, "square", i * 0.055, 0.08));
+  }
 }
+function sfxHeal() {
+  [523, 659, 784, 1046, 1318].forEach((f, i) => playTone(f, i === 4 ? 0.35 : 0.12, "sine", i * 0.075, 0.12));
+}
+function sfxChest() {
+  playTone(784, 0.09, "triangle", 0, 0.12);
+  playTone(1046, 0.12, "triangle", 0.08, 0.12);
+  playTone(1568, 0.28, "sine", 0.17, 0.13);
+}
+function sfxPet() {
+  playTone(660, 0.08, "sine", 0, 0.11, 980);
+  playTone(980, 0.12, "sine", 0.08, 0.10, 1240);
+}
+
+// ================= SURPRISE ANIMATION HELPERS =================
+function spawnParticles(emojis, count = 18, originX = window.innerWidth / 2, originY = window.innerHeight / 2) {
+  const layer = document.getElementById("fx-layer");
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement("div");
+    p.className = "fx-particle";
+    p.textContent = emojis[i % emojis.length];
+    p.style.left = originX + "px";
+    p.style.top = originY + "px";
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+    const dist = 90 + Math.random() * 170;
+    p.style.setProperty("--dx", Math.round(Math.cos(angle) * dist) + "px");
+    p.style.setProperty("--dy", Math.round(Math.sin(angle) * dist - 40) + "px");
+    p.style.setProperty("--rot", Math.round((Math.random() - 0.5) * 360) + "deg");
+    layer.appendChild(p);
+    setTimeout(() => p.remove(), 1200);
+  }
+}
+
+function triggerUltimateFX(gymKey) {
+  sfxUltimate();
+  const isMc = currentTheme === "mc";
+  const layer = document.getElementById("fx-layer");
+  const ov = document.createElement("div");
+  ov.className = "ult-overlay";
+  let icon = "⚡", title = "夥伴大絕招・連擊爆發！", sub = "連續答對 3 題，威力全開！", emojis = ["⚡","✨","🌟","💥"];
+  if (isMc) {
+    icon = "⚔️"; title = "附魔鑽石劍・連擊斬！"; sub = "滿天經驗球噴發中！";
+    emojis = ["💎","✨","🟢","⚔️","⭐"];
+  } else if (gymKey === "fire") {
+    icon = "🔥"; title = "炎尾狐・烈焰衝擊波！"; emojis = ["🔥","✨","💥","🌟"];
+  } else if (gymKey === "water") {
+    icon = "🌊"; title = "泡泡龜・水砲連擊！"; emojis = ["💧","🫧","✨","🌊"];
+  } else if (gymKey === "grass") {
+    icon = "🍃"; title = "葉耳兔・飛葉風暴！"; emojis = ["🍃","🌿","✨","🌸"];
+  }
+  ov.innerHTML = `<div class="ult-card"><span class="ult-slash">${icon}</span><div style="font-size:1.35rem;font-weight:900;">${title}</div><div style="font-size:0.9rem;opacity:0.88;margin-top:4px;">${sub}</div></div>`;
+  layer.appendChild(ov);
+  spawnParticles(emojis, 24);
+  setTimeout(() => ov.remove(), 1600);
+}
+
+function showLuckyChest() {
+  battle.luckyChestShown = true;
+  const slot = document.getElementById("lucky-chest-slot");
+  const isMc = currentTheme === "mc";
+  slot.classList.remove("hidden");
+  slot.innerHTML = `<button class="lucky-chest-btn" onclick="openLuckyChest(this)">
+    <span style="font-size:1.45rem;">${isMc ? "🎁" : "🥚"}</span>
+    <span>${isMc ? "✨ 發現路過的神秘寶箱！點我打開！" : "✨ 發現閃亮幸運彩蛋！點我領驚喜！"}</span>
+  </button>`;
+}
+
+function openLuckyChest(btn) {
+  sfxChest();
+  const rect = btn.getBoundingClientRect();
+  const isMc = currentTheme === "mc";
+  spawnParticles(isMc ? ["💎","🟨","✨","🎉","🟢"] : ["✨","🌟","🎉","💖","🍬"], 26, rect.left + rect.width / 2, rect.top + rect.height / 2);
+  const slot = document.getElementById("lucky-chest-slot");
+  slot.innerHTML = `<div style="padding:8px 16px;border-radius:12px;background:#fff8db;border:2px solid #d99b26;color:#7a5409;font-weight:900;font-size:0.94rem;">
+    ${isMc ? "🎉 太幸運了！挖到隱藏寶藏，夥伴幹勁滿滿！" : "🎉 太幸運了！獲得神秘幸運星，夥伴開心地轉圈圈！"}
+  </div>`;
+  const pEl = document.getElementById("fighter-player");
+  if (pEl) { pEl.classList.remove("hop"); void pEl.offsetWidth; pEl.classList.add("hop"); }
+}
+
+// ================= APPROACH 2: PARTNER HEALING RESCUE =================
+function getRescueWarmup(islandId) {
+  const bank = {
+    fraction: [
+      { q: "把 2/4 約分到最簡分數是多少？", ans: "1/2", opts: ["1/2", "1/3", "2/3"] },
+      { q: "把 3/6 約分到最簡分數是多少？", ans: "1/2", opts: ["1/2", "1/4", "2/3"] },
+      { q: "分數 4/4 等於整數多少？", ans: "1", opts: ["1", "2", "4"] },
+      { q: "把 2/6 約分到最簡分數是多少？", ans: "1/3", opts: ["1/3", "1/2", "2/3"] }
+    ],
+    geometry: [
+      { q: "三角形的面積公式，最後一定要記得除以多少？", ans: "2", opts: ["2", "3", "4"] },
+      { q: "底 5 公分、高 4 公分的平行四邊形，面積是多少平方公分？", ans: "20", opts: ["20", "10", "9"] },
+      { q: "計算圖形面積時，「高」一定要和「底」呈什麼關係？", ans: "互相垂直", opts: ["互相垂直", "互相平行", "一樣長"] }
+    ],
+    time: [
+      { q: "1 小時 ＝ ？ 分鐘", ans: "60", opts: ["30", "60", "100"] },
+      { q: "1 日 ＝ ？ 小時", ans: "24", opts: ["12", "24", "60"] },
+      { q: "1 分鐘 ＝ ？ 秒", ans: "60", opts: ["60", "100", "24"] },
+      { q: "2 小時 ＝ ？ 分鐘", ans: "120", opts: ["100", "120", "200"] }
+    ],
+    cube: [
+      { q: "一個正方體總共有幾個面？", ans: "6", opts: ["4", "6", "8"] },
+      { q: "一個正方體總共有幾條邊？", ans: "12", opts: ["6", "8", "12"] },
+      { q: "「無蓋」的長方體魚缸，只需要算幾個面的面積？", ans: "5", opts: ["4", "5", "6"] }
+    ]
+  };
+  return pick(bank[islandId] || bank.time);
+}
+
+let activeRescueQ = null;
+function openRescueModal() {
+  clearCooldown();
+  const isMc = currentTheme === "mc";
+  const pet = getCreature(battle.mode === "detective" ? "fire" : battle.gymKey);
+  activeRescueQ = getRescueWarmup(battle.islandId);
+
+  document.getElementById("rescue-title").textContent = isMc ? "🍎 夥伴補血救援！（金蘋果支援）" : "🍓 夥伴補血救援！（樹果支援）";
+  document.getElementById("rescue-sub").textContent = isMc
+    ? "愛心用完沒關係！答對 1 題超簡單暖身題，餵食金蘋果就能原地滿血繼續挑戰！"
+    : "體力用完沒關係！答對 1 題超簡單暖身題，餵食樹果就能原地補滿愛心繼續挑戰！";
+  document.getElementById("rescue-hearts").textContent = "🖤".repeat(battle.maxHearts || 5);
+  const petEl = document.getElementById("rescue-pet");
+  petEl.className = "rescue-pet";
+  petEl.innerHTML = pet.svg;
+  const foodEl = document.getElementById("rescue-food");
+  foodEl.className = "rescue-food";
+  foodEl.textContent = isMc ? "🍎" : "🍓";
+
+  document.getElementById("rescue-q-text").textContent = activeRescueQ.q;
+  document.getElementById("rescue-msg").textContent = "";
+  const shuffled = shuffle(activeRescueQ.opts);
+  document.getElementById("rescue-opts").innerHTML = shuffled.map(opt =>
+    `<button class="rescue-opt-btn" onclick="answerRescue('${opt}', this)">${opt}</button>`
+  ).join("");
+  document.getElementById("modal-rescue").classList.add("show");
+}
+
+function answerRescue(chosen, btn) {
+  if (!activeRescueQ) return;
+  const msg = document.getElementById("rescue-msg");
+  if (chosen !== activeRescueQ.ans) {
+    sfxWrong();
+    btn.disabled = true;
+    btn.style.opacity = "0.45";
+    msg.style.color = "var(--danger)";
+    msg.textContent = "差一點點！再選另一個試試看喔～";
+    return;
+  }
+  // Correct warmup -> Feed food + heart particles + refill hearts!
+  activeRescueQ = null;
+  document.querySelectorAll(".rescue-opt-btn").forEach(b => b.disabled = true);
+  btn.style.background = "var(--grass-bg)";
+  btn.style.borderColor = "var(--grass)";
+  sfxHeal();
+
+  const foodEl = document.getElementById("rescue-food");
+  const petEl = document.getElementById("rescue-pet");
+  foodEl.classList.add("fly-eat");
+  setTimeout(() => { petEl.classList.add("eating"); }, 220);
+
+  const rect = petEl.getBoundingClientRect();
+  spawnParticles(["❤️","💖","✨","🌟"], 20, rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+  msg.style.color = "var(--grass)";
+  msg.textContent = "✨ 美味！夥伴體力全滿了，繼續回到原本那一題！";
+
+  // Animate hearts refilling one by one
+  const maxH = battle.maxHearts || 5;
+  let filled = 0;
+  const fillInt = setInterval(() => {
+    filled++;
+    document.getElementById("rescue-hearts").textContent = "❤️".repeat(filled) + "🖤".repeat(maxH - filled);
+    if (filled >= maxH) clearInterval(fillInt);
+  }, 150);
+
+  setTimeout(() => {
+    battle.rescues = (battle.rescues || 0) + 1;
+    battle.hearts = maxH;
+    battle.qAttempts = 0;
+    battle.answered = false;
+    updateHeartsUI(false);
+    closeModal("modal-rescue");
+    // Re-enable remaining options on the current question so they continue seamlessly
+    const fb = document.getElementById("q-feedback");
+    fb.className = "feedback-box show ok";
+    fb.innerHTML = "<strong>❤️ 補血完成！</strong> 夥伴恢復滿滿元氣了，繼續挑戰這一題吧！";
+    setInteractiveDisabled(false);
+  }, 1650);
+}
+
+// ================= HIGH-RES IMAGE HELPER =================
+function artPath(theme, id) { return `images/${theme === "mc" ? "mc" : "poke"}_${id}`; }
 function artImgHTML(theme, id, altText) {
   const base = artPath(theme, id);
   return `<img src="${base}.jpg" alt="${altText}"
@@ -1007,7 +1402,7 @@ const ISLANDS = [
     gyms: [
       { key: "fire", namePoke: "火系道館", nameMc: "海燈籠塔", desc: "時間乘法與 60 / 24 進位" },
       { key: "water", namePoke: "水系道館", nameMc: "海晶石殿", desc: "時間除法與餘數換算" },
-      { key: "grass", namePoke: "草系道館", nameMc: "珊瑚航道", desc: "生活排程與分段耗時應用" }
+      { key: "grass", namePoke: "草系道館", nameMc: "珊瑚航道", desc: "生活排程、間隔休息與兩步驟應用（習作進階）" }
     ]
   },
   {
@@ -1074,7 +1469,7 @@ function toggleTheme() {
 // ================= STATE & CLOUD SYNC =================
 function defaultState() {
   return {
-    unlockedCube: false, badges: {}, detective: {}, legendaries: {},
+    unlockedCube: false, strictMode: true, maxHearts: 5, cooldownSec: 3, badges: {}, detective: {}, legendaries: {},
     stats: { fraction:{right:0,total:0}, geometry:{right:0,total:0}, time:{right:0,total:0}, cube:{right:0,total:0} },
     updatedAt: 0
   };
@@ -1169,6 +1564,7 @@ function fracHTML(w, n, d) {
 function rawFracHTML(n, d) { return `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`; }
 
 // ================= DYNAMIC QUESTION GENERATORS =================
+// Note: Every question has `nudge` (1st wrong attempt hint, NEVER leaks answer) and `hint` (full explanation).
 function genFractionQuestion(gymKey, star) {
   if (gymKey === "fire") {
     const pairs = [[3,4],[3,5],[4,5],[5,6],[3,8],[4,9],[5,8],[2,3],[5,12],[3,10]];
@@ -1181,6 +1577,7 @@ function genFractionQuestion(gymKey, star) {
     const expr = `${fracHTML(w1, n1*k1, d1*k1)} ＋ ${fracHTML(w2, n2*k2, d2*k2)}`;
     return buildFracQ(`計算（請化為最簡分數）：<div class="math-expr" style="margin-top:8px;">${expr} ＝ ？</div>`,
       ans, [normFrac(w1 + w2, n1 * (L / d1) + n2 * (L / d2) + 1, L), normFrac(Math.max(1, ans.w - 1), ans.n, ans.d), normFrac(ans.w, (ans.n + 2) % ans.d || 1, ans.d)],
+      `先把兩個大數字分數各自「約分」到最簡，再找最小公倍數通分，最後記得檢查假分數有沒有進位喔！`,
       `先約分再通分！${fracHTML(w1, n1*k1, d1*k1)}＝${fracHTML(w1, n1, d1)}，${fracHTML(w2, n2*k2, d2*k2)}＝${fracHTML(w2, n2, d2)}，再用最小公倍數 ${L} 通分。`, star);
   }
   if (gymKey === "water") {
@@ -1194,7 +1591,8 @@ function genFractionQuestion(gymKey, star) {
     const expr = `${fracHTML(w1, n1*k1, d1*k1)} － ${fracHTML(w2, n2, d2)}`;
     return buildFracQ(`計算帶分數借位減法（最簡分數）：<div class="math-expr" style="margin-top:8px;">${expr} ＝ ？</div>`,
       ans, [normFrac(ans.w + w2, ans.n, ans.d), normFrac(ans.w + 1, ans.n, ans.d), normFrac(ans.w, Math.max(1, (ans.n + 2) % ans.d || 1), ans.d)],
-      `通分後分數不夠減，要向整數 ${w1} 借 1 變成 ${w1-1}，且記得減去後面的整數 ${w2}！`, star);
+      `通分後分數部分不夠減，記得向前面整數借 1（整數要減 1），而且減的時候千萬別漏掉後面的整數！`,
+      `通分後分數不夠減，向整數 ${w1} 借 1 變成 ${w1-1}，再減去後面的整數 ${w2}，最後化為最簡分數。`, star);
   }
   const mode = randInt(0, 1), d1 = pick([4, 5, 6, 8]), d2 = pick([3, 4, 6, 8, 10]), L = lcm(d1, d2);
   if (mode === 0) {
@@ -1202,6 +1600,7 @@ function genFractionQuestion(gymKey, star) {
     const ans = normFrac(0, impN * (L / d1) - (w2 * d2 + n2) * (L / d2), L);
     return buildFracQ(`計算假分數與帶分數的運算：<div class="math-expr" style="margin-top:8px;">${rawFracHTML(impN, d1)} － ${fracHTML(w2, n2, d2)} ＝ ？</div>`,
       ans, [normFrac(ans.w + 1, ans.n, ans.d), normFrac(Math.max(0, ans.w - 1), ans.n, ans.d), normFrac(ans.w, (ans.n + 1) % ans.d || 1, ans.d)],
+      `先把前面的「假分數」換成「帶分數」，再通分成同分母相減，這樣就不容易搞混整數部分喔！`,
       `先把假分數 ${rawFracHTML(impN, d1)} 換成帶分數 ${fracHTML(w1, r1, d1)}，再通分成同分母相減最不容易出錯！`, star);
   }
   const it = pick([{ a:"紅豆", b:"空桶", u:"公斤" }, { a:"杏仁粉", b:"鐵桶", u:"公斤" }, { a:"果汁", b:"水壺", u:"公升" }]);
@@ -1209,14 +1608,15 @@ function genFractionQuestion(gymKey, star) {
   const ans = normFrac(0, (tW * 20 + tN * 4) - (aW * 20 + aN * 5), 20);
   return buildFracQ(`師傅把 ${fracHTML(aW, aN*k1, 4*k1)} ${it.u}的${it.a}倒進${it.b}後，連${it.b}共重 ${fracHTML(tW, tN*k2, 5*k2)} ${it.u}，請問${it.b}重幾${it.u}？（最簡分數）`,
     ans, [normFrac(ans.w + 1, ans.n, ans.d), normFrac(ans.w + aW, ans.n, ans.d), normFrac(ans.w, (ans.n + 3) % ans.d || 1, ans.d)],
+    `用「連桶總重」減去「裡面內容物的重量」；先各自約分再通分會好算非常多！`,
     `總重減去${it.a}重就是${it.b}重！先約分再通分成同分母 20，計算最輕鬆。`, star);
 }
-function buildFracQ(text, ans, distList, hint, star) {
+function buildFracQ(text, ans, distList, nudge, hint, star) {
   const keyOf = f => `${f.w}_${f.n}_${f.d}`, seen = new Set([keyOf(ans)]);
   const opts = [{ html: fracHTML(ans.w, ans.n, ans.d), correct: true }];
   for (const d of distList) { if (d.w >= 0 && !seen.has(keyOf(d)) && opts.length < 4) { seen.add(keyOf(d)); opts.push({ html: fracHTML(d.w, d.n, d.d), correct: false }); } }
   while (opts.length < 4) { const f = normFrac(ans.w + randInt(0, 2), randInt(1, Math.max(2, ans.d - 1)), ans.d); if (!seen.has(keyOf(f))) { seen.add(keyOf(f)); opts.push({ html: fracHTML(f.w, f.n, f.d), correct: false }); } }
-  return { type: star === 3 ? "manual_frac" : "mcq", text, svg: "", options: shuffle(opts), answer: ans, answerHTML: fracHTML(ans.w, ans.n, ans.d), hint };
+  return { type: star === 3 ? "manual_frac" : "mcq", text, svg: "", options: shuffle(opts), answer: ans, answerHTML: fracHTML(ans.w, ans.n, ans.d), nudge, hint };
 }
 
 function makeGeoSVG(shape, b, h, slant, topB) {
@@ -1231,26 +1631,36 @@ function genGeometryQuestion(gymKey, star) {
     return buildNumQ(isPara ? `請算出下面平行四邊形的面積是多少平方公分？（小心干擾邊！）` : `請算出下面三角形的面積是多少平方公分？（找對垂直的高！）`,
       makeGeoSVG(isPara ? "para" : "tri", b, h, slant), ans, "平方公分",
       isPara ? [b * slant, Math.round(b * h / 2), (b + slant) * 2] : [b * h, Math.round(b * slant / 2), b + h + slant],
+      isPara ? `「高」一定要和底有直角（垂直），旁邊斜斜的邊不能拿來乘喔！` : `找有直角記號的「垂直高」，而且三角形算完一定要記得除以 2！`,
       isPara ? `平行四邊形面積＝底 × 高＝${b} × ${h}＝${ans}（斜邊 ${slant} cm 不是高喔！）` : `三角形面積＝底 × 高 ÷ 2＝${b} × ${h} ÷ 2＝${ans}！`, star);
   }
   if (gymKey === "water") {
     if (pick(["tri", "trap"]) === "tri") {
       const b = randInt(6, 18), h = randInt(4, 14) * 2, ans = (b * h) / 2;
-      return buildNumQ(`這個三角形的面積是多少平方公分？`, makeGeoSVG("tri", b, h, 0), ans, "平方公分", [b * h, b * h + 10, (b + h) * 2], `三角形面積一定要記得除以 2：${b} × ${h} ÷ 2 ＝ ${ans}！`, star);
+      return buildNumQ(`這個三角形的面積是多少平方公分？`, makeGeoSVG("tri", b, h, 0), ans, "平方公分", [b * h, b * h + 10, (b + h) * 2],
+        `三角形面積公式是「底 × 高 ÷ 2」，檢查看看有沒有漏掉除以 2？`,
+        `三角形面積一定要記得除以 2：${b} × ${h} ÷ 2 ＝ ${ans}！`, star);
     }
     const topB = randInt(4, 12), botB = topB + randInt(4, 12), h = randInt(3, 9) * 2, ans = ((topB + botB) * h) / 2;
-    return buildNumQ(`請算出下面梯形的面積是多少平方公分？`, makeGeoSVG("trap", botB, h, 0, topB), ans, "平方公分", [(topB + botB) * h, botB * h, topB * h], `梯形面積＝(上底＋下底) × 高 ÷ 2＝(${topB}＋${botB}) × ${h} ÷ 2＝${ans}！`, star);
+    return buildNumQ(`請算出下面梯形的面積是多少平方公分？`, makeGeoSVG("trap", botB, h, 0, topB), ans, "平方公分", [(topB + botB) * h, botB * h, topB * h],
+      `梯形面積公式是「(上底＋下底) × 高 ÷ 2」，記得先加再乘，最後除以 2！`,
+      `梯形面積＝(上底＋下底) × 高 ÷ 2＝(${topB}＋${botB}) × ${h} ÷ 2＝${ans}！`, star);
   }
   if (pick(["tri", "trap"]) === "tri") {
     const b = randInt(6, 16), h = randInt(5, 14), area = (b * h) / 2;
     if (area % 1 !== 0) return genGeometryQuestion(gymKey, star);
-    return buildNumQ(`有一個三角形，底是 ${b} 公分，面積是 ${area} 平方公分，請問它的「高」是多少公分？`, "", h, "公分", [Math.max(1, Math.floor(area / b)), h * 2, h + 2], `反推三角形的高：面積 × 2 ÷ 底＝${area} × 2 ÷ ${b} ＝ ${h} 公分！`, star);
+    return buildNumQ(`有一個三角形，底是 ${b} 公分，面積是 ${area} 平方公分，請問它的「高」是多少公分？`, "", h, "公分", [Math.max(1, Math.floor(area / b)), h * 2, h + 2],
+      `反推三角形的高時，因為原本公式有「÷ 2」，所以要先把面積「× 2」再除以底喔！`,
+      `反推三角形的高：面積 × 2 ÷ 底＝${area} × 2 ÷ ${b} ＝ ${h} 公分！`, star);
   }
   const topB = randInt(4, 10), botB = topB + randInt(4, 10), h = randInt(4, 12), area = ((topB + botB) * h) / 2;
   if (area % 1 !== 0) return genGeometryQuestion(gymKey, star);
-  return buildNumQ(`一個梯形的上底是 ${topB} 公分、下底是 ${botB} 公分，面積是 ${area} 平方公分，請問「高」是幾公分？`, "", h, "公分", [Math.max(1, Math.floor(area / (topB + botB))), h * 2, h + 3], `反推梯形的高：面積 × 2 ÷ (上底＋下底)＝${area} × 2 ÷ (${topB}＋${botB})＝${h} 公分！`, star);
+  return buildNumQ(`一個梯形的上底是 ${topB} 公分、下底是 ${botB} 公分，面積是 ${area} 平方公分，請問「高」是幾公分？`, "", h, "公分", [Math.max(1, Math.floor(area / (topB + botB))), h * 2, h + 3],
+    `反推梯形的高，要先把面積「× 2」，再除以「上底＋下底的和」！`,
+    `反推梯形的高：面積 × 2 ÷ (上底＋下底)＝${area} × 2 ÷ (${topB}＋${botB})＝${h} 公分！`, star);
 }
 
+// ================= UPGRADED GRADE-5 WORKBOOK LEVEL TIME QUESTIONS =================
 function genTimeQuestion(gymKey, star) {
   if (gymKey === "fire") {
     if (randInt(0, 1) === 0) {
@@ -1258,31 +1668,128 @@ function genTimeQuestion(gymKey, star) {
       const ansH = Math.floor(totM / 60), ansM = totM % 60;
       return buildTimeQ(`計算時間乘法：${h} 小時 ${m} 分鐘 × ${mult} ＝ ？`, ansH, ansM, "小時", "分鐘",
         [[h * mult + Math.floor((m * mult) / 100), (m * mult) % 100], [ansH - 1, ansM], [ansH, (ansM + 10) % 60]],
+        `小心！時間是「60 進位」不是 100 進位，分鐘乘完要除以 60 換成小時再進位喔！`,
         `時間是 60 進位！${m} × ${mult}＝${m*mult} 分＝${Math.floor(m*mult/60)} 小時 ${ansM} 分，共 ${ansH} 小時 ${ansM} 分。`, star);
     }
     const d = randInt(1, 3), h = randInt(8, 20), mult = randInt(3, 5), totH = (d * 24 + h) * mult;
     const ansD = Math.floor(totH / 24), ansH = totH % 24;
     return buildTimeQ(`計算時間乘法：${d} 日 ${h} 小時 × ${mult} ＝ ？`, ansD, ansH, "日", "小時",
       [[ansD + 1, ansH], [d * mult + Math.floor(h*mult/10), (h*mult)%10], [Math.max(1, ansD - 1), ansH]],
+      `1 日＝24 小時！小時乘完後，每滿 24 小時就要進位成 1 日喔！`,
       `1 日＝24 小時！${h} × ${mult}＝${h*mult} 小時＝${Math.floor(h*mult/24)} 日 ${ansH} 小時，共 ${ansD} 日 ${ansH} 小時。`, star);
   }
   if (gymKey === "water") {
     const div = randInt(3, 6), ansH = randInt(1, 3), ansM = randInt(5, 55), totM = (ansH * 60 + ansM) * div;
     return buildTimeQ(`計算時間除法：${Math.floor(totM / 60)} 小時 ${totM % 60} 分鐘 ÷ ${div} ＝ ？`, ansH, ansM, "小時", "分鐘",
       [[ansH, (ansM + 15) % 60], [ansH + 1, ansM], [ansH, Math.max(1, ansM - 10)]],
-      `先除小時，剩下的小時餘數要「乘以 60」換成分鐘，加上原本的分鐘再除以 ${div}！`, star);
+      `先除小時，剩下的「小時餘數」要乘以 60 換成分鐘，加上原本的分鐘後再一起除！`,
+      `先除小時，小時的餘數乘以 60 換成分鐘，加上原本的分鐘再除以 ${div}，得到 ${ansH} 小時 ${ansM} 分鐘！`, star);
   }
-  const perM = randInt(25, 50), cnt = randInt(4, 7), totM = perM * cnt;
-  return buildTimeQ(`機器製作一個手作披薩需要 ${perM} 分鐘，連續製作 ${cnt} 個披薩共需要多少時間？`, Math.floor(totM / 60), totM % 60, "小時", "分鐘",
-    [[Math.floor(totM / 100), totM % 100], [Math.floor(totM / 60) + 1, totM % 60], [Math.floor(totM / 60), (totM % 60 + 10) % 60]],
-    `${perM} × ${cnt}＝${totM} 分鐘，除以 60 得到 ${Math.floor(totM / 60)} 小時 ${totM % 60} 分鐘！`, star);
+
+  // GRASS GYM (珊瑚航道): 數學習作進階水準！5 種兩步驟與生活排程應用題
+  const scenario = pick([0, 1, 2, 3, 4]);
+
+  // 題型 1：起訖時刻扣除午休後再平分（兩步驟：減法＋除法）
+  if (scenario === 0) {
+    const count = pick([3, 4, 5]);
+    const eachM = pick([45, 50, 55, 65, 70, 75, 80]); // 每件耗時
+    const workTotM = eachM * count;
+    const restM = pick([40, 50, 60, 75, 90]); // 中間休息
+    const startH = randInt(8, 9), startM = pick([0, 10, 15, 20, 30]);
+    const endTotalM = startH * 60 + startM + workTotM + restM;
+    const endH24 = Math.floor(endTotalM / 60), endM = endTotalM % 60;
+    const endLabel = endH24 >= 12 ? `下午 ${endH24 === 12 ? 12 : endH24 - 12} 時 ${endM} 分` : `上午 ${endH24} 時 ${endM} 分`;
+    const restH = Math.floor(restM / 60), restRm = restM % 60;
+    const restTxt = restH > 0 ? (restRm > 0 ? `${restH} 小時 ${restRm} 分鐘` : `${restH} 小時`) : `${restRm} 分鐘`;
+    const ansH = Math.floor(eachM / 60), ansM = eachM % 60;
+    const wrongNoRest = Math.floor((workTotM + restM) / count);
+    return buildTimeQ(
+      `木工師傅從上午 ${startH} 時 ${startM} 分開始工作，直到${endLabel}結束，中間休息了 ${restTxt}。這段時間他一共完成了 ${count} 件作品，請問平均製作 1 件作品需要多少時間？`,
+      ansH, ansM, "小時", "分鐘",
+      [[Math.floor(wrongNoRest / 60), wrongNoRest % 60], [ansH + 1, ansM], [ansH, (ansM + 15) % 60]],
+      `先算出「從開始到結束的總時間」，記得「扣掉中間休息時間」，最後再除以件數喔！`,
+      `總經過時間扣掉休息 ${restTxt} 後，實際工作 ${Math.floor(workTotM/60)} 時 ${workTotM%60} 分，再除以 ${count}＝${ansH} 小時 ${ansM} 分鐘！`,
+      star
+    );
+  }
+
+  // 題型 2：重複作業＋中間冷卻間隔（植樹問題：做 N 次，中間休息 N-1 次）
+  if (scenario === 1) {
+    const n = pick([4, 5, 6]);
+    const workM = pick([35, 40, 45, 50, 75, 85]);
+    const coolM = pick([10, 15, 20]);
+    const totM = workM * n + coolM * (n - 1);
+    const ansH = Math.floor(totM / 60), ansM = totM % 60;
+    const wrongExtraRest = workM * n + coolM * n; // 經典錯法：多算一次最後的休息
+    const wrongNoRest = workM * n;
+    const wH = Math.floor(workM / 60), wRm = workM % 60;
+    const workTxt = wH > 0 ? `${wH} 小時 ${wRm} 分鐘` : `${wRm} 分鐘`;
+    return buildTimeQ(
+      `3D 列印機印製 1 個模型需要 ${workTxt}，每印完 1 個必須停機冷卻 ${coolM} 分鐘才能印下一個。若連續印製 ${n} 個模型（最後 1 個印完不需冷卻），從開始到全部完成共需多少時間？`,
+      ansH, ansM, "小時", "分鐘",
+      [[Math.floor(wrongExtraRest / 60), wrongExtraRest % 60], [Math.floor(wrongNoRest / 60), wrongNoRest % 60], [ansH + 1, ansM]],
+      `畫個簡圖想想看：印製 ${n} 個模型，中間只需要冷卻「${n - 1} 次」而不是 ${n} 次喔！`,
+      `印製時間：${workM} × ${n}＝${workM*n} 分；冷卻 ${n-1} 次：${coolM} × ${n-1}＝${coolM*(n-1)} 分；合計 ${totM} 分＝${ansH} 小時 ${ansM} 分鐘！`,
+      star
+    );
+  }
+
+  // 題型 3：時間除法「求次數」（總時間 ÷ 單次耗時，須先換成同單位）
+  if (scenario === 2) {
+    const times = randInt(5, 9);
+    const perM = pick([45, 50, 65, 75, 80, 95]);
+    const totM = perM * times;
+    const perH = Math.floor(perM / 60), perRm = perM % 60;
+    const totH = Math.floor(totM / 60), totRm = totM % 60;
+    const perTxt = perH > 0 ? `${perH} 小時 ${perRm} 分鐘` : `${perRm} 分鐘`;
+    return buildNumQ(
+      `一場天文館球幕電影的片長是 ${perTxt}，今天球幕劇場連續放映這部電影共花了 ${totH} 小時 ${totRm} 分鐘（不含換場時間），請問今天一共放映了幾場？`,
+      "", times, "場", [times - 1, times + 1, times + 2],
+      `把「總時間」和「單場片長」通通換算成「分鐘」，再用總分鐘數除以單場分鐘數就能算出場次！`,
+      `總時間＝${totM} 分鐘，單場＝${perM} 分鐘，${totM} ÷ ${perM} ＝ ${times} 場！`,
+      star
+    );
+  }
+
+  // 題型 4：兩人／兩機器效率差（兩步驟：先減再乘，或先乘再減）
+  if (scenario === 3) {
+    const n = randInt(4, 7);
+    const slowM = pick([85, 95, 105, 110, 125]);
+    const fastM = slowM - pick([18, 22, 25, 35, 40]);
+    const diffTotM = (slowM - fastM) * n;
+    const ansH = Math.floor(diffTotM / 60), ansM = diffTotM % 60;
+    const fmtM = m => `${Math.floor(m/60)} 小時 ${m%60} 分鐘`;
+    return buildTimeQ(
+      `甲師傅組裝 1 台腳踏車需要 ${fmtM(slowM)}，乙師傅組裝 1 台只需要 ${fmtM(fastM)}。兩人各組裝 ${n} 台腳踏車後，甲師傅比乙師傅多花了多少時間？`,
+      ansH, ansM, "小時", "分鐘",
+      [[Math.floor((slowM - fastM)/60), (slowM - fastM)%60], [ansH + 1, ansM], [ansH, (ansM + 10) % 60]],
+      `可以先算出「組裝 1 台相差幾分鐘」，再乘以 ${n} 台，算起來比各自先乘再相減快很多喔！`,
+      `每台相差 ${slowM - fastM} 分鐘，${n} 台共相差 ${(slowM - fastM)} × ${n}＝${diffTotM} 分鐘＝${ansH} 小時 ${ansM} 分鐘！`,
+      star
+    );
+  }
+
+  // 題型 5：日與小時的工程除法（含「日」的餘數換 24 小時）
+  const km = pick([3, 4, 5, 6]);
+  const ansD = randInt(1, 2), ansH = pick([4, 6, 8, 10, 12, 14, 16, 18]);
+  const totH = (ansD * 24 + ansH) * km;
+  const startD = Math.floor(totH / 24), startH = totH % 24;
+  return buildTimeQ(
+    `工程隊修築一條長 ${km} 公里的登山步道，從開工到完工一共花了 ${startD} 日 ${startH} 小時，請問平均修築 1 公里步道需要幾日幾小時？`,
+    ansD, ansH, "日", "小時",
+    [[ansD, (ansH + 6) % 24], [ansD + 1, ansH], [ansD, Math.max(2, ansH - 4)]],
+    `先除「日」，剩下的「日數餘數」記得乘以 24 換成小時，加上原本的小時後再除以 ${km}！`,
+    `總共 ${totH} 小時 ÷ ${km}＝${ansD*24 + ansH} 小時＝${ansD} 日 ${ansH} 小時！`,
+    star
+  );
 }
-function buildTimeQ(text, u1, u2, lbl1, lbl2, distPairs, hint, star) {
+
+function buildTimeQ(text, u1, u2, lbl1, lbl2, distPairs, nudge, hint, star) {
   const fmt = (a, b) => `${a} ${lbl1} ${b} ${lbl2}`, seen = new Set([fmt(u1, u2)]);
   const opts = [{ html: fmt(u1, u2), correct: true }];
   for (const [a, b] of distPairs) { if (a >= 0 && b >= 0 && !seen.has(fmt(a, b)) && opts.length < 4) { seen.add(fmt(a, b)); opts.push({ html: fmt(a, b), correct: false }); } }
-  while (opts.length < 4) { const s = fmt(Math.max(0, u1 + randInt(-1, 2)), (u2 + randInt(5, 25)) % 60); if (!seen.has(s)) { seen.add(s); opts.push({ html: s, correct: false }); } }
-  return { type: star === 3 ? "manual_time" : "mcq", text, svg: "", options: shuffle(opts), answer: { u1, u2, lbl1, lbl2 }, answerHTML: fmt(u1, u2), hint };
+  while (opts.length < 4) { const s = fmt(Math.max(0, u1 + randInt(-1, 2)), (u2 + randInt(5, 25)) % (lbl2 === "小時" ? 24 : 60)); if (!seen.has(s)) { seen.add(s); opts.push({ html: s, correct: false }); } }
+  return { type: star === 3 ? "manual_time" : "mcq", text, svg: "", options: shuffle(opts), answer: { u1, u2, lbl1, lbl2 }, answerHTML: fmt(u1, u2), nudge, hint };
 }
 
 function makeBoxSVG(l, w, h) {
@@ -1291,59 +1798,298 @@ function makeBoxSVG(l, w, h) {
 function genCubeQuestion(gymKey, star) {
   if (gymKey === "fire") {
     const item = pick([
-      { q: "一個長方體總共有幾個「頂點」、幾條「邊」、幾個「面」？", ans: "8個頂點、12條邊、6個面", dist: ["6個頂點、12條邊、8個面", "8個頂點、8條邊、6個面", "12個頂點、8條邊、6個面"], hint: "正方體和長方體都是：8 個頂點、12 條邊、6 個面！" },
-      { q: "一個正方體的每條邊長都是 7 公分，請問它的「所有邊長總和」是多少公分？", num: 84, unit: "公分", dist: [42, 49, 294], hint: "正方體有 12 條等長的邊：7 × 12 ＝ 84 公分！" },
-      { q: "在長方體中，互為「相對」的兩個面有什麼關係？", ans: "形狀大小完全相同且互相平行", dist: ["互相垂直且大小不同", "只有面積一樣但形狀不同", "一定都是正方形"], hint: "長方體有三組相對的面，每一組相對面都完全全等且互相平行！" }
+      { q: "一個長方體總共有幾個「頂點」、幾條「邊」、幾個「面」？", ans: "8個頂點、12條邊、6個面", dist: ["6個頂點、12條邊、8個面", "8個頂點、8條邊、6個面", "12個頂點、8條邊、6個面"], nudge: "想想看骰子有幾個面？上下各 4 個角就是幾個頂點？", hint: "正方體和長方體都是：8 個頂點、12 條邊、6 個面！" },
+      { q: "一個正方體的每條邊長都是 7 公分，請問它的「所有邊長總和」是多少公分？", num: 84, unit: "公分", dist: [42, 49, 294], nudge: "正方體總共有「12 條」一樣長的邊喔！", hint: "正方體有 12 條等長的邊：7 × 12 ＝ 84 公分！" },
+      { q: "在長方體中，互為「相對」的兩個面有什麼關係？", ans: "形狀大小完全相同且互相平行", dist: ["互相垂直且大小不同", "只有面積一樣但形狀不同", "一定都是正方形"], nudge: "想想看長方體的「上面」和「下面」會不會碰在一起？大小一不一樣？", hint: "長方體有三組相對的面，每一組相對面都完全全等且互相平行！" }
     ]);
-    if (item.num !== undefined) return buildNumQ(item.q, "", item.num, item.unit, item.dist, item.hint, star);
-    return { type: "mcq", text: item.q, svg: "", options: shuffle([{ html: item.ans, correct: true }, ...item.dist.map(d => ({ html: d, correct: false }))]), answer: item.ans, answerHTML: item.ans, hint: item.hint };
+    if (item.num !== undefined) return buildNumQ(item.q, "", item.num, item.unit, item.dist, item.nudge, item.hint, star);
+    return { type: "mcq", text: item.q, svg: "", options: shuffle([{ html: item.ans, correct: true }, ...item.dist.map(d => ({ html: d, correct: false }))]), answer: item.ans, answerHTML: item.ans, nudge: item.nudge, hint: item.hint };
   }
   if (gymKey === "water") {
     if (randInt(0, 1) === 0) {
       const s = randInt(4, 11), ans = s * s * 6;
-      return buildNumQ(`一個邊長為 ${s} 公分的正方體，它的「表面積」是多少平方公分？`, makeBoxSVG(s, s, s), ans, "平方公分", [s * s * 4, s * s * s, s * 12], `正方體表面積＝邊長 × 邊長 × 6＝${s} × ${s} × 6＝${ans} 平方公分！`, star);
+      return buildNumQ(`一個邊長為 ${s} 公分的正方體，它的「表面積」是多少平方公分？`, makeBoxSVG(s, s, s), ans, "平方公分", [s * s * 4, s * s * s, s * 12],
+        `先算出「1 個正方形面」的面積，正方體總共有 6 個相同的面喔！`,
+        `正方體表面積＝邊長 × 邊長 × 6＝${s} × ${s} × 6＝${ans} 平方公分！`, star);
     }
     const l = randInt(6, 12), w = randInt(4, 8), h = randInt(3, 7), ans = (l * w + w * h + l * h) * 2;
-    return buildNumQ(`請算出這個長方體的「表面積」是多少平方公分？`, makeBoxSVG(l, w, h), ans, "平方公分", [l * w + w * h + l * h, l * w * h, (l + w + h) * 4], `長方體表面積＝(長×寬 ＋ 寬×高 ＋ 長×高) × 2＝${ans}！`, star);
+    return buildNumQ(`請算出這個長方體的「表面積」是多少平方公分？`, makeBoxSVG(l, w, h), ans, "平方公分", [l * w + w * h + l * h, l * w * h, (l + w + h) * 4],
+      `長方體有三種不同大小的面，算完「長×寬＋寬×高＋長×高」後別忘了「× 2」！`,
+      `長方體表面積＝(長×寬 ＋ 寬×高 ＋ 長×高) × 2＝${ans}！`, star);
   }
   const l = randInt(8, 15), w = randInt(5, 10), h = randInt(4, 8), ans = l * w + (l * h + w * h) * 2;
-  return buildNumQ(`有一個「無蓋」長方體玻璃魚缸，長 ${l} 公分、寬 ${w} 公分、高 ${h} 公分，製作這個魚缸需要多少平方公分的玻璃？`, makeBoxSVG(l, w, h), ans, "平方公分", [(l * w + l * h + w * h) * 2, l * w * h, (l * h + w * h) * 2], `無蓋魚缸少了「上面」那一塊！只算 1 個底面 (${l}×${w}) ＋ 4 個側面＝${ans} 平方公分！`, star);
+  return buildNumQ(`有一個「無蓋」長方體玻璃魚缸，長 ${l} 公分、寬 ${w} 公分、高 ${h} 公分，製作這個魚缸需要多少平方公分的玻璃？`, makeBoxSVG(l, w, h), ans, "平方公分", [(l * w + l * h + w * h) * 2, l * w * h, (l * h + w * h) * 2],
+    `注意題目是「無蓋」魚缸，少了上面那一塊（長 × 寬），所以只有 5 個面喔！`,
+    `無蓋魚缸少了「上面」那一塊！只算 1 個底面 (${l}×${w}) ＋ 4 個側面＝${ans} 平方公分！`, star);
 }
-function buildNumQ(text, svg, ans, unit, distList, hint, star) {
+function buildNumQ(text, svg, ans, unit, distList, nudge, hint, star) {
   const seen = new Set([ans]), opts = [{ html: `${ans} ${unit}`, correct: true }];
   for (const d of distList) { if (d > 0 && !seen.has(d) && opts.length < 4) { seen.add(d); opts.push({ html: `${d} ${unit}`, correct: false }); } }
   while (opts.length < 4) { const d = Math.max(1, ans + randInt(-12, 18)); if (!seen.has(d)) { seen.add(d); opts.push({ html: `${d} ${unit}`, correct: false }); } }
-  return { type: star === 3 ? "manual_num" : "mcq", text, svg, unit, options: shuffle(opts), answer: ans, answerHTML: `${ans} ${unit}`, hint };
+  return { type: star === 3 ? "manual_num" : "mcq", text, svg, unit, options: shuffle(opts), answer: ans, answerHTML: `${ans} ${unit}`, nudge, hint };
 }
 
-// ================= DETECTIVE / REDSTONE DEFUSAL GENERATOR =================
-function genDetectiveRound(islandId) {
-  const isClean = Math.random() < 0.25;
+// ================= FIXED & DYNAMIC DETECTIVE / REDSTONE DEFUSAL GENERATOR =================
+// Generates 5 DISTINCT, NON-REPEATING dynamic rounds per island!
+function genDetectiveSet(islandId) {
+  const slots = shuffle([0, 1, 2, 3, 4]);
+  return slots.map(slot => genDetectiveBySlot(islandId, slot));
+}
+
+function genDetectiveBySlot(islandId, slot) {
   if (islandId === "fraction") {
-    if (isClean) return { prompt: `檢查這題計算有沒有錯：${fracHTML(3, 10, 15)} ＋ ${fracHTML(1, 6, 12)}`, steps: [`先約分：${fracHTML(3, 2, 3)} ＋ ${fracHTML(1, 1, 2)}`, `找最小公倍數 6 通分：${fracHTML(3, 4, 6)} ＋ ${fracHTML(1, 3, 6)}`, `相加並進位：${fracHTML(4, 7, 6)} ＝ ${fracHTML(5, 1, 6)}`], bugIndex: -1, explain: "每一步的約分、通分和進位都完全正確，檢驗合格！" };
-    return pick([
-      { prompt: `檢查帶分數借位減法：${fracHTML(4, 3, 10)} － ${fracHTML(1, 3, 4)}`, steps: [`通分成同分母 20：${fracHTML(4, 6, 20)} － ${fracHTML(1, 15, 20)}`, `向整數 4 借 1：${fracHTML(3, 26, 20)} － ${rawFracHTML(15, 20)}`, `相減得到答案：${fracHTML(3, 11, 20)}`], bugIndex: 1, reasons: ["借位時不小心把後面的整數 1 弄丟了", "通分後的分母應該要是 40", "借 1 應該把分子加 10 不是加 20"], correctReason: 0, explain: "步驟 ② 把原本的 1 又 15/20 漏寫了整數 1！正確答案應為 2 又 11/20。" },
-      { prompt: `檢查異分母加法：${fracHTML(2, 5, 6)} ＋ ${fracHTML(3, 7, 12)}`, steps: [`通分成同分母 12：${fracHTML(2, 10, 12)} ＋ ${fracHTML(3, 7, 12)}`, `整數加整數、分子加分子：${fracHTML(5, 17, 12)}`, `假分數換帶分數：${fracHTML(6, 7, 12)}`], bugIndex: 2, reasons: ["17 ÷ 12 餘數是 5，不是 7", "通分時 5/6 應該變成 5/12", "整數相加應該是 6"], correctReason: 0, explain: "17/12 換成帶分數是 1 又 5/12，所以答案應該是 6 又 5/12！" }
-    ]);
+    if (slot === 0) { // Bug: forgot to subtract whole number when borrowing
+      const w1 = randInt(4, 7), w2 = randInt(1, 3);
+      return {
+        prompt: `檢查帶分數借位減法：${fracHTML(w1, 3, 10)} － ${fracHTML(w2, 3, 4)}`,
+        steps: [
+          `通分成同分母 20：${fracHTML(w1, 6, 20)} － ${fracHTML(w2, 15, 20)}`,
+          `向整數 ${w1} 借 1：${fracHTML(w1-1, 26, 20)} － ${rawFracHTML(15, 20)}`,
+          `相減得到答案：${fracHTML(w1-1, 11, 20)}`
+        ],
+        bugIndex: 1,
+        reasons: [`借位時不小心把後面的整數 ${w2} 弄丟了`, "通分後的分母應該要是 40", "借 1 應該把分子加 10 不是加 20"],
+        correctReason: 0,
+        explain: `步驟 ② 漏寫了後面的整數 ${w2}！正確答案應為 ${w1 - 1 - w2} 又 11/20。`
+      };
+    }
+    if (slot === 1) { // Bug: improper to mixed remainder error
+      const w1 = randInt(2, 4), w2 = randInt(1, 3);
+      return {
+        prompt: `檢查異分母加法：${fracHTML(w1, 5, 6)} ＋ ${fracHTML(w2, 7, 12)}`,
+        steps: [
+          `通分成同分母 12：${fracHTML(w1, 10, 12)} ＋ ${fracHTML(w2, 7, 12)}`,
+          `整數加整數、分子加分子：${fracHTML(w1+w2, 17, 12)}`,
+          `假分數換帶分數：${fracHTML(w1+w2+1, 7, 12)}`
+        ],
+        bugIndex: 2,
+        reasons: ["17 ÷ 12 餘數是 5，不是 7", "通分時 5/6 應該變成 5/12", "整數部分不用進位"],
+        correctReason: 0,
+        explain: `17/12 ＝ 1 又 5/12，所以答案應該是 ${w1+w2+1} 又 5/12！`
+      };
+    }
+    if (slot === 2) { // Bug: added numerators & denominators directly
+      const w1 = randInt(1, 3), w2 = randInt(1, 3);
+      return {
+        prompt: `檢查異分母加法：${fracHTML(w1, 2, 5)} ＋ ${fracHTML(w2, 1, 3)}`,
+        steps: [
+          `整數加整數：${w1} ＋ ${w2} ＝ ${w1+w2}`,
+          `分子加分子、分母加分母：${rawFracHTML(2+1, 5+3)} ＝ ${rawFracHTML(3, 8)}`,
+          `合併寫成帶分數：${fracHTML(w1+w2, 3, 8)}`
+        ],
+        bugIndex: 1,
+        reasons: ["異分母分數不能把分母直接相加，必須先通分", "分子相加應該是 2", "整數部分算錯了"],
+        correctReason: 0,
+        explain: `異分母相加必須先通分成同分母 15：6/15 ＋ 5/15 ＝ 11/15！`
+      };
+    }
+    if (slot === 3) { // Bug: forgot to borrow 1 from whole number when adding denominator to numerator
+      const w1 = randInt(5, 8), w2 = randInt(2, 4);
+      return {
+        prompt: `檢查帶分數借位減法：${fracHTML(w1, 1, 4)} － ${fracHTML(w2, 5, 8)}`,
+        steps: [
+          `通分成同分母 8：${fracHTML(w1, 2, 8)} － ${fracHTML(w2, 5, 8)}`,
+          `分數不夠減，借 1 換成 8/8：${fracHTML(w1, 10, 8)} － ${fracHTML(w2, 5, 8)}`,
+          `相減得到：${fracHTML(w1-w2, 5, 8)}`
+        ],
+        bugIndex: 1,
+        reasons: [`向整數 ${w1} 借了 1，整數卻忘記減 1 變成 ${w1-1}`, "通分時 1/4 應該變成 1/8", "10 － 5 算錯了"],
+        correctReason: 0,
+        explain: `借 1 之後，整數 ${w1} 要變成 ${w1-1}，正確答案是 ${w1-1-w2} 又 5/8！`
+      };
+    }
+    // slot === 4: CLEAN (100% correct)
+    const w1 = randInt(2, 5), w2 = randInt(1, 3);
+    return {
+      prompt: `檢查這題計算有沒有錯：${fracHTML(w1, 10, 15)} ＋ ${fracHTML(w2, 6, 12)}`,
+      steps: [
+        `先約分：${fracHTML(w1, 2, 3)} ＋ ${fracHTML(w2, 1, 2)}`,
+        `找最小公倍數 6 通分：${fracHTML(w1, 4, 6)} ＋ ${fracHTML(w2, 3, 6)}`,
+        `相加並進位：${fracHTML(w1+w2, 7, 6)} ＝ ${fracHTML(w1+w2+1, 1, 6)}`
+      ],
+      bugIndex: -1, explain: "每一步的約分、通分和進位都完全正確，檢驗合格！"
+    };
   }
+
   if (islandId === "geometry") {
-    if (isClean) return { prompt: `檢查梯形面積（上底 6 cm、下底 10 cm、高 8 cm）：`, steps: [`上底加下底：6 ＋ 10 ＝ 16`, `乘以高：16 × 8 ＝ 128`, `除以 2 得面積：128 ÷ 2 ＝ 64 平方公分`], bugIndex: -1, explain: "梯形面積公式與計算完全正確！" };
-    return pick([
-      { prompt: `檢查三角形面積（底 12 cm、垂直高 8 cm、斜邊 10 cm）：`, steps: [`找出底是 12 公分`, `底乘以高：12 × 8 ＝ 96`, `答：面積是 96 平方公分`], bugIndex: 2, reasons: ["三角形面積算完忘記除以 2", "應該要拿斜邊 10 公分來乘", "12 × 8 算錯了"], correctReason: 0, explain: "三角形面積＝底 × 高 ÷ 2，忘記除以 2 啦！正確應為 48 平方公分。" },
-      { prompt: `檢查平行四邊形面積（底 15 cm、垂直高 6 cm、鄰邊 8 cm）：`, steps: [`找出底是 15 公分`, `用底乘以旁邊的斜邊：15 × 8 ＝ 120`, `答：面積是 120 平方公分`], bugIndex: 1, reasons: ["拿斜邊當成高來乘了，應該要乘垂直高 6", "平行四邊形面積最後還要除以 2", "15 × 8 應該是 105"], correctReason: 0, explain: "高一定要和底互相垂直！應該用 15 × 6 ＝ 90 平方公分。" }
-    ]);
+    if (slot === 0) {
+      const b = randInt(8, 16), h = randInt(6, 12);
+      return {
+        prompt: `檢查三角形面積（底 ${b} cm、垂直高 ${h} cm）：`,
+        steps: [`找出底是 ${b} 公分、高是 ${h} 公分`, `底乘以高：${b} × ${h} ＝ ${b*h}`, `答：三角形面積是 ${b*h} 平方公分`],
+        bugIndex: 2, reasons: ["三角形面積算完忘記除以 2", `${b} × ${h} 算錯了`, "應該要底加高"],
+        correctReason: 0, explain: `三角形面積＝底 × 高 ÷ 2，忘記除以 2 啦！正確應為 ${(b*h)/2} 平方公分。`
+      };
+    }
+    if (slot === 1) {
+      const b = randInt(10, 16), h = randInt(5, 9), s = h + randInt(2, 4);
+      return {
+        prompt: `檢查平行四邊形面積（底 ${b} cm、垂直高 ${h} cm、斜邊 ${s} cm）：`,
+        steps: [`找出底是 ${b} 公分`, `用底乘以旁邊的斜邊：${b} × ${s} ＝ ${b*s}`, `答：面積是 ${b*s} 平方公分`],
+        bugIndex: 1, reasons: [`拿斜邊 ${s} 當成高來乘了，應該要乘垂直高 ${h}`, "平行四邊形面積最後還要除以 2", `${b} × ${s} 算錯了`],
+        correctReason: 0, explain: `高一定要和底互相垂直！應該用 ${b} × ${h} ＝ ${b*h} 平方公分。`
+      };
+    }
+    if (slot === 2) {
+      const top = randInt(4, 8), bot = top + randInt(4, 8), h = randInt(4, 10);
+      return {
+        prompt: `檢查梯形面積（上底 ${top} cm、下底 ${bot} cm、高 ${h} cm）：`,
+        steps: [`上底加下底：${top} ＋ ${bot} ＝ ${top+bot}`, `乘以高：${top+bot} × ${h} ＝ ${(top+bot)*h}`, `答：梯形面積是 ${(top+bot)*h} 平方公分`],
+        bugIndex: 2, reasons: ["梯形面積公式最後忘記除以 2", "應該用上底乘以下底", `${top} ＋ ${bot} 算錯了`],
+        correctReason: 0, explain: `梯形面積＝(上底＋下底) × 高 ÷ 2，正確應為 ${((top+bot)*h)/2} 平方公分！`
+      };
+    }
+    if (slot === 3) {
+      const b = pick([6, 8, 10, 12]), h = pick([4, 6, 8]), area = (b * h) / 2;
+      return {
+        prompt: `已知三角形底是 ${b} cm、面積是 ${area} 平方公分，檢查反推「高」的算式：`,
+        steps: [`因為底 × 高 ＝ 面積`, `直接用面積除以底：${area} ÷ ${b} ＝ ${area / b}`, `答：高是 ${area / b} 公分`],
+        bugIndex: 0, reasons: ["三角形反推高要先把面積「× 2」，再除以底", "應該用面積乘以底", "答案單位應該是平方公分"],
+        correctReason: 0, explain: `三角形面積有除以 2，反推高時要「${area} × 2 ÷ ${b} ＝ ${h} 公分」！`
+      };
+    }
+    const top = randInt(4, 8), bot = top + randInt(4, 8), h = randInt(3, 6) * 2;
+    return {
+      prompt: `檢查梯形面積（上底 ${top} cm、下底 ${bot} cm、高 ${h} cm）：`,
+      steps: [`上底加下底：${top} ＋ ${bot} ＝ ${top+bot}`, `乘以高：${top+bot} × ${h} ＝ ${(top+bot)*h}`, `除以 2 得面積：${(top+bot)*h} ÷ 2 ＝ ${((top+bot)*h)/2} 平方公分`],
+      bugIndex: -1, explain: "梯形面積公式與每一步計算都完全正確！"
+    };
   }
+
   if (islandId === "time") {
-    if (isClean) return { prompt: `檢查時間乘法：2 小時 40 分 × 3`, steps: [`小時：2 × 3 ＝ 6 小時`, `分鐘：40 × 3 ＝ 120 分 ＝ 2 小時`, `合併：6 ＋ 2 ＝ 8 小時`], bugIndex: -1, explain: "60 進位換算完全正確！" };
-    return { prompt: `檢查時間乘法：1 小時 35 分 × 4`, steps: [`小時：1 × 4 ＝ 4 小時`, `分鐘：35 × 4 ＝ 140 分 ＝ 1 小時 40 分`, `合併：4 ＋ 1 ＝ 5 小時 40 分`], bugIndex: 1, reasons: ["用了 100 進位！140 分應是 2 小時 20 分", "35 × 4 應該是 120", "1 × 4 算錯了"], correctReason: 0, explain: "1 小時＝60 分鐘，140 ÷ 60 ＝ 2 餘 20，所以是 2 小時 20 分，總共 6 小時 20 分！" };
+    if (slot === 0) { // Bug: base-100 carry instead of base-60
+      const h = randInt(1, 3), m = pick([35, 45, 50]), mult = pick([3, 4]);
+      const rawM = m * mult;
+      const badH = Math.floor(rawM / 100), badRm = rawM % 100;
+      return {
+        prompt: `檢查時間乘法：${h} 小時 ${m} 分 × ${mult}`,
+        steps: [
+          `小時：${h} × ${mult} ＝ ${h*mult} 小時`,
+          `分鐘：${m} × ${mult} ＝ ${rawM} 分 ＝ ${badH} 小時 ${badRm} 分`,
+          `合併：${h*mult} ＋ ${badH} ＝ ${h*mult + badH} 小時 ${badRm} 分`
+        ],
+        bugIndex: 1,
+        reasons: [`誤用了 100 進位！${rawM} 分應除以 60 換算成 ${Math.floor(rawM/60)} 小時 ${rawM%60} 分`, `${m} × ${mult} 乘錯了`, `${h} × ${mult} 乘錯了`],
+        correctReason: 0,
+        explain: `1 小時＝60 分鐘，${rawM} ÷ 60 ＝ ${Math.floor(rawM/60)} 餘 ${rawM%60}，不能用 100 進位喔！`
+      };
+    }
+    if (slot === 1) { // Bug: division hour remainder multiplied by 10 instead of 60
+      const div = pick([3, 4]);
+      const startH = div + 1, startM = div === 3 ? 30 : 20; // remainder 1 hr
+      const wrongM = 10 + startM;
+      return {
+        prompt: `檢查時間除法：${startH} 小時 ${startM} 分 ÷ ${div}`,
+        steps: [
+          `小時先除：${startH} ÷ ${div} ＝ 1 小時，餘下 1 小時`,
+          `把餘數 1 小時換成分鐘：10 ＋ ${startM} ＝ ${wrongM} 分`,
+          `分鐘再除：${wrongM} ÷ ${div} ＝ ${(wrongM / div).toFixed(1).replace('.0','')} 分`
+        ],
+        bugIndex: 1,
+        reasons: ["餘數 1 小時是「60 分鐘」，不是 10 分鐘", `${startH} ÷ ${div} 算錯了`, "餘數 1 小時應該直接捨去"],
+        correctReason: 0,
+        explain: `剩下的 1 小時要乘以 60 變成 60 分鐘，所以是 (60 ＋ ${startM}) ÷ ${div} ＝ ${(60+startM)/div} 分鐘！`
+      };
+    }
+    if (slot === 2) { // Bug: Day & Hour carry using 10 or 60 instead of 24
+      const d = randInt(1, 2), h = pick([14, 16, 18]), mult = 3;
+      const rawH = h * mult;
+      return {
+        prompt: `檢查日與小時的乘法：${d} 日 ${h} 小時 × ${mult}`,
+        steps: [
+          `日：${d} × ${mult} ＝ ${d*mult} 日`,
+          `小時：${h} × ${mult} ＝ ${rawH} 小時 ＝ 1 日 ${rawH - 60 >= 0 ? rawH - 60 : rawH - 30} 小時`,
+          `合併成最後答案`
+        ],
+        bugIndex: 1,
+        reasons: [`1 日＝24 小時！${rawH} 小時應除以 24 換成 ${Math.floor(rawH/24)} 日 ${rawH%24} 小時`, `${h} × ${mult} 乘錯了`, `日不需要乘以 ${mult}`],
+        correctReason: 0,
+        explain: `1 日是 24 小時！${rawH} ÷ 24 ＝ ${Math.floor(rawH/24)} 日餘 ${rawH%24} 小時，共 ${d*mult + Math.floor(rawH/24)} 日 ${rawH%24} 小時！`
+      };
+    }
+    if (slot === 3) { // Bug: Interval rest problem counted N rests instead of N-1
+      const n = pick([4, 5]), work = 40, rest = 15;
+      return {
+        prompt: `機器做 1 批零件要 ${work} 分，每做完 1 批需冷卻 ${rest} 分（最後 1 批做完不需冷卻），連續做 ${n} 批共需幾分鐘？`,
+        steps: [
+          `先算做 1 批加冷卻的時間：${work} ＋ ${rest} ＝ ${work+rest} 分`,
+          `乘以 ${n} 批：${work+rest} × ${n} ＝ ${(work+rest)*n} 分`,
+          `答：共需要 ${(work+rest)*n} 分鐘`
+        ],
+        bugIndex: 1,
+        reasons: [`最後 1 批做完不用冷卻，多算了 1 次 ${rest} 分鐘`, `${work} ＋ ${rest} 加錯了`, "應該要除以批數"],
+        correctReason: 0,
+        explain: `做 ${n} 批中間只需要冷卻 ${n-1} 次，所以要扣掉最後那次 ${rest} 分，正確是 ${(work+rest)*n - rest} 分鐘！`
+      };
+    }
+    // slot === 4: CLEAN
+    const h = randInt(1, 3), mult = 3;
+    return {
+      prompt: `檢查時間乘法：${h} 小時 40 分 × ${mult}`,
+      steps: [
+        `小時：${h} × ${mult} ＝ ${h*mult} 小時`,
+        `分鐘：40 × ${mult} ＝ 120 分 ＝ 2 小時`,
+        `合併：${h*mult} ＋ 2 ＝ ${h*mult + 2} 小時`
+      ],
+      bugIndex: -1, explain: "60 進位換算與相加都完全正確，檢驗合格！"
+    };
   }
-  if (isClean) return { prompt: `檢查正方體表面積（邊長 5 公分）：`, steps: [`先算一個面的面積：5 × 5 ＝ 25`, `正方體有 6 個面`, `表面積：25 × 6 ＝ 150 平方公分`], bugIndex: -1, explain: "正方體表面積計算完全正確！" };
-  return { prompt: `檢查「無蓋」長方體盒子的表面積（長 10、寬 6、高 4 公分）：`, steps: [`算出三種面的面積：10×6＝60、6×4＝24、10×4＝40`, `把三種面加起來再乘以 2：(60＋24＋40)×2 ＝ 248`, `答：需要 248 平方公分的紙板`], bugIndex: 1, reasons: ["題目是「無蓋」盒子，多算了上面那一塊 60", "長方體應該有 8 個面", "60＋24＋40 算錯了"], correctReason: 0, explain: "「無蓋」盒子只有 5 個面，要把上面那塊 10×6＝60 扣掉，正確是 188 平方公分！" };
+
+  // CUBE (5 distinct dynamic slots)
+  if (slot === 0) {
+    const l = randInt(8, 12), w = randInt(5, 8), h = randInt(4, 6);
+    const full = (l*w + w*h + l*h) * 2;
+    return {
+      prompt: `檢查「無蓋」長方體盒子的表面積（長 ${l}、寬 ${w}、高 ${h} 公分）：`,
+      steps: [
+        `算出三種面的面積：${l}×${w}＝${l*w}、${w}×${h}＝${w*h}、${l}×${h}＝${l*h}`,
+        `三種面加起來再乘以 2：(${l*w}＋${w*h}＋${l*h}) × 2 ＝ ${full}`,
+        `答：需要 ${full} 平方公分的紙板`
+      ],
+      bugIndex: 1, reasons: [`題目是「無蓋」盒子，多算了上面那一塊 ${l*w}`, "長方體應該有 8 個面", "加法算錯了"],
+      correctReason: 0, explain: `「無蓋」盒子只有 5 個面，要把上面那塊 ${l*w} 扣掉，正確是 ${full - l*w} 平方公分！`
+    };
+  }
+  if (slot === 1) {
+    const s = randInt(4, 9);
+    return {
+      prompt: `檢查正方體表面積（邊長 ${s} 公分）：`,
+      steps: [`先算一個面的面積：${s} × ${s} ＝ ${s*s}`, `再乘以邊長：${s*s} × ${s} ＝ ${s*s*s}`, `答：表面積是 ${s*s*s} 平方公分`],
+      bugIndex: 1, reasons: ["正方體表面積應該乘以「6 個面」，乘以邊長變成體積了", "一個面的面積應該用加法", `${s} × ${s} 算錯了`],
+      correctReason: 0, explain: `正方體表面積＝邊長 × 邊長 × 6 ＝ ${s*s*6} 平方公分！`
+    };
+  }
+  if (slot === 2) {
+    const l = randInt(6, 10), w = randInt(4, 7), h = randInt(3, 5);
+    const half = l*w + w*h + l*h;
+    return {
+      prompt: `檢查長方體表面積（長 ${l}、寬 ${w}、高 ${h} 公分）：`,
+      steps: [`算出三種面的面積：${l*w}、${w*h}、${l*h}`, `把三種面加起來：${l*w} ＋ ${w*h} ＋ ${l*h} ＝ ${half}`, `答：長方體表面積是 ${half} 平方公分`],
+      bugIndex: 2, reasons: ["三種面各有 2 塊，最後忘記乘以 2", "應該要把三種面相乘", "只需算兩種面"],
+      correctReason: 0, explain: `長方體有 6 個面，三種面加起來後要乘以 2，正確是 ${half*2} 平方公分！`
+    };
+  }
+  if (slot === 3) {
+    const s = randInt(5, 11);
+    return {
+      prompt: `檢查正方體「所有邊長總和」（邊長 ${s} 公分）：`,
+      steps: [`正方體的每條邊都是 ${s} 公分`, `乘以 6：${s} × 6 ＝ ${s*6}`, `答：邊長總和是 ${s*6} 公分`],
+      bugIndex: 1, reasons: ["正方體有「12 條邊」，不是 6 條邊（6 是面的數量）", `${s} × 6 算錯了`, "應該要乘以 8"],
+      correctReason: 0, explain: `正方體有 12 條等長的邊，邊長總和＝${s} × 12 ＝ ${s*12} 公分！`
+    };
+  }
+  const s = randInt(4, 8);
+  return {
+    prompt: `檢查正方體表面積（邊長 ${s} 公分）：`,
+    steps: [`先算一個面的面積：${s} × ${s} ＝ ${s*s}`, `正方體有 6 個相同的面`, `表面積：${s*s} × 6 ＝ ${s*s*6} 平方公分`],
+    bugIndex: -1, explain: "正方體表面積計算完全正確，檢驗合格！"
+  };
 }
 
 // ================= NAVIGATION & RENDERING =================
 let activeIslandId = null;
 function showView(name) {
+  clearCooldown();
   currentView = name;
   ["home", "island", "battle", "dex"].forEach(v => document.getElementById("view-" + v).classList.toggle("hidden", v !== name));
   if (name === "home") renderHome();
@@ -1436,7 +2182,7 @@ function renderIsland(id) {
       <div class="pet-avatar">${detPet.svg}</div>
       <div>
         <h3 class="gym-title">${isMc ? "🧨 拆除紅石陷阱（苦力怕找碴）" : "🕵️ 精靈偵探：抓出搗蛋鬼"}</h3>
-        <div class="gym-desc">${isMc ? "找出算式裡的錯誤步驟，安全拆除紅石機關！" : "當老師抓出算式裡的粗心錯誤，訓練考卷檢查力！"}</div>
+        <div class="gym-desc">${isMc ? "5 回合不重複！找出算式裡的錯誤步驟，安全拆除紅石機關！" : "5 回合不重複！當老師抓出算式裡的粗心錯誤，訓練檢查力！"}</div>
       </div>
     </div>
     <div class="star-btns">
@@ -1448,12 +2194,56 @@ function renderIsland(id) {
   </div>`;
 }
 
-// ================= BATTLE ENGINE =================
+// ================= BATTLE ENGINE (ANTI-GUESSING 1 + 2 + 3) =================
 let battle = null;
+let cooldownTimer = null;
+let isCoolingDown = false;
+
+function clearCooldown() {
+  if (cooldownTimer) { clearInterval(cooldownTimer); cooldownTimer = null; }
+  isCoolingDown = false;
+}
+
+function updateHeartsUI(hurt = false) {
+  const el = document.getElementById("battle-hearts");
+  if (!state.strictMode) { el.classList.add("hidden"); return; }
+  const maxH = battle.maxHearts || state.maxHearts || 5;
+  el.classList.remove("hidden", "hurt");
+  el.textContent = "❤️".repeat(Math.max(0, battle.hearts)) + "🖤".repeat(Math.max(0, maxH - battle.hearts));
+  if (hurt) { void el.offsetWidth; el.classList.add("hurt"); }
+}
+
+function setInteractiveDisabled(disabled) {
+  document.querySelectorAll("#q-interactive button, #q-interactive input").forEach(el => {
+    if (el.dataset.eliminated === "1") { el.disabled = true; return; }
+    el.disabled = disabled;
+  });
+}
+
+function startCooldown(seconds, onTickTextId, onDone) {
+  clearCooldown();
+  isCoolingDown = true;
+  let left = seconds;
+  const updateTxt = () => {
+    const el = document.getElementById(onTickTextId);
+    if (el) el.textContent = left > 0 ? `⏳ 請先思考提示 ${left} 秒後再繼續…` : `✅ 思考完成！請重新作答`;
+  };
+  updateTxt();
+  cooldownTimer = setInterval(() => {
+    left--;
+    updateTxt();
+    if (left <= 0) {
+      clearCooldown();
+      if (onDone) onDone();
+    }
+  }, 1000);
+}
+
 function startGym(islandId, gymKey, star) {
   const count = star === 1 ? 5 : 6, queue = [];
   for (let i = 0; i < count; i++) queue.push(generateOne(islandId, gymKey, star, false));
-  battle = { mode: "gym", islandId, gymKey, star, queue, idx: 0, right: 0, total: 0, combo: 0, maxCombo: 0, answered: false };
+  const maxH = state.maxHearts || 5;
+  battle = { mode: "gym", islandId, gymKey, star, queue, idx: 0, right: 0, total: 0, combo: 0, maxCombo: 0, hearts: maxH, maxHearts: maxH, rescues: 0, luckyChestShown: false, luckyChestTargetIdx: randInt(1, Math.min(3, count - 1)), qAttempts: 0, answered: false };
   const isl = ISLANDS.find(x => x.id === islandId), gym = isl.gyms.find(x => x.key === gymKey), isMc = currentTheme === "mc";
   setBattleBackdrop(islandId);
   document.getElementById("battle-title").textContent = `${islandName(isl)}・${gymName(gym)}`;
@@ -1467,29 +2257,39 @@ function generateOne(islandId, gymKey, star, isRetry) {
   q.isRetry = isRetry; return q;
 }
 function startDetective(islandId) {
-  const queue = []; for (let i = 0; i < 5; i++) queue.push(genDetectiveRound(islandId));
-  battle = { mode: "detective", islandId, gymKey: "detective", star: 3, queue, idx: 0, right: 0, total: 0, combo: 0, maxCombo: 0, answered: false };
+  const queue = genDetectiveSet(islandId);
+  const maxH = state.maxHearts || 5;
+  battle = { mode: "detective", islandId, gymKey: "detective", star: 3, queue, idx: 0, right: 0, total: 0, combo: 0, maxCombo: 0, hearts: maxH, maxHearts: maxH, rescues: 0, luckyChestShown: false, luckyChestTargetIdx: randInt(1, 3), qAttempts: 0, answered: false };
   const isl = ISLANDS.find(x => x.id === islandId), isMc = currentTheme === "mc";
   setBattleBackdrop(islandId);
   document.getElementById("battle-title").textContent = `${islandName(isl)}・${isMc ? "🧨 紅石陷阱拆除" : "🕵️ 精靈偵探挑戰"}`;
-  document.getElementById("battle-sub").textContent = "找出哪一步有粗心錯誤，或判斷完全沒錯！";
+  document.getElementById("battle-sub").textContent = "5 回合不重複！找出哪一步有粗心錯誤，或判斷完全沒錯！";
   document.getElementById("fighter-player").innerHTML = getCreature("fire").svg;
   document.getElementById("fighter-boss").innerHTML = getCreature("detective").svg;
   showView("battle"); renderQuestion();
 }
-function exitBattle() { battle = null; showView("island"); }
+function exitBattle() { clearCooldown(); battle = null; showView("island"); }
 
 function renderQuestion() {
-  const q = battle.queue[battle.idx]; battle.answered = false;
+  clearCooldown();
+  const q = battle.queue[battle.idx];
+  battle.answered = false;
+  battle.qAttempts = 0;
   document.getElementById("battle-prog").style.width = Math.round((battle.idx / battle.queue.length) * 100) + "%";
   document.getElementById("battle-step-txt").textContent = `${battle.idx + 1} / ${battle.queue.length}`;
   document.getElementById("battle-combo").textContent = `🔥 Combo ${battle.combo}`;
+  updateHeartsUI(false);
+
   const fb = document.getElementById("q-feedback"); fb.className = "feedback-box"; fb.innerHTML = "";
-  document.getElementById("btn-next-q").classList.add("hidden");
+  const lc = document.getElementById("lucky-chest-slot"); lc.classList.add("hidden"); lc.innerHTML = "";
+  const nextBtn = document.getElementById("btn-next-q");
+  nextBtn.classList.add("hidden"); nextBtn.disabled = false; nextBtn.textContent = "下一題 →";
 
   if (battle.mode === "detective") {
     const isMc = currentTheme === "mc";
-    document.getElementById("q-tag-wrap").innerHTML = `<span class="q-tag">${isMc ? "🧨 拆彈回合" : "🕵️ 偵探回合"} ${battle.idx + 1}</span>`;
+    document.getElementById("q-tag-wrap").innerHTML = q.isRetry
+      ? `<span class="q-tag retry">⚡ 拆彈再戰（換新題再檢驗一次！）</span>`
+      : `<span class="q-tag">${isMc ? "🧨 拆彈回合" : "🕵️ 偵探回合"} ${battle.idx + 1}</span>`;
     document.getElementById("q-text").innerHTML = q.prompt;
     document.getElementById("q-svg").innerHTML = "";
     document.getElementById("q-interactive").innerHTML = `<div class="step-list">${q.steps.map((s, i) => `<button class="step-card" id="step-btn-${i}" onclick="pickDetStep(${i})"><span class="step-num">步驟 ${i+1}</span><span>${s}</span></button>`).join("")}</div><button class="no-bug-btn" id="btn-nobug" onclick="pickNoBug()">✅ 檢驗合格，這題完全沒錯！</button><div id="det-reason-area" style="margin-top:12px;"></div>`;
@@ -1511,86 +2311,203 @@ function renderQuestion() {
   }
 }
 
-function recordOutcome(isCorrect, hintText) {
-  battle.answered = true; battle.total++;
-  const st = state.stats[battle.islandId]; st.total++;
+function handleAttempt(isCorrect, nudgeText, fullHintText, wrongElement = null) {
+  if (battle.answered || isCoolingDown) return;
   const pEl = document.getElementById("fighter-player"), bEl = document.getElementById("fighter-boss");
   pEl.classList.remove("hop","shake"); bEl.classList.remove("hop","shake"); void pEl.offsetWidth;
   const fb = document.getElementById("q-feedback");
+  const st = state.stats[battle.islandId];
+
+  // CORRECT!
   if (isCorrect) {
-    battle.right++; battle.combo++; if (battle.combo > battle.maxCombo) battle.maxCombo = battle.combo; st.right++;
+    battle.answered = true;
+    battle.total++; st.total++;
+    battle.right++; st.right++;
+    battle.combo++; if (battle.combo > battle.maxCombo) battle.maxCombo = battle.combo;
     sfxCorrect(battle.combo); pEl.classList.add("hop"); bEl.classList.add("shake");
-    fb.className = "feedback-box show ok";
-    fb.innerHTML = `<strong>🎯 答對了！</strong> ${battle.combo >= 3 ? `🔥 達成 ${battle.combo} 連擊！` : ""}<br>${hintText}`;
-  } else {
-    battle.combo = 0; sfxWrong(); pEl.classList.add("shake");
-    fb.className = "feedback-box show err";
-    let extra = "";
-    if (battle.mode === "gym" && battle.star === 3 && battle.queue.length < 10) {
-      battle.queue.push(generateOne(battle.islandId, battle.gymKey, 3, true));
-      extra = "<br><strong>⚡ 沒關係！系統已經把同題型「換新數字」排在後面讓你復仇再戰！</strong>";
+    setInteractiveDisabled(true);
+    if (battle.combo > 0 && battle.combo % 3 === 0) {
+      triggerUltimateFX(battle.gymKey);
     }
-    fb.innerHTML = `<strong>💡 再檢查看看！</strong><br>${hintText}${extra}`;
+    if (!battle.luckyChestShown && battle.idx >= battle.luckyChestTargetIdx) {
+      showLuckyChest();
+    }
+    fb.className = "feedback-box show ok";
+    fb.innerHTML = `<strong>🎯 答對了！</strong> ${battle.combo >= 3 ? `🔥 達成 ${battle.combo} 連擊！` : ""}<br>${fullHintText}`;
+    document.getElementById("battle-combo").textContent = `🔥 Combo ${battle.combo}`;
+    document.getElementById("btn-next-q").classList.remove("hidden");
+    saveLocal();
+    return;
   }
-  document.getElementById("battle-combo").textContent = `🔥 Combo ${battle.combo}`;
-  document.getElementById("btn-next-q").classList.remove("hidden");
+
+  // WRONG!
+  battle.qAttempts++;
+  battle.combo = 0;
+  sfxWrong(); pEl.classList.add("shake");
+  document.getElementById("battle-combo").textContent = `🔥 Combo 0`;
+
+  if (state.strictMode) {
+    battle.hearts--;
+    updateHeartsUI(true);
+  }
+
+  // Mark wrong element as eliminated
+  if (wrongElement) {
+    wrongElement.classList.add("eliminated");
+    wrongElement.dataset.eliminated = "1";
+    wrongElement.disabled = true;
+  }
+
+  // Case A: Out of hearts -> Approach 2: Partner Healing Rescue (Never kick out!)
+  if (state.strictMode && battle.hearts <= 0) {
+    setInteractiveDisabled(true);
+    fb.className = "feedback-box show warn";
+    fb.innerHTML = `<strong>❤️ 夥伴體力用完了！呼叫補血救援中…</strong>`;
+    saveLocal();
+    setTimeout(() => { openRescueModal(); }, 650);
+    return;
+  }
+
+  // Case B: Strict mode 1st wrong attempt -> NO ANSWER, show concept nudge + configurable cooldown + retry same question!
+  if (state.strictMode && battle.qAttempts === 1) {
+    const cd = (state.cooldownSec !== undefined) ? Number(state.cooldownSec) : 3;
+    fb.className = "feedback-box show warn";
+    if (cd > 0) {
+      setInteractiveDisabled(true);
+      fb.innerHTML = `<strong>💡 這個答案不對喔（扣 1 顆愛心）！先不公佈正解，看提示再算一次：</strong><br>${nudgeText}<br><span class="cd-badge" id="cd-retry-txt">⏳ 請先思考提示 ${cd} 秒後再繼續…</span>`;
+      startCooldown(cd, "cd-retry-txt", () => {
+        setInteractiveDisabled(false);
+      });
+    } else {
+      fb.innerHTML = `<strong>💡 這個答案不對喔（扣 1 顆愛心）！先不公佈正解，看提示再算一次：</strong><br>${nudgeText}`;
+    }
+    return;
+  }
+
+  // Case C: 2nd wrong attempt (or non-strict mode) -> Reveal answer, queue fresh retry, 3s cooldown on Next button
+  battle.answered = true;
+  battle.total++; st.total++;
+  setInteractiveDisabled(true);
+  // Highlight true answer if MCQ
+  const q = battle.queue[battle.idx];
+  if (q.type === "mcq" && q.options) {
+    q.options.forEach((o, idx) => { if (o.correct) { const b = document.getElementById("opt-" + idx); if (b) b.classList.add("correct"); } });
+  }
+  let extra = "";
+  if (battle.queue.length < 10) {
+    if (battle.mode === "gym") {
+      battle.queue.push(generateOne(battle.islandId, battle.gymKey, battle.star, true));
+      extra = "<br><strong>⚡ 系統已將同類型題目「換新數字」排在最後，等一下再來復仇！</strong>";
+    } else if (battle.mode === "detective") {
+      const retryDet = genDetectiveBySlot(battle.islandId, randInt(0, 3));
+      retryDet.isRetry = true;
+      battle.queue.push(retryDet);
+      extra = "<br><strong>⚡ 系統已加排 1 題新的抓錯題在後面讓你練習！</strong>";
+    }
+  }
+  fb.className = "feedback-box show err";
+  fb.innerHTML = `<strong>📖 完整詳解（請先看懂喔）：</strong><br>${fullHintText}${extra}`;
+  const nextBtn = document.getElementById("btn-next-q");
+  nextBtn.classList.remove("hidden");
+  const cdNext = (state.cooldownSec !== undefined) ? Number(state.cooldownSec) : 3;
+  if (state.strictMode && cdNext > 0) {
+    nextBtn.disabled = true;
+    let left = cdNext;
+    nextBtn.textContent = `先看懂詳解 (${left}s)`;
+    cooldownTimer = setInterval(() => {
+      left--;
+      if (left <= 0) { clearCooldown(); nextBtn.disabled = false; nextBtn.textContent = "下一題 →"; }
+      else nextBtn.textContent = `先看懂詳解 (${left}s)`;
+    }, 1000);
+  }
   saveLocal();
 }
 
 function answerMCQ(i) {
-  if (battle.answered) return;
-  const q = battle.queue[battle.idx], chosen = q.options[i];
-  q.options.forEach((o, idx) => { const btn = document.getElementById("opt-" + idx); btn.disabled = true; if (o.correct) btn.classList.add("correct"); else if (idx === i) btn.classList.add("wrong"); });
-  recordOutcome(chosen.correct, `正確答案：${q.answerHTML}。${q.hint}`);
+  if (battle.answered || isCoolingDown) return;
+  const q = battle.queue[battle.idx], chosen = q.options[i], btn = document.getElementById("opt-" + i);
+  if (chosen.correct) {
+    btn.classList.add("correct");
+    handleAttempt(true, q.nudge, `正確答案：${q.answerHTML}。${q.hint}`);
+  } else {
+    handleAttempt(false, q.nudge, `正確答案：${q.answerHTML}。${q.hint}`, btn);
+  }
 }
 function submitManualFrac() {
-  if (battle.answered) return;
+  if (battle.answered || isCoolingDown) return;
   const q = battle.queue[battle.idx], w = parseInt(document.getElementById("in-w").value || "0", 10), n = parseInt(document.getElementById("in-n").value || "0", 10), d = parseInt(document.getElementById("in-d").value || "1", 10);
   if (isNaN(w) || isNaN(n) || isNaN(d) || d <= 0) { alert("請輸入有效的數字喔！"); return; }
-  recordOutcome(w === q.answer.w && n === q.answer.n && (n === 0 || d === q.answer.d), `正確最簡分數為：${q.answerHTML}。${q.hint}`);
+  const ok = (w === q.answer.w && n === q.answer.n && (n === 0 || d === q.answer.d));
+  handleAttempt(ok, q.nudge, `正確最簡分數為：${q.answerHTML}。${q.hint}`);
 }
 function submitManualNum() {
-  if (battle.answered) return;
+  if (battle.answered || isCoolingDown) return;
   const q = battle.queue[battle.idx], val = parseFloat(document.getElementById("in-num").value);
   if (isNaN(val)) { alert("請先輸入數字！"); return; }
-  recordOutcome(Math.abs(val - q.answer) < 0.001, `正確答案：${q.answerHTML}。${q.hint}`);
+  handleAttempt(Math.abs(val - q.answer) < 0.001, q.nudge, `正確答案：${q.answerHTML}。${q.hint}`);
 }
 function submitManualTime() {
-  if (battle.answered) return;
+  if (battle.answered || isCoolingDown) return;
   const q = battle.queue[battle.idx], u1 = parseInt(document.getElementById("in-u1").value || "0", 10), u2 = parseInt(document.getElementById("in-u2").value || "0", 10);
-  recordOutcome(u1 === q.answer.u1 && u2 === q.answer.u2, `正確答案：${q.answerHTML}。${q.hint}`);
+  handleAttempt(u1 === q.answer.u1 && u2 === q.answer.u2, q.nudge, `正確答案：${q.answerHTML}。${q.hint}`);
 }
 function pickDetStep(stepIdx) {
-  if (battle.answered) return;
-  const q = battle.queue[battle.idx];
+  if (battle.answered || isCoolingDown) return;
+  const q = battle.queue[battle.idx], btn = document.getElementById("step-btn-" + stepIdx);
+  if (q.bugIndex === -1) {
+    handleAttempt(false, "這一步其實算得沒錯喔！請檢查每一步是不是其實「全部都正確」？", `這題完全沒錯！${q.explain}`, btn);
+    return;
+  }
+  if (stepIdx !== q.bugIndex) {
+    handleAttempt(false, `步驟 ${stepIdx+1} 沒有問題喔！請仔細重算其他步驟有沒有粗心陷阱。`, `出錯的是「步驟 ${q.bugIndex+1}」！${q.explain}`, btn);
+    return;
+  }
   document.querySelectorAll(".step-card").forEach(b => b.classList.remove("selected"));
-  document.getElementById("step-btn-" + stepIdx).classList.add("selected");
-  if (q.bugIndex === -1) { recordOutcome(false, `其實這題每一步都沒錯喔！${q.explain}`); return; }
-  if (stepIdx !== q.bugIndex) { recordOutcome(false, `步驟 ${stepIdx+1} 沒問題喔，出錯的是「步驟 ${q.bugIndex+1}」！${q.explain}`); return; }
+  btn.classList.add("selected");
   const shuffled = shuffle(q.reasons.map((r, i) => ({ r, ok: i === q.correctReason })));
-  document.getElementById("det-reason-area").innerHTML = `<div style="font-weight:800;margin-bottom:8px;color:var(--detective);">🎯 抓到了！步驟 ${stepIdx+1} 錯在哪裡呢？</div><div class="options-grid">${shuffled.map(x => `<button class="opt-btn" style="font-size:0.94rem;" onclick="pickDetReason(${x.ok})">${x.r}</button>`).join("")}</div>`;
+  document.getElementById("det-reason-area").innerHTML = `<div style="font-weight:800;margin-bottom:8px;color:var(--detective);">🎯 抓到了！步驟 ${stepIdx+1} 錯在哪裡呢？</div><div class="options-grid">${shuffled.map((x, idx) => `<button class="opt-btn" id="det-r-${idx}" style="font-size:0.94rem;" onclick="pickDetReason(${x.ok}, this)">${x.r}</button>`).join("")}</div>`;
 }
-function pickDetReason(ok) { if (!battle.answered) recordOutcome(ok, battle.queue[battle.idx].explain); }
-function pickNoBug() { if (!battle.answered) recordOutcome(battle.queue[battle.idx].bugIndex === -1, battle.queue[battle.idx].explain); }
-function nextQuestion() { battle.idx++; if (battle.idx >= battle.queue.length) finishBattle(); else renderQuestion(); }
+function pickDetReason(ok, btn) {
+  if (battle.answered || isCoolingDown) return;
+  const q = battle.queue[battle.idx];
+  if (ok) btn.classList.add("correct");
+  handleAttempt(ok, "這個原因不對喔，再對照一下步驟裡的數字與公式！", q.explain, ok ? null : btn);
+}
+function pickNoBug() {
+  if (battle.answered || isCoolingDown) return;
+  const q = battle.queue[battle.idx], btn = document.getElementById("btn-nobug");
+  handleAttempt(q.bugIndex === -1, "裡面其實藏著一個粗心錯誤喔！再把三個步驟逐一驗算看看。", q.explain, q.bugIndex === -1 ? null : btn);
+}
+function nextQuestion() {
+  clearCooldown();
+  battle.idx++;
+  if (battle.idx >= battle.queue.length) finishBattle(false);
+  else renderQuestion();
+}
 
-function finishBattle() {
+function finishBattle(forcedFail = false) {
+  clearCooldown();
   document.getElementById("battle-prog").style.width = "100%";
-  const acc = Math.round((battle.right / battle.total) * 100), isl = ISLANDS.find(x => x.id === battle.islandId);
+  const acc = battle.total ? Math.round((battle.right / battle.total) * 100) : 0;
+  const passed = !forcedFail; // Completing all questions always earns the celebration & badge!
+  const isPerfect = (battle.rescues === 0 && battle.hearts === battle.maxHearts && acc === 100);
+  const isl = ISLANDS.find(x => x.id === battle.islandId);
   let unlockedLeg = false;
-  if (battle.mode === "detective") {
-    if (acc >= 60) state.detective[battle.islandId] = (state.detective[battle.islandId] || 0) + 1;
-  } else if (acc >= 60) {
-    const k = `${battle.islandId}_${battle.gymKey}`;
-    state.badges[k] = Math.max(state.badges[k] || 0, battle.star);
-    if (isl.gyms.every(g => (state.badges[`${isl.id}_${g.key}`] || 0) >= 3) && !state.legendaries[isl.legendary]) {
-      state.legendaries[isl.legendary] = true; unlockedLeg = true;
+  if (passed) {
+    if (battle.mode === "detective") {
+      state.detective[battle.islandId] = (state.detective[battle.islandId] || 0) + 1;
+    } else {
+      const k = `${battle.islandId}_${battle.gymKey}`;
+      state.badges[k] = Math.max(state.badges[k] || 0, battle.star);
+      if (isl.gyms.every(g => (state.badges[`${isl.id}_${g.key}`] || 0) >= 3) && !state.legendaries[isl.legendary]) {
+        state.legendaries[isl.legendary] = true; unlockedLeg = true;
+      }
     }
   }
   syncUpload();
   const isMc = currentTheme === "mc";
   runCelebration({
-    passed: acc >= 60, islandName: islandName(isl),
+    passed, forcedFail, isPerfect, islandName: islandName(isl),
     badgeLabel: battle.mode === "detective" ? (isMc ? "💚 紅石拆彈綠寶石" : "🔍 金眼偵探徽章") : tierLabel(battle.star) + "徽章",
     creatureKey: unlockedLeg ? isl.legendary : battle.gymKey, unlockedLeg, acc, maxCombo: battle.maxCombo
   });
@@ -1602,7 +2519,11 @@ function runCelebration(info) {
   modal.classList.add("show");
   const pet = getCreature(info.creatureKey), isMc = currentTheme === "mc";
   if (!info.passed) {
-    el.innerHTML = `<h2>💪 差一點點就過關了！</h2><div style="width:90px;height:90px;margin:10px auto;">${pet.svg}</div><p>本次正確率 <strong>${info.acc}%</strong>（達 60% 就能拿獎勵喔！）。<br>再挑戰一次一定行！</p><button class="submit-btn" onclick="closeCelebration()">返回關卡</button>`;
+    el.innerHTML = `
+      <h2>${info.forcedFail ? "💔 愛心歸零，挑戰失敗！" : "💪 差一點點就過關了！"}</h2>
+      <div style="width:90px;height:90px;margin:10px auto;">${pet.svg}</div>
+      <p>${info.forcedFail ? `${battle && battle.maxHearts ? battle.maxHearts : (state.maxHearts || 5)} 顆愛心全部用完了，拿不到徽章喔！<br>慢下來拿紙筆驗算，下次一定能守住愛心過關！` : `本次正確率 <strong>${info.acc}%</strong>（達 60% 就能拿獎勵喔！）。<br>再挑戰一次一定行！`}</p>
+      <button class="submit-btn" onclick="closeCelebration()">返回關卡重新挑戰</button>`;
     return;
   }
   if (isMc) {
@@ -1617,7 +2538,7 @@ function runCelebration(info) {
     el.innerHTML = `<h2>${isMc ? (info.unlockedLeg ? "🌟 終極方塊 Boss 覺醒！" : "✨ 經驗值升級！附魔金光閃耀！") : (info.unlockedLeg ? "🌟 傳說神獸降臨！" : "⚡ 夥伴力量覺醒！")}</h2><div class="evo-glow"><div style="width:96px;height:96px;">${pet.svg}</div></div><p style="font-weight:800;font-size:1.1rem;">${pet.name} 加入你的收藏！</p>`;
   }, 1900);
   setTimeout(() => {
-    el.innerHTML = `<div class="cert-card"><div class="cert-title">${isMc ? "💎 方塊冒險榮譽成就" : "🏅 道館榮譽通關證書"}</div><div style="width:76px;height:76px;margin:6px auto;">${pet.svg}</div><p style="margin:6px 0;font-weight:800;">${isMc ? "冒險家" : "訓練家"}：${currentPlayerId ? currentPlayerId.split("#")[0] : "冒險者"}</p><p style="margin:4px 0;">成功征服 <strong>${info.islandName}</strong></p><p style="margin:6px 0;font-size:1.05rem;">獲得：<strong>${info.badgeLabel}</strong></p><p style="margin:6px 0;font-size:0.88rem;color:var(--muted);">正確率 ${info.acc}% ｜ 最高連擊 ${info.maxCombo} Combo ｜ ☁️ 已同步雲端</p></div><button class="submit-btn" style="width:100%;" onclick="closeCelebration()">${isMc ? "收進礦物寶箱！" : "收進徽章牆！"}</button>`;
+    el.innerHTML = `<div class="cert-card"><div class="cert-title">${isMc ? "💎 方塊冒險榮譽成就" : "🏅 道館榮譽通關證書"}</div><div style="width:76px;height:76px;margin:6px auto;">${pet.svg}</div><p style="margin:6px 0;font-weight:800;">${isMc ? "冒險家" : "訓練家"}：${currentPlayerId ? currentPlayerId.split("#")[0] : "冒險者"}</p><p style="margin:4px 0;">成功征服 <strong>${info.islandName}</strong></p><p style="margin:6px 0;font-size:1.05rem;">獲得：<strong>${info.badgeLabel}</strong></p>${info.isPerfect ? '<div class="perfect-stamp">🌟 滿血無傷・完美通關！</div>' : ''}<p style="margin:6px 0;font-size:0.88rem;color:var(--muted);">正確率 ${info.acc}% ｜ 最高連擊 ${info.maxCombo} Combo ｜ ☁️ 已同步雲端</p></div><button class="submit-btn" style="width:100%;" onclick="closeCelebration()">${isMc ? "收進礦物寶箱！" : "收進徽章牆！"}</button>`;
   }, 3700);
 }
 function closeCelebration() { closeModal("modal-cel"); if (battle) { battle = null; showView("island"); } }
@@ -1632,12 +2553,32 @@ function renderDex() {
   const isMc = currentTheme === "mc";
   document.getElementById("dex-wall-title").textContent = isMc ? "💎 礦物徽章寶箱" : "🏆 徽章收藏牆";
   document.getElementById("dex-wall-sub").textContent = isMc ? "每個礦區依難度分為 鐵錠(★) → 黃金錠(★★) → 鑽石(★★★)，加上每區的「紅石拆彈綠寶石」。" : "每個道館依難度分為 銅(★) → 銀(★★) → 金(★★★)，加上每座島的「金眼偵探徽章」。";
-  document.getElementById("dex-grid-title").textContent = isMc ? "📖 方塊生物圖鑑（點擊已解鎖角色可重播動畫）" : "📖 精靈圖鑑（點擊已解鎖精靈可重播動畫）";
+  document.getElementById("dex-grid-title").textContent = isMc ? "📖 方塊生物圖鑑（摸摸夥伴會開心互動喔！）" : "📖 精靈圖鑑（摸摸精靈會開心互動喔！）";
   document.getElementById("badge-wall").innerHTML = ISLANDS.map(isl => `<div style="margin-bottom:12px;"><div style="font-weight:800;margin-bottom:6px;">${isMc ? "⛏️" : isl.icon} ${islandName(isl)}</div><div style="display:flex;gap:6px;flex-wrap:wrap;">${isl.gyms.map(g => `<span class="pill-btn" style="cursor:default;">${gymName(g)}：${tierLabel(state.badges[`${isl.id}_${g.key}`] || 0)}</span>`).join("")}<span class="pill-btn" style="cursor:default;">${isMc ? "🧨 拆彈" : "🕵️ 偵探"}：${(state.detective[isl.id]||0)>0?(isMc?"💚 綠寶石":"🏅 已獲得"):"未獲得"}</span></div></div>`).join("");
   document.getElementById("dex-grid").innerHTML = ["fire","water","grass","detective","leg_fraction","leg_geometry","leg_time","leg_cube"].map(k => {
     const c = getCreature(k), owned = ["fire","water","grass"].includes(k) || (k === "detective" && Object.values(state.detective).some(v => v > 0)) || !!state.legendaries[k];
-    return `<div class="dex-card ${owned?'':'unowned'}" style="cursor:${owned?'pointer':'default'};" onclick="${owned ? `replayDex('${k}')` : ''}">${c.svg}<div style="font-weight:800;margin-top:4px;">${c.name}</div><div style="font-size:0.78rem;color:var(--muted);">${c.type}</div><div style="font-size:0.75rem;margin-top:4px;color:${owned?'var(--grass)':'var(--muted)'};">${owned?'▶ 重播動畫':'🔒 尚未解鎖'}</div></div>`;
+    return `<div class="dex-card ${owned?'':'unowned'}">
+      <div class="dex-pet-wrap" ${owned ? `onclick="petCreature(this, '${k}')"` : ''}>${c.svg}</div>
+      <div style="font-weight:800;margin-top:4px;">${c.name}</div>
+      <div style="font-size:0.78rem;color:var(--muted);">${c.type}</div>
+      ${owned ? `<div style="font-size:0.72rem;color:var(--grass);margin-top:2px;">👆 點夥伴摸摸頭</div><button class="dex-replay-btn" onclick="replayDex('${k}')">▶ 重播破關動畫</button>` : `<div style="font-size:0.75rem;margin-top:6px;color:var(--muted);">🔒 尚未解鎖</div>`}
+    </div>`;
   }).join("");
+}
+
+function petCreature(el, k) {
+  sfxPet();
+  el.classList.remove("pet-happy");
+  void el.offsetWidth;
+  el.classList.add("pet-happy");
+  const lines = ["好開心！❤️", "一起加油！✨", "最喜歡你了！", "充滿能量！⚡", "數學超簡單！💪"];
+  const bub = document.createElement("div");
+  bub.className = "pet-bubble";
+  bub.textContent = pick(lines);
+  el.appendChild(bub);
+  const rect = el.getBoundingClientRect();
+  spawnParticles(["❤️","✨","🌟"], 8, rect.left + rect.width / 2, rect.top + rect.height / 2);
+  setTimeout(() => bub.remove(), 1200);
 }
 function replayDex(k) { const c = getCreature(k); runCelebration({ passed: true, islandName: "圖鑑動畫重播", badgeLabel: c.name, creatureKey: k, unlockedLeg: k.startsWith("leg_"), acc: 100, maxCombo: 5 }); }
 function closeModal(id) { document.getElementById(id).classList.remove("show"); }
@@ -1655,10 +2596,25 @@ async function submitLogin() {
 }
 function openParentModal() {
   const cubeName = currentTheme === "mc" ? "雪原冰刺" : "方塊雪山";
+  const maxH = state.maxHearts || 5;
+  const cd = (state.cooldownSec !== undefined) ? Number(state.cooldownSec) : 3;
+  document.getElementById("btn-toggle-strict").textContent = state.strictMode ? `🛡️ 防猜模式：開啟（${maxH}顆心／${cd}秒）` : "🔓 防猜模式：關閉（寬鬆）";
+  document.getElementById("cfg-hearts").value = String(maxH);
+  document.getElementById("cfg-cooldown").value = String(cd);
+  document.getElementById("cfg-hearts").disabled = !state.strictMode;
+  document.getElementById("cfg-cooldown").disabled = !state.strictMode;
   document.getElementById("btn-toggle-cube").textContent = state.unlockedCube ? `🔒 重新封印「${cubeName}」` : `🔓 解鎖「${cubeName}」`;
   document.getElementById("cfg-url").value = cloudUrl; document.getElementById("cfg-token").value = cloudToken; document.getElementById("cfg-status").textContent = "";
   document.getElementById("parent-stats-table").innerHTML = `<tr><th>單元</th><th>累計練習</th><th>正確率</th></tr>` + ISLANDS.map(isl => { const s = state.stats[isl.id] || { right:0, total:0 }; return `<tr><td>${isl.icon} ${islandName(isl)}</td><td>${s.total} 題</td><td>${s.total ? Math.round(s.right / s.total * 100) + "%" : "—"}</td></tr>`; }).join("");
   document.getElementById("modal-parent").classList.add("show");
+}
+function toggleStrictMode() { state.strictMode = !state.strictMode; syncUpload(); openParentModal(); }
+function updateStrictSettings() {
+  state.maxHearts = parseInt(document.getElementById("cfg-hearts").value, 10) || 5;
+  state.cooldownSec = parseInt(document.getElementById("cfg-cooldown").value, 10);
+  if (isNaN(state.cooldownSec)) state.cooldownSec = 3;
+  syncUpload();
+  openParentModal();
 }
 function toggleCubeIsland() { state.unlockedCube = !state.unlockedCube; syncUpload(); openParentModal(); renderHome(); }
 async function saveCloudConfig() {
