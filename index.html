@@ -764,12 +764,47 @@
     color: #9c6b0e; font-size: 0.85rem; font-weight: 900;
   }
 
+
+  /* ================= TREASURE COLLECTION CABINET ================= */
+  .treasure-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+    gap: 10px; margin-top: 10px;
+  }
+  .treasure-card {
+    border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 12px 10px; text-align: center; background: #fff;
+    position: relative; transition: transform .15s ease;
+  }
+  .treasure-card:hover:not(.unowned) { transform: translateY(-3px); }
+  body.theme-mc .treasure-card { border: 2.5px solid #555; border-radius: 4px; }
+  .treasure-card.unowned { opacity: 0.45; filter: grayscale(1); background: #f3f1ec; }
+  .treasure-icon { font-size: 2.3rem; line-height: 1.2; margin-bottom: 4px; }
+  .rarity-tag {
+    display: inline-block; font-size: 0.68rem; font-weight: 800;
+    padding: 2px 7px; border-radius: 999px; margin-top: 4px;
+  }
+  body.theme-mc .rarity-tag { border-radius: 2px; }
+  .rarity-common { background: #eef1f4; color: #566370; }
+  .rarity-rare { background: #e6f2ff; color: #1b65a8; }
+  .rarity-legend { background: #fff3cc; color: #9c6b0e; border: 1px solid #e6c25a; }
+  .treasure-count {
+    position: absolute; top: 8px; right: 8px;
+    background: var(--ink); color: #fff; font-size: 0.7rem; font-weight: 800;
+    padding: 1px 6px; border-radius: 999px;
+  }
+  body.theme-mc .treasure-count { border-radius: 2px; }
+  .new-pill {
+    display: inline-block; background: #e85d3f; color: #fff;
+    font-size: 0.72rem; font-weight: 900; padding: 1px 7px;
+    border-radius: 999px; margin-left: 4px; vertical-align: middle;
+  }
+
 </style>
 </head>
 <body>
 
 <header class="topbar">
-  <div class="brand" onclick="showView('home')">
+  <div class="brand" onclick="handleBrandTap()">
     <span class="brand-icon" id="brand-icon"></span>
     <span id="brand-title">五年級數學道館聯盟</span>
   </div>
@@ -779,7 +814,6 @@
     <button class="pill-btn" onclick="openLoginModal()">👤 <span id="nav-trainer">未登入</span></button>
     <button class="pill-btn" onclick="showView('dex')" id="btn-dex-nav">🏆 徽章圖鑑</button>
     <button class="pill-btn" id="btn-sound" onclick="toggleSound()">🔊 音效</button>
-    <button class="pill-btn" onclick="openParentModal()">⚙️ 家長專區</button>
   </div>
 </header>
 
@@ -862,6 +896,11 @@
       <p style="margin:0 0 14px;color:var(--muted);font-size:0.9rem;" id="dex-wall-sub"></p>
       <div id="badge-wall"></div>
     </div>
+    <div class="card" style="margin-bottom:16px;">
+      <h2 style="margin:0 0 6px;" id="dex-treasure-title">🎁 神秘寶物收藏櫃</h2>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:0.9rem;" id="dex-treasure-sub">答題中途點開路過的寶箱／幸運彩蛋即可收集稀有寶物，還能免費幫夥伴補回 1 顆愛心！</p>
+      <div class="treasure-grid" id="treasure-grid"></div>
+    </div>
     <div class="card">
       <h2 style="margin:0 0 6px;" id="dex-grid-title">📖 精靈圖鑑（點擊已解鎖角色可重播動畫）</h2>
       <div class="dex-grid" id="dex-grid"></div>
@@ -885,6 +924,21 @@
     </div>
     <div id="login-msg" style="font-size:0.86rem;color:var(--danger);margin-bottom:10px;"></div>
     <button class="submit-btn" style="width:100%;" id="btn-login-go" onclick="submitLogin()">開始冒險並同步雲端</button>
+  </div>
+</div>
+
+<!-- PARENT LOCK MODAL -->
+<div class="modal-backdrop" id="modal-parent-lock">
+  <div class="modal" style="max-width:380px;">
+    <button class="modal-close" onclick="closeModal('modal-parent-lock')">✕</button>
+    <h2>🔐 家長專區驗證</h2>
+    <p style="font-size:0.88rem;color:var(--muted);margin-top:0;">請輸入家長專屬密碼以開啟設定與戰績小抄。</p>
+    <div class="field">
+      <label for="parent-pin-input">家長密碼</label>
+      <input type="password" id="parent-pin-input" placeholder="請輸入密碼" maxlength="8" inputmode="numeric" onkeydown="if(event.key==='Enter')verifyParentPin()">
+    </div>
+    <div id="parent-pin-msg" style="font-size:0.86rem;color:var(--danger);margin-bottom:10px;min-height:18px;"></div>
+    <button class="submit-btn" style="width:100%;" onclick="verifyParentPin()">解鎖進入</button>
   </div>
 </div>
 
@@ -927,6 +981,13 @@
 
     <div style="font-weight:800;margin-bottom:6px;">📊 各單元正確率統計</div>
     <table class="stats-table" id="parent-stats-table"></table>
+
+    <div style="font-weight:800;margin:16px 0 6px;">🔐 修改家長專區密碼</div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+      <input type="password" id="cfg-new-pin" placeholder="輸入新密碼（4～8 位數字）" maxlength="8" inputmode="numeric" style="flex:1;padding:8px 10px;border-radius:10px;border:1.5px solid #d5cfc3;font-size:0.92rem;">
+      <button class="pill-btn primary" onclick="updateParentPin()">更新密碼</button>
+    </div>
+    <div id="pin-status" style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;"></div>
 
     <div style="font-weight:800;margin:16px 0 6px;">☁️ Google 試算表雲端設定</div>
     <div class="field">
@@ -1198,14 +1259,55 @@ function showLuckyChest() {
   </button>`;
 }
 
+const TREASURES = [
+  { id: "t1", iconMc: "🍎", nameMc: "附魔金蘋果", iconPoke: "🍬", namePoke: "神奇糖果", rarity: "common", weight: 18 },
+  { id: "t2", iconMc: "🧭", nameMc: "遺跡探險羅盤", iconPoke: "🍓", namePoke: "金色樹果", rarity: "common", weight: 18 },
+  { id: "t3", iconMc: "🧪", nameMc: "迅捷藥水", iconPoke: "🧪", namePoke: "全滿回復藥", rarity: "common", weight: 16 },
+  { id: "t4", iconMc: "🔔", nameMc: "村莊金鐘", iconPoke: "🔔", namePoke: "安撫之鈴", rarity: "common", weight: 14 },
+  { id: "t5", iconMc: "🔱", nameMc: "深海三叉戟", iconPoke: "💎", namePoke: "進化之石", rarity: "rare", weight: 10 },
+  { id: "t6", iconMc: "🐚", nameMc: "海洋之心", iconPoke: "🔮", namePoke: "超進化鑰石", rarity: "rare", weight: 9 },
+  { id: "t7", iconMc: "🗿", nameMc: "不死圖騰", iconPoke: "🪶", namePoke: "虹色之羽", rarity: "rare", weight: 7 },
+  { id: "t8", iconMc: "🪽", nameMc: "終界鞘翅", iconPoke: "🌟", namePoke: "許願星碎片", rarity: "legend", weight: 4 },
+  { id: "t9", iconMc: "⭐", nameMc: "下界之星", iconPoke: "🔴", namePoke: "傳說大師球", rarity: "legend", weight: 2.5 },
+  { id: "t10", iconMc: "🥚", nameMc: "終界龍蛋", iconPoke: "👑", namePoke: "冠軍王者皇冠", rarity: "legend", weight: 1.5 }
+];
+
+function drawTreasure() {
+  const totalW = TREASURES.reduce((s, t) => s + t.weight, 0);
+  let r = Math.random() * totalW;
+  for (const t of TREASURES) {
+    r -= t.weight;
+    if (r <= 0) return t;
+  }
+  return TREASURES[0];
+}
+
 function openLuckyChest(btn) {
   sfxChest();
   const rect = btn.getBoundingClientRect();
   const isMc = currentTheme === "mc";
-  spawnParticles(isMc ? ["💎","🟨","✨","🎉","🟢"] : ["✨","🌟","🎉","💖","🍬"], 26, rect.left + rect.width / 2, rect.top + rect.height / 2);
+  const item = drawTreasure();
+  if (!state.treasures) state.treasures = {};
+  const isNew = !(state.treasures[item.id] > 0);
+  state.treasures[item.id] = (state.treasures[item.id] || 0) + 1;
+
+  // Bonus practical effect: heal +1 heart if not full!
+  let healMsg = "";
+  if (state.strictMode && battle && battle.hearts < (battle.maxHearts || 5)) {
+    battle.hearts++;
+    updateHeartsUI(false);
+    healMsg = " ＋ ❤️ 免費回復 1 顆愛心！";
+  }
+  syncUpload();
+
+  const icon = isMc ? item.iconMc : item.iconPoke;
+  const name = isMc ? item.nameMc : item.namePoke;
+  const rarTxt = item.rarity === "legend" ? "🌟傳說" : item.rarity === "rare" ? "✨稀有" : "普通";
+  spawnParticles(isMc ? [icon,"💎","🟨","✨","🎉"] : [icon,"✨","🌟","🎉","💖"], 28, rect.left + rect.width / 2, rect.top + rect.height / 2);
   const slot = document.getElementById("lucky-chest-slot");
-  slot.innerHTML = `<div style="padding:8px 16px;border-radius:12px;background:#fff8db;border:2px solid #d99b26;color:#7a5409;font-weight:900;font-size:0.94rem;">
-    ${isMc ? "🎉 太幸運了！挖到隱藏寶藏，夥伴幹勁滿滿！" : "🎉 太幸運了！獲得神秘幸運星，夥伴開心地轉圈圈！"}
+  slot.innerHTML = `<div style="padding:10px 16px;border-radius:12px;background:#fff8db;border:2px solid #d99b26;color:#7a5409;font-weight:900;font-size:0.94rem;">
+    🎉 抽中【${rarTxt}】${icon} ${name}！${isNew ? '<span class="new-pill">NEW!</span>' : `（已收集 ${state.treasures[item.id]} 個）`}<br>
+    <span style="font-size:0.84rem;font-weight:700;">已收入「${isMc ? '礦物圖鑑' : '徽章圖鑑'} → 神秘寶物櫃」${healMsg}</span>
   </div>`;
   const pEl = document.getElementById("fighter-player");
   if (pEl) { pEl.classList.remove("hop"); void pEl.offsetWidth; pEl.classList.add("hop"); }
@@ -1235,6 +1337,12 @@ function getRescueWarmup(islandId) {
       { q: "一個正方體總共有幾個面？", ans: "6", opts: ["4", "6", "8"] },
       { q: "一個正方體總共有幾條邊？", ans: "12", opts: ["6", "8", "12"] },
       { q: "「無蓋」的長方體魚缸，只需要算幾個面的面積？", ans: "5", opts: ["4", "5", "6"] }
+    ],
+    ops: [
+      { q: "算式裡同時有「加減」和「乘除」時（沒有括號），要先算什麼？", ans: "先乘除、後加減", opts: ["先乘除、後加減", "先加減、後乘除", "由右往左算"] },
+      { q: "好朋友速算：25 × 4 ＝ ？", ans: "100", opts: ["50", "100", "200"] },
+      { q: "好朋友速算：125 × 8 ＝ ？", ans: "1000", opts: ["100", "500", "1000"] },
+      { q: "算式裡有「括號 ( )」時，要優先算哪裡？", ans: "括號裡面", opts: ["括號裡面", "括號外面", "隨便都可以"] }
     ]
   };
   return pick(bank[islandId] || bank.time);
@@ -1340,13 +1448,15 @@ const FALLBACK_SVG = {
     fraction: `<svg viewBox="0 0 260 146" preserveAspectRatio="xMidYMid slice"><rect width="260" height="146" fill="#4a1c17"/><rect y="96" width="260" height="50" fill="#f26b1d"/><rect x="92" y="34" width="48" height="48" fill="#2b1715" stroke="#ff7722" stroke-width="4"/></svg>`,
     geometry: `<svg viewBox="0 0 260 146" preserveAspectRatio="xMidYMid slice"><rect width="260" height="146" fill="#8fd3a8"/><rect y="100" width="260" height="46" fill="#4c9a2a"/><rect x="75" y="30" width="110" height="72" fill="#8b948c" stroke="#4a524b" stroke-width="3"/></svg>`,
     time: `<svg viewBox="0 0 260 146" preserveAspectRatio="xMidYMid slice"><rect width="260" height="146" fill="#2e88b5"/><rect y="104" width="260" height="42" fill="#d8c38c"/><polygon points="55,104 130,30 205,104" fill="#4ba8a0" stroke="#246661" stroke-width="3"/></svg>`,
-    cube: `<svg viewBox="0 0 260 146" preserveAspectRatio="xMidYMid slice"><rect width="260" height="146" fill="#c7e4f7"/><rect y="102" width="260" height="44" fill="#f0f8ff"/><rect x="86" y="20" width="38" height="84" fill="#7bc8f6" stroke="#3f8ec4" stroke-width="2"/></svg>`
+    cube: `<svg viewBox="0 0 260 146" preserveAspectRatio="xMidYMid slice"><rect width="260" height="146" fill="#c7e4f7"/><rect y="102" width="260" height="44" fill="#f0f8ff"/><rect x="86" y="20" width="38" height="84" fill="#7bc8f6" stroke="#3f8ec4" stroke-width="2"/></svg>`,
+    ops: `<svg viewBox="0 0 260 146" preserveAspectRatio="xMidYMid slice"><rect width="260" height="146" fill="#a8d5f2"/><rect y="98" width="260" height="48" fill="#5da636"/><rect x="45" y="34" width="170" height="68" fill="#8b8f94" stroke="#4a4d50" stroke-width="3"/><rect x="65" y="54" width="22" height="22" fill="#ffd43b" stroke="#8c6205" stroke-width="2"/><rect x="173" y="54" width="22" height="22" fill="#ffd43b" stroke="#8c6205" stroke-width="2"/><rect x="112" y="64" width="36" height="38" fill="#3a3d40"/><line x1="90" y1="65" x2="112" y2="65" stroke="#d93829" stroke-width="4"/></svg>`
   },
   poke: {
     fraction: `<svg viewBox="0 0 260 146" preserveAspectRatio="xMidYMid slice"><rect width="260" height="146" fill="#ffd9c4"/><polygon points="30,146 110,36 190,146" fill="#7a4635"/><path d="M104,48 L124,146 L94,146 Z" fill="#ff7324"/></svg>`,
     geometry: `<svg viewBox="0 0 260 146" preserveAspectRatio="xMidYMid slice"><rect width="260" height="146" fill="#ccefd8"/><rect y="95" width="260" height="51" fill="#66b877"/><rect x="70" y="42" width="120" height="60" rx="8" fill="#d9e0d5" stroke="#5a7360" stroke-width="3"/></svg>`,
     time: `<svg viewBox="0 0 260 146" preserveAspectRatio="xMidYMid slice"><rect width="260" height="146" fill="#bde4f7"/><rect y="90" width="260" height="56" fill="#4aa3df"/><circle cx="195" cy="48" r="22" fill="#ffe082"/></svg>`,
-    cube: `<svg viewBox="0 0 260 146" preserveAspectRatio="xMidYMid slice"><rect width="260" height="146" fill="#dceefb"/><polygon points="20,146 105,34 190,146" fill="#b4daf2"/><polygon points="100,146 185,48 255,146" fill="#8cc5eb"/></svg>`
+    cube: `<svg viewBox="0 0 260 146" preserveAspectRatio="xMidYMid slice"><rect width="260" height="146" fill="#dceefb"/><polygon points="20,146 105,34 190,146" fill="#b4daf2"/><polygon points="100,146 185,48 255,146" fill="#8cc5eb"/></svg>`,
+    ops: `<svg viewBox="0 0 260 146" preserveAspectRatio="xMidYMid slice"><rect width="260" height="146" fill="#e6f2fa"/><rect y="102" width="260" height="44" fill="#d9c6a3"/><circle cx="85" cy="64" r="28" fill="#d99b26" stroke="#8a5f12" stroke-width="4"/><circle cx="85" cy="64" r="10" fill="#e6f2fa"/><circle cx="150" cy="76" r="20" fill="#e6b84c" stroke="#8a5f12" stroke-width="3"/><polygon points="195,28 182,58 198,58 186,88 214,50 198,50" fill="#ffd43b" stroke="#c99212" stroke-width="2"/></svg>`
   }
 };
 
@@ -1358,7 +1468,8 @@ const CREATURES_POKE = {
   leg_fraction: { name: "熔岩鳳凰", type: "分數火山島傳說神獸", svg: `<svg viewBox="0 0 100 100"><path d="M12,50 Q30,20 50,42 Q70,20 88,50 Q70,62 50,56 Q30,62 12,50 Z" fill="#f26b3a"/><circle cx="50" cy="48" r="18" fill="#ffb830"/><polygon points="50,14 43,32 57,32" fill="#ffe066"/><circle cx="44" cy="45" r="3.5" fill="#2c3338"/><circle cx="56" cy="45" r="3.5" fill="#2c3338"/><polygon points="47,51 53,51 50,57" fill="#d64545"/></svg>` },
   leg_geometry: { name: "翡翠巨龍", type: "幾何遺跡傳說神獸", svg: `<svg viewBox="0 0 100 100"><polygon points="50,14 82,42 70,84 30,84 18,42" fill="#2fa37c"/><polygon points="50,24 72,44 63,76 37,76 28,44" fill="#7ae0b8"/><circle cx="40" cy="48" r="4.5" fill="#2c3338"/><circle cx="60" cy="48" r="4.5" fill="#2c3338"/><polygon points="50,54 44,62 56,62" fill="#fff"/></svg>` },
   leg_time: { name: "星辰時鐘梟", type: "時光海灣傳說神獸", svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="30" fill="#3a6ea5"/><circle cx="50" cy="54" r="22" fill="#eef6fc"/><line x1="50" y1="54" x2="50" y2="38" stroke="#2c3338" stroke-width="3" stroke-linecap="round"/><line x1="50" y1="54" x2="62" y2="54" stroke="#d99b26" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="54" r="3.5" fill="#2c3338"/><polygon points="32,26 24,14 42,22" fill="#d99b26"/><polygon points="68,26 76,14 58,22" fill="#d99b26"/></svg>` },
-  leg_cube: { name: "冰晶聖鹿", type: "方塊雪山傳說神獸", svg: `<svg viewBox="0 0 100 100"><polygon points="50,16 78,34 78,66 50,84 22,66 22,34" fill="#7bc8f6"/><polygon points="50,16 78,34 50,50 22,34" fill="#c7ebff"/><polygon points="50,50 78,34 78,66 50,84" fill="#4aa3df"/><circle cx="40" cy="48" r="4" fill="#2c3338"/><circle cx="60" cy="48" r="4" fill="#2c3338"/><path d="M46,58 Q50,62 54,58" stroke="#2c3338" stroke-width="2.5" fill="none"/></svg>` }
+  leg_cube: { name: "冰晶聖鹿", type: "方塊雪山傳說神獸", svg: `<svg viewBox="0 0 100 100"><polygon points="50,16 78,34 78,66 50,84 22,66 22,34" fill="#7bc8f6"/><polygon points="50,16 78,34 50,50 22,34" fill="#c7ebff"/><polygon points="50,50 78,34 78,66 50,84" fill="#4aa3df"/><circle cx="40" cy="48" r="4" fill="#2c3338"/><circle cx="60" cy="48" r="4" fill="#2c3338"/><path d="M46,58 Q50,62 54,58" stroke="#2c3338" stroke-width="2.5" fill="none"/></svg>` },
+  leg_ops: { name: "雷霆機關獅", type: "雷電齒輪廠傳說神獸", svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="32" fill="#f5b82e" stroke="#a66c0a" stroke-width="3"/><circle cx="50" cy="54" r="22" fill="#ffe17d"/><polygon points="34,24 24,8 44,20" fill="#48b8f0"/><polygon points="66,24 76,8 56,20" fill="#48b8f0"/><circle cx="41" cy="50" r="4.5" fill="#1e4d7a"/><circle cx="59" cy="50" r="4.5" fill="#1e4d7a"/><circle cx="42.5" cy="48.5" r="1.5" fill="#fff"/><circle cx="60.5" cy="48.5" r="1.5" fill="#fff"/><polygon points="46,57 54,57 50,62" fill="#a66c0a"/><path d="M44,65 Q50,70 56,65" stroke="#2c3338" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>` }
 };
 
 const CREATURES_MC = {
@@ -1369,7 +1480,8 @@ const CREATURES_MC = {
   leg_fraction: { name: "烈焰獄王", type: "地獄岩漿礦坑 Boss", svg: `<svg viewBox="0 0 100 100"><rect x="30" y="20" width="40" height="40" fill="#f5a623" stroke="#6e3509" stroke-width="4"/><rect x="38" y="34" width="8" height="8" fill="#fff"/><rect x="54" y="34" width="8" height="8" fill="#fff"/><rect x="14" y="28" width="10" height="46" fill="#ffbe3b" stroke="#6e3509" stroke-width="3"/><rect x="76" y="28" width="10" height="46" fill="#ffbe3b" stroke="#6e3509" stroke-width="3"/><rect x="42" y="66" width="16" height="20" fill="#e85d3f"/></svg>` },
   leg_geometry: { name: "叢林鐵巨人", type: "叢林神殿 Boss", svg: `<svg viewBox="0 0 100 100"><rect x="24" y="14" width="52" height="58" fill="#d9dcd6" stroke="#4a4e4a" stroke-width="4"/><rect x="34" y="30" width="10" height="8" fill="#c93636"/><rect x="56" y="30" width="10" height="8" fill="#c93636"/><rect x="45" y="38" width="10" height="22" fill="#b7bbb4" stroke="#4a4e4a" stroke-width="2"/><rect x="24" y="14" width="22" height="12" fill="#5da636"/><rect x="64" y="52" width="12" height="20" fill="#5da636"/></svg>` },
   leg_time: { name: "深海守衛者", type: "海底遺跡 Boss", svg: `<svg viewBox="0 0 100 100"><rect x="22" y="22" width="56" height="56" fill="#46a39c" stroke="#1e4f4b" stroke-width="4"/><rect x="34" y="38" width="32" height="24" fill="#e8f5f3" stroke="#1e4f4b" stroke-width="3"/><rect x="44" y="44" width="12" height="12" fill="#d9532f"/><polygon points="50,6 42,22 58,22" fill="#f09248"/><polygon points="50,94 42,78 58,78" fill="#f09248"/><polygon points="6,50 22,42 22,58" fill="#f09248"/><polygon points="94,50 78,42 78,58" fill="#f09248"/></svg>` },
-  leg_cube: { name: "終界冰龍", type: "雪原冰刺 Boss", svg: `<svg viewBox="0 0 100 100"><rect x="20" y="24" width="60" height="54" fill="#2c2b38" stroke="#121117" stroke-width="4"/><rect x="28" y="12" width="12" height="14" fill="#7bc8f6"/><rect x="60" y="12" width="12" height="14" fill="#7bc8f6"/><rect x="30" y="42" width="14" height="10" fill="#c77dff"/><rect x="56" y="42" width="14" height="10" fill="#c77dff"/><rect x="36" y="60" width="28" height="12" fill="#444254"/></svg>` }
+  leg_cube: { name: "終界冰龍", type: "雪原冰刺 Boss", svg: `<svg viewBox="0 0 100 100"><rect x="20" y="24" width="60" height="54" fill="#2c2b38" stroke="#121117" stroke-width="4"/><rect x="28" y="12" width="12" height="14" fill="#7bc8f6"/><rect x="60" y="12" width="12" height="14" fill="#7bc8f6"/><rect x="30" y="42" width="14" height="10" fill="#c77dff"/><rect x="56" y="42" width="14" height="10" fill="#c77dff"/><rect x="36" y="60" width="28" height="12" fill="#444254"/></svg>` },
+  leg_ops: { name: "紅石巨傀儡", type: "紅石機關城 Boss", svg: `<svg viewBox="0 0 100 100"><rect x="20" y="16" width="60" height="62" fill="#9ea3a8" stroke="#3a3d40" stroke-width="4"/><rect x="30" y="30" width="12" height="10" fill="#e03131"/><rect x="58" y="30" width="12" height="10" fill="#e03131"/><rect x="44" y="42" width="12" height="20" fill="#7a7e82" stroke="#3a3d40" stroke-width="2"/><path d="M22,26 L38,44 M78,26 L62,44 M30,66 L70,66" stroke="#e03131" stroke-width="4"/></svg>` }
 };
 
 function getCreature(k) {
@@ -1379,12 +1491,21 @@ function getCreature(k) {
 // ================= ISLANDS / BIOMES METADATA =================
 const ISLANDS = [
   {
+    id: "ops", namePoke: "雷電齒輪廠", nameMc: "紅石機關城",
+    icon: "⚡", unit: "整數四則計算（南一五上第七單元）", legendary: "leg_ops",
+    gyms: [
+      { key: "fire", namePoke: "電光爐道館", nameMc: "紅石中繼站", desc: "7-1 連除性質、連減簡算與四則順序" },
+      { key: "water", namePoke: "冷卻槽道館", nameMc: "發射器陣列", desc: "7-4 分配律與 7-5 湊整簡化計算" },
+      { key: "grass", namePoke: "運算核心道館", nameMc: "指令方塊塔", desc: "7-2 多步驟併式與 7-3 平均問題（習作進階）" }
+    ]
+  },
+  {
     id: "fraction", namePoke: "分數火山島", nameMc: "地獄岩漿礦坑",
     icon: "🌋", unit: "異分母分數加減", legendary: "leg_fraction",
     gyms: [
       { key: "fire", namePoke: "火系道館", nameMc: "熔岩礦脈", desc: "大數字「先約分、再通分」" },
       { key: "water", namePoke: "水系道館", nameMc: "黑曜石水池", desc: "帶分數借位減法（防漏減整數）" },
-      { key: "grass", namePoke: "草系道館", nameMc: "緋紅森林", desc: "假分數混合運算與生活應用" }
+      { key: "grass", namePoke: "草系道館", nameMc: "緋紅森林", desc: "三段連減、比較求總和與多步驟應用（習作進階）" }
     ]
   },
   {
@@ -1393,7 +1514,7 @@ const ISLANDS = [
     gyms: [
       { key: "fire", namePoke: "火系道館", nameMc: "紅石機關門", desc: "找對「底和高」（避開斜邊干擾）" },
       { key: "water", namePoke: "水系道館", nameMc: "藤蔓水渠", desc: "三大面積公式（防忘記 ÷ 2）" },
-      { key: "grass", namePoke: "草系道館", nameMc: "藏寶密室", desc: "已知面積反推底或高" }
+      { key: "grass", namePoke: "草系道館", nameMc: "藏寶密室", desc: "開路草地、複合塗色與等積反推（習作進階）" }
     ]
   },
   {
@@ -1411,7 +1532,7 @@ const ISLANDS = [
     gyms: [
       { key: "fire", namePoke: "火系道館", nameMc: "冰屋工作台", desc: "頂點、邊、面與展開圖特性" },
       { key: "water", namePoke: "水系道館", nameMc: "藍冰礦場", desc: "邊長總和與表面積計算" },
-      { key: "grass", namePoke: "草系道館", nameMc: "雪山補給站", desc: "無蓋容器與包裝應用題" }
+      { key: "grass", namePoke: "草系道館", nameMc: "雪山補給站", desc: "包裝緞帶、拼合表面積與粉刷應用（習作進階）" }
     ]
   }
 ];
@@ -1469,10 +1590,21 @@ function toggleTheme() {
 // ================= STATE & CLOUD SYNC =================
 function defaultState() {
   return {
-    unlockedCube: false, strictMode: true, maxHearts: 5, cooldownSec: 3, badges: {}, detective: {}, legendaries: {},
-    stats: { fraction:{right:0,total:0}, geometry:{right:0,total:0}, time:{right:0,total:0}, cube:{right:0,total:0} },
+    unlockedCube: false, strictMode: true, maxHearts: 5, cooldownSec: 3, parentPin: "6666",
+    badges: {}, detective: {}, legendaries: {}, treasures: {},
+    stats: { ops:{right:0,total:0}, fraction:{right:0,total:0}, geometry:{right:0,total:0}, time:{right:0,total:0}, cube:{right:0,total:0} },
     updatedAt: 0
   };
+}
+function normalizeState(raw) {
+  const def = defaultState();
+  const merged = Object.assign({}, def, raw || {});
+  merged.stats = Object.assign({}, def.stats, (raw && raw.stats) || {});
+  merged.badges = Object.assign({}, (raw && raw.badges) || {});
+  merged.detective = Object.assign({}, (raw && raw.detective) || {});
+  merged.legendaries = Object.assign({}, (raw && raw.legendaries) || {});
+  merged.treasures = Object.assign({}, (raw && raw.treasures) || {});
+  return merged;
 }
 let currentPlayerId = localStorage.getItem("mg_last_player") || "";
 let cloudUrl = localStorage.getItem("mg_cloud_url") || DEFAULT_CLOUD_URL;
@@ -1481,7 +1613,7 @@ let state = defaultState();
 
 function localKey(pid) { return "mg_save_" + (pid || "guest"); }
 function loadLocal(pid) {
-  try { const raw = localStorage.getItem(localKey(pid)); if (raw) return Object.assign(defaultState(), JSON.parse(raw)); } catch(e){}
+  try { const raw = localStorage.getItem(localKey(pid)); if (raw) return normalizeState(JSON.parse(raw)); } catch(e){}
   return defaultState();
 }
 function saveLocal() {
@@ -1506,7 +1638,7 @@ function computeSummary() {
   return {
     totalAnswered: total, overallAcc: total ? Math.round(right / total * 100) + "%" : "0%",
     badgeCount: badges, legendaryCount: legs,
-    island_fraction: fmt("fraction"), island_geometry: fmt("geometry"),
+    island_ops: fmt("ops"), island_fraction: fmt("fraction"), island_geometry: fmt("geometry"),
     island_time: fmt("time"), island_cube: fmt("cube"), detectiveWins: detWins
   };
 }
@@ -1532,7 +1664,7 @@ async function syncDownload(pid) {
     const json = await res.json();
     if (json.status === "ok" && json.found && json.data) {
       const local = loadLocal(pid);
-      const remote = Object.assign(defaultState(), json.data);
+      const remote = normalizeState(json.data);
       state = (remote.updatedAt || 0) >= (local.updatedAt || 0) ? remote : local;
       saveLocal(); setSyncUI("ok", "☁️ 已同步"); return true;
     } else if (json.status === "ok") {
@@ -1594,22 +1726,74 @@ function genFractionQuestion(gymKey, star) {
       `通分後分數部分不夠減，記得向前面整數借 1（整數要減 1），而且減的時候千萬別漏掉後面的整數！`,
       `通分後分數不夠減，向整數 ${w1} 借 1 變成 ${w1-1}，再減去後面的整數 ${w2}，最後化為最簡分數。`, star);
   }
-  const mode = randInt(0, 1), d1 = pick([4, 5, 6, 8]), d2 = pick([3, 4, 6, 8, 10]), L = lcm(d1, d2);
-  if (mode === 0) {
-    const w1 = randInt(4, 7), r1 = randInt(1, d1 - 1), impN = w1 * d1 + r1, w2 = randInt(1, w1 - 2), n2 = randInt(1, d2 - 1);
-    const ans = normFrac(0, impN * (L / d1) - (w2 * d2 + n2) * (L / d2), L);
-    return buildFracQ(`計算假分數與帶分數的運算：<div class="math-expr" style="margin-top:8px;">${rawFracHTML(impN, d1)} － ${fracHTML(w2, n2, d2)} ＝ ？</div>`,
-      ans, [normFrac(ans.w + 1, ans.n, ans.d), normFrac(Math.max(0, ans.w - 1), ans.n, ans.d), normFrac(ans.w, (ans.n + 1) % ans.d || 1, ans.d)],
-      `先把前面的「假分數」換成「帶分數」，再通分成同分母相減，這樣就不容易搞混整數部分喔！`,
-      `先把假分數 ${rawFracHTML(impN, d1)} 換成帶分數 ${fracHTML(w1, r1, d1)}，再通分成同分母相減最不容易出錯！`, star);
+  // GRASS GYM: 5 workbook-level multi-step fraction word problems
+  const sc = pick([0, 1, 2, 3, 4]);
+  if (sc === 0) { // 1. 三段彩帶連減
+    const totW = randInt(7, 10), totN = 1, totD = 6;
+    const u1W = randInt(2, 3), u1N = pick([1, 3]), u1D = 4;
+    const u2W = randInt(1, 2), u2N = pick([2, 3]), u2D = 5;
+    const L = 60;
+    const rem = (totW*60 + totN*10) - (u1W*60 + u1N*15) - (u2W*60 + u2N*12);
+    const ans = normFrac(0, rem, L);
+    return buildFracQ(
+      `一條長 ${fracHTML(totW, totN, totD)} 公尺的彩帶，包裝大禮盒用掉 ${fracHTML(u1W, u1N, u1D)} 公尺，包裝小禮盒又用掉 ${fracHTML(u2W, u2N, u2D)} 公尺，請問這條彩帶還剩下幾公尺？（最簡分數）`,
+      ans, [normFrac(ans.w + 1, ans.n, ans.d), normFrac(ans.w + u2W, ans.n, ans.d), normFrac(ans.w, (ans.n + 5) % ans.d || 1, ans.d)],
+      `先把兩次用掉的長度加起來（或依序連減），分母 6、4、5 的最小公倍數是 60，小心借位！`,
+      `兩段共花費 ${fracHTML(u1W, u1N, u1D)} ＋ ${fracHTML(u2W, u2N, u2D)}，再用總長 ${fracHTML(totW, totN, totD)} 減去，通分成 60 後得 ${fracHTML(ans.w, ans.n, ans.d)} 公尺！`, star);
   }
-  const it = pick([{ a:"紅豆", b:"空桶", u:"公斤" }, { a:"杏仁粉", b:"鐵桶", u:"公斤" }, { a:"果汁", b:"水壺", u:"公升" }]);
-  const k1 = randInt(2, 3), k2 = randInt(2, 3), aW = randInt(2, 4), aN = randInt(1, 3), tW = aW + randInt(1, 3), tN = randInt(1, 4);
-  const ans = normFrac(0, (tW * 20 + tN * 4) - (aW * 20 + aN * 5), 20);
-  return buildFracQ(`師傅把 ${fracHTML(aW, aN*k1, 4*k1)} ${it.u}的${it.a}倒進${it.b}後，連${it.b}共重 ${fracHTML(tW, tN*k2, 5*k2)} ${it.u}，請問${it.b}重幾${it.u}？（最簡分數）`,
-    ans, [normFrac(ans.w + 1, ans.n, ans.d), normFrac(ans.w + aW, ans.n, ans.d), normFrac(ans.w, (ans.n + 3) % ans.d || 1, ans.d)],
-    `用「連桶總重」減去「裡面內容物的重量」；先各自約分再通分會好算非常多！`,
-    `總重減去${it.a}重就是${it.b}重！先約分再通分成同分母 20，計算最輕鬆。`, star);
+  if (sc === 1) { // 2. 甲乙比較求「合計」
+    const aW = randInt(3, 5), aN = pick([1, 3, 5]), aD = 6;
+    const diffW = 1, diffN = pick([1, 3]), diffD = 4;
+    const isLess = randInt(0, 1) === 0;
+    const aTot = aW * 12 + aN * 2, dTot = diffW * 12 + diffN * 3;
+    const bTot = isLess ? aTot - dTot : aTot + dTot;
+    const ans = normFrac(0, aTot + bTot, 12);
+    const onlyB = normFrac(0, bTot, 12);
+    return buildFracQ(
+      `甲水壺裝了 ${fracHTML(aW, aN, aD)} 公升的紅茶，乙水壺比甲水壺${isLess ? "少" : "多"} ${fracHTML(diffW, diffN, diffD)} 公升，請問甲、乙兩個水壺「一共」裝了幾公升紅茶？（最簡分數）`,
+      ans, [onlyB, normFrac(ans.w + 1, ans.n, ans.d), normFrac(Math.max(1, ans.w - 1), ans.n, ans.d)],
+      `注意題目問的是兩壺「一共」有多少！先算出乙水壺的量，千萬別忘記還要再加上甲水壺喔！`,
+      `乙水壺＝${fracHTML(onlyB.w, onlyB.n, onlyB.d)} 公升，再加上甲水壺 ${fracHTML(aW, aN, aD)} 公升，合計 ${fracHTML(ans.w, ans.n, ans.d)} 公升！`, star);
+  }
+  if (sc === 2) { // 3. 連桶重＋倒出剩餘
+    const totW = randInt(6, 9), totN = pick([1, 3]), totD = 4;
+    const bucketW = 1, bucketN = pick([1, 2]), bucketD = 5;
+    const usedW = randInt(2, 3), usedN = pick([1, 3]), usedD = 10;
+    const rem = (totW*20 + totN*5) - (bucketW*20 + bucketN*4) - (usedW*20 + usedN*2);
+    const ans = normFrac(0, rem, 20);
+    const forgotBucket = normFrac(0, (totW*20 + totN*5) - (usedW*20 + usedN*2), 20);
+    return buildFracQ(
+      `一桶蜂蜜連桶子共重 ${fracHTML(totW, totN, totD)} 公斤，已知空桶重 ${fracHTML(bucketW, bucketN, bucketD)} 公斤。今天烘焙坊倒出 ${fracHTML(usedW, usedN, usedD)} 公斤的蜂蜜做蛋糕，請問桶子裡「剩下的蜂蜜」重幾公斤？（不含桶子，最簡分數）`,
+      ans, [forgotBucket, normFrac(ans.w + 1, ans.n, ans.d), normFrac(ans.w, (ans.n + 3) % ans.d || 1, ans.d)],
+      `題目問的是「剩下的純蜂蜜」（不含桶子）！記得從連桶總重中，同時扣掉「空桶重」和「倒出的蜂蜜」！`,
+      `純蜂蜜原本重 ${totW - bucketW} 又 ${(totN*5 - bucketN*4)}/20 公斤，再扣掉倒出的 ${fracHTML(usedW, usedN, usedD)} 公斤，剩下 ${fracHTML(ans.w, ans.n, ans.d)} 公斤！`, star);
+  }
+  if (sc === 3) { // 4. 登山路程兩步驟剩餘
+    const fullW = randInt(8, 11), fullN = 1, fullD = 2;
+    const mW = 2, mN = pick([1, 3]), mD = 4;
+    const extraN = pick([1, 2]), extraD = 3;
+    const m12 = mW * 12 + mN * 3;
+    const a12 = m12 + extraN * 4;
+    const rem12 = (fullW * 12 + fullN * 6) - m12 - a12;
+    const ans = normFrac(0, rem12, 12);
+    const wrongForgotMorning = normFrac(0, (fullW * 12 + fullN * 6) - a12, 12);
+    return buildFracQ(
+      `一條登山步道全長 ${fracHTML(fullW, fullN, fullD)} 公里，小雅上午走了 ${fracHTML(mW, mN, mD)} 公里，下午比上午多走了 ${fracHTML(0, extraN, extraD)} 公里，請問她還剩下幾公里才到終點？（最簡分數）`,
+      ans, [wrongForgotMorning, normFrac(ans.w + 1, ans.n, ans.d), normFrac(ans.w, (ans.n + 2) % ans.d || 1, ans.d)],
+      `先算出「下午走了幾公里」（上午＋多走的），再把「上午＋下午」從全長裡扣掉喔！`,
+      `下午走了 ${fracHTML(Math.floor(a12/12), a12%12, 12)} 公里，全日共走後從全長扣掉，還剩 ${fracHTML(ans.w, ans.n, ans.d)} 公里！`, star);
+  }
+  // 5. 假分數與帶分數三項混合運算
+  const w1 = randInt(4, 6), impN = w1 * 6 + pick([1, 5]);
+  const w2 = randInt(1, 2), n2 = pick([1, 3]); // /4
+  const w3 = 1, n3 = pick([1, 2]); // /3
+  const res12 = impN * 2 - (w2 * 12 + n2 * 3) + (w3 * 12 + n3 * 4);
+  const ans = normFrac(0, res12, 12);
+  return buildFracQ(
+    `計算三項分數混合運算（請化為最簡分數）：<div class="math-expr" style="margin-top:8px;">${rawFracHTML(impN, 6)} － ${fracHTML(w2, n2, 4)} ＋ ${fracHTML(w3, n3, 3)} ＝ ？</div>`,
+    ans, [normFrac(ans.w + 1, ans.n, ans.d), normFrac(Math.max(0, ans.w - 1), ans.n, ans.d), normFrac(ans.w, (ans.n + 2) % ans.d || 1, ans.d)],
+    `先把假分數換成帶分數，三個分母 6、4、3 可以一次通分成最小公倍數 12，再由左往右算！`,
+    `全部通分成同分母 12 後由左往右加減，化為最簡分數得 ${fracHTML(ans.w, ans.n, ans.d)}！`, star);
 }
 function buildFracQ(text, ans, distList, nudge, hint, star) {
   const keyOf = f => `${f.w}_${f.n}_${f.d}`, seen = new Set([keyOf(ans)]);
@@ -1646,18 +1830,79 @@ function genGeometryQuestion(gymKey, star) {
       `梯形面積公式是「(上底＋下底) × 高 ÷ 2」，記得先加再乘，最後除以 2！`,
       `梯形面積＝(上底＋下底) × 高 ÷ 2＝(${topB}＋${botB}) × ${h} ÷ 2＝${ans}！`, star);
   }
-  if (pick(["tri", "trap"]) === "tri") {
-    const b = randInt(6, 16), h = randInt(5, 14), area = (b * h) / 2;
-    if (area % 1 !== 0) return genGeometryQuestion(gymKey, star);
-    return buildNumQ(`有一個三角形，底是 ${b} 公分，面積是 ${area} 平方公分，請問它的「高」是多少公分？`, "", h, "公分", [Math.max(1, Math.floor(area / b)), h * 2, h + 2],
-      `反推三角形的高時，因為原本公式有「÷ 2」，所以要先把面積「× 2」再除以底喔！`,
-      `反推三角形的高：面積 × 2 ÷ 底＝${area} × 2 ÷ ${b} ＝ ${h} 公分！`, star);
+  // GRASS GYM: 5 workbook-level composite & reverse geometry problems
+  const sc = pick([0, 1, 2, 3, 4]);
+  if (sc === 0) { // 1. 公園開路求草地面積（平移合併法）
+    const W = randInt(24, 36), H = randInt(14, 22), road = pick([3, 4, 5]);
+    const ans = (W - road) * H;
+    const svg = `<svg width="270" height="145" viewBox="0 0 270 145">
+      <rect x="25" y="22" width="210" height="96" fill="#bce3c5" stroke="#2f7d4b" stroke-width="2.5"/>
+      <polygon points="105,22 135,22 155,118 125,118" fill="#e6dcc8" stroke="#8a795d" stroke-width="2"/>
+      <text x="108" y="16" font-size="12" font-weight="800" fill="#8a5a18">路寬 ${road}m</text>
+      <text x="102" y="135" font-size="13" font-weight="800" fill="#2c3338">總長 ${W} 公尺</text>
+      <text x="240" y="75" font-size="12" font-weight="800" fill="#2f7d4b">${H}m</text>
+    </svg>`;
+    return buildNumQ(
+      `長方形公園長 ${W} 公尺、寬 ${H} 公尺，中間開闢了一條寬 ${road} 公尺的平行四邊形小路（如圖），請問兩側「綠色草地」合起來的面積是多少平方公尺？`,
+      svg, ans, "平方公尺", [W * H, (W - road * 2) * H, W * H - road],
+      `用「平移合併法」把兩塊草地往中間拼起來，新長方形的長會變成「${W} － ${road}」，寬還是 ${H} 喔！`,
+      `把兩側草地合併成一個長方形：(${W} － ${road}) × ${H} ＝ ${W - road} × ${H} ＝ ${ans} 平方公尺！`, star);
   }
-  const topB = randInt(4, 10), botB = topB + randInt(4, 10), h = randInt(4, 12), area = ((topB + botB) * h) / 2;
-  if (area % 1 !== 0) return genGeometryQuestion(gymKey, star);
-  return buildNumQ(`一個梯形的上底是 ${topB} 公分、下底是 ${botB} 公分，面積是 ${area} 平方公分，請問「高」是幾公分？`, "", h, "公分", [Math.max(1, Math.floor(area / (topB + botB))), h * 2, h + 3],
-    `反推梯形的高，要先把面積「× 2」，再除以「上底＋下底的和」！`,
-    `反推梯形的高：面積 × 2 ÷ (上底＋下底)＝${area} × 2 ÷ (${topB}＋${botB})＝${h} 公分！`, star);
+  if (sc === 1) { // 2. 長方形剪去三角形求塗色面積
+    const W = randInt(14, 22), H = randInt(10, 16);
+    const cutB = randInt(6, W - 4), cutH = randInt(4, H - 2);
+    if ((cutB * cutH) % 2 !== 0) return genGeometryQuestion(gymKey, star);
+    const triA = (cutB * cutH) / 2, ans = W * H - triA;
+    const svg = `<svg width="260" height="145" viewBox="0 0 260 145">
+      <rect x="35" y="20" width="180" height="96" fill="#d4ebf7" stroke="#2b82c9" stroke-width="2.5"/>
+      <polygon points="135,20 215,20 215,82" fill="#ffffff" stroke="#d64545" stroke-width="2" stroke-dasharray="4,3"/>
+      <text x="105" y="134" font-size="13" font-weight="800" fill="#2c3338">長 ${W} cm</text>
+      <text x="2" y="72" font-size="12" font-weight="800" fill="#2c3338">寬 ${H}</text>
+      <text x="155" y="15" font-size="12" font-weight="800" fill="#d64545">剪去底 ${cutB}</text>
+      <text x="220" y="55" font-size="12" font-weight="800" fill="#d64545">高 ${cutH}</text>
+    </svg>`;
+    return buildNumQ(
+      `從一張長 ${W} 公分、寬 ${H} 公分的長方形色紙右上角，剪去一個底 ${cutB} 公分、高 ${cutH} 公分的直角三角形（白色部分），請問剩下的「藍色塗色面積」是多少平方公分？`,
+      svg, ans, "平方公分", [W * H - cutB * cutH, W * H + triA, triA],
+      `用「整個長方形面積」減去「白色三角形面積」，記得三角形面積要除以 2！`,
+      `長方形 ${W}×${H}＝${W*H}，減去三角形 ${cutB}×${cutH}÷2＝${triA}，剩下 ${ans} 平方公分！`, star);
+  }
+  if (sc === 2) { // 3. 雙圖形拼接（長方形＋上方三角形屋頂）
+    const W = randInt(10, 18), rectH = randInt(6, 12), triH = randInt(3, 7) * 2;
+    const ans = W * rectH + (W * triH) / 2;
+    const svg = `<svg width="250" height="150" viewBox="0 0 250 150">
+      <polygon points="55,66 195,66 125,18" fill="#ffe8cc" stroke="#d99b26" stroke-width="2.5"/>
+      <rect x="55" y="66" width="140" height="62" fill="#e6f4ea" stroke="#2f7d4b" stroke-width="2.5"/>
+      <line x1="125" y1="18" x2="125" y2="66" stroke="#d64545" stroke-width="2" stroke-dasharray="4,3"/>
+      <text x="130" y="48" font-size="12" font-weight="800" fill="#d64545">高 ${triH}</text>
+      <text x="104" y="144" font-size="13" font-weight="800" fill="#2c3338">底 ${W} cm</text>
+      <text x="202" y="102" font-size="12" font-weight="800" fill="#2f7d4b">寬 ${rectH}</text>
+    </svg>`;
+    return buildNumQ(
+      `下面是一張房子造型卡片，下半部是長 ${W} 公分、寬 ${rectH} 公分的長方形，上半部是同底、高 ${triH} 公分的三角形屋頂，這張卡片總面積是多少平方公分？`,
+      svg, ans, "平方公分", [W * rectH + W * triH, W * (rectH + triH), W * rectH],
+      `把圖形拆成「上面的三角形」和「下面的長方形」分開算再相加喔！`,
+      `長方形 ${W}×${rectH}＝${W*rectH}，三角形 ${W}×${triH}÷2＝${(W*triH)/2}，合起來是 ${ans} 平方公分！`, star);
+  }
+  if (sc === 3) { // 4. 已知梯形面積、上底與高，反推「下底」
+    const topB = randInt(5, 11), botB = topB + randInt(4, 10), h = randInt(4, 9) * 2;
+    const area = ((topB + botB) * h) / 2;
+    return buildNumQ(
+      `一個梯形的面積是 ${area} 平方公分，已知它的上底是 ${topB} 公分、高是 ${h} 公分，請問它的「下底」是多少公分？`,
+      "", botB, "公分", [botB + topB, Math.max(2, Math.floor(area / h) - topB), botB + 4],
+      `先用「面積 × 2 ÷ 高」算出「上底＋下底的和」，最後再減掉上底 ${topB} 公分！`,
+      `上底＋下底＝${area} × 2 ÷ ${h}＝${topB + botB} 公分，下底＝${topB + botB} － ${topB} ＝ ${botB} 公分！`, star);
+  }
+  // 5. 等積變形反推：平行四邊形與三角形面積相等，求三角形的高
+  const pb = randInt(8, 14), ph = randInt(5, 9), area = pb * ph;
+  const tb = pick([pb, pb * 2, Math.floor(pb / 2) || pb]);
+  if ((area * 2) % tb !== 0) return genGeometryQuestion(gymKey, star);
+  const th = (area * 2) / tb;
+  return buildNumQ(
+    `甲平行四邊形的底是 ${pb} 公分、高是 ${ph} 公分；乙三角形的「面積和甲完全相等」，已知乙的底是 ${tb} 公分，請問乙三角形的高是多少公分？`,
+    "", th, "公分", [Math.max(1, Math.floor(area / tb)), th * 2, ph],
+    `先算出甲平行四邊形的面積，再用「面積 × 2 ÷ 乙的底」反推乙三角形的高喔！`,
+    `甲面積＝${pb} × ${ph}＝${area}；乙的高＝${area} × 2 ÷ ${tb} ＝ ${th} 公分！`, star);
 }
 
 // ================= UPGRADED GRADE-5 WORKBOOK LEVEL TIME QUESTIONS =================
@@ -1817,10 +2062,197 @@ function genCubeQuestion(gymKey, star) {
       `長方體有三種不同大小的面，算完「長×寬＋寬×高＋長×高」後別忘了「× 2」！`,
       `長方體表面積＝(長×寬 ＋ 寬×高 ＋ 長×高) × 2＝${ans}！`, star);
   }
-  const l = randInt(8, 15), w = randInt(5, 10), h = randInt(4, 8), ans = l * w + (l * h + w * h) * 2;
-  return buildNumQ(`有一個「無蓋」長方體玻璃魚缸，長 ${l} 公分、寬 ${w} 公分、高 ${h} 公分，製作這個魚缸需要多少平方公分的玻璃？`, makeBoxSVG(l, w, h), ans, "平方公分", [(l * w + l * h + w * h) * 2, l * w * h, (l * h + w * h) * 2],
-    `注意題目是「無蓋」魚缸，少了上面那一塊（長 × 寬），所以只有 5 個面喔！`,
-    `無蓋魚缸少了「上面」那一塊！只算 1 個底面 (${l}×${w}) ＋ 4 個側面＝${ans} 平方公分！`, star);
+  // GRASS GYM: 5 workbook-level 3D cube & cuboid problems
+  const sc = pick([0, 1, 2, 3, 4]);
+  if (sc === 0) { // 1. 無蓋玻璃魚缸表面積
+    const l = randInt(8, 15), w = randInt(5, 10), h = randInt(4, 8), ans = l * w + (l * h + w * h) * 2;
+    return buildNumQ(`有一個「無蓋」長方體玻璃魚缸，長 ${l} 公分、寬 ${w} 公分、高 ${h} 公分，製作這個魚缸需要多少平方公分的玻璃？`, makeBoxSVG(l, w, h), ans, "平方公分", [(l * w + l * h + w * h) * 2, l * w * h, (l * h + w * h) * 2],
+      `注意題目是「無蓋」魚缸，少了上面那一塊（長 × 寬），所以只有 5 個面喔！`,
+      `無蓋魚缸少了「上面」那一塊！只算 1 個底面 (${l}×${w}) ＋ 4 個側面＝${ans} 平方公分！`, star);
+  }
+  if (sc === 1) { // 2. 禮盒十字包裝緞帶長＋打結處
+    const l = randInt(18, 28), w = randInt(12, 18), h = randInt(8, 14), knot = pick([20, 25, 30]);
+    const ans = l * 2 + w * 2 + h * 4 + knot;
+    const svg = `<svg width="240" height="145" viewBox="0 0 240 145">
+      <polygon points="45,45 145,45 185,20 85,20" fill="#fff3e0" stroke="#c97a2b" stroke-width="2"/>
+      <polygon points="45,45 145,45 145,115 45,115" fill="#fff8ee" stroke="#c97a2b" stroke-width="2"/>
+      <polygon points="145,45 185,20 185,90 145,115" fill="#f5dfb8" stroke="#c97a2b" stroke-width="2"/>
+      <line x1="95" y1="45" x2="95" y2="115" stroke="#d64545" stroke-width="4"/>
+      <line x1="95" y1="45" x2="135" y2="20" stroke="#d64545" stroke-width="4"/>
+      <line x1="65" y1="32" x2="165" y2="32" stroke="#d64545" stroke-width="4"/>
+      <line x1="165" y1="32" x2="165" y2="102" stroke="#d64545" stroke-width="4"/>
+      <circle cx="115" cy="32" r="7" fill="#d64545"/>
+      <text x="72" y="133" font-size="12" font-weight="800" fill="#2c3338">長 ${l}</text>
+      <text x="166" y="114" font-size="12" font-weight="800" fill="#2c3338">寬 ${w}</text>
+      <text x="190" y="62" font-size="12" font-weight="800" fill="#d64545">高 ${h}</text>
+    </svg>`;
+    return buildNumQ(
+      `用緞帶把長 ${l} 公分、寬 ${w} 公分、高 ${h} 公分的禮盒做「十字包裝」（如圖），上方打蝴蝶結另外需要 ${knot} 公分，請問總共需要多長的緞帶？`,
+      svg, ans, "公分", [l * 2 + w * 2 + h * 4, (l + w + h) * 2 + knot, (l + w + h) * 4 + knot],
+      `數一數紅線經過幾條邊：上面下面各有 1 條長和 1 條寬，但側面一共經過「4 條高」，最後還要加上蝴蝶結 ${knot} 公分！`,
+      `緞帶長＝長×2 ＋ 寬×2 ＋ 高×4 ＋ 打結＝${l*2} ＋ ${w*2} ＋ ${h*4} ＋ ${knot} ＝ ${ans} 公分！`, star);
+  }
+  if (sc === 2) { // 3. 兩塊正方體拼合成長方體的表面積
+    const s = randInt(5, 10);
+    const ans = s * s * 10; // 12 faces - 2 overlapping faces = 10 faces
+    return buildNumQ(
+      `把 2 個邊長都是 ${s} 公分的正方體積木緊密「並排拼成一個長方體」，請問拼好後的長方體表面積是多少平方公分？`,
+      "", ans, "平方公分", [s * s * 12, s * s * 11, s * s * 6],
+      `兩個正方體原本共有 12 個面，拼在一起後中間有「2 個面」貼住看不見了，所以只剩 10 個面露在外面！`,
+      `拼合後減少 2 個重合面，剩下 10 個面：${s} × ${s} × 10 ＝ ${ans} 平方公分（或算長 ${s*2}、寬 ${s}、高 ${s} 的表面積）！`, star);
+  }
+  if (sc === 3) { // 4. 已知正方體表面積，反推「所有邊長總和」
+    const s = randInt(4, 10), surf = s * s * 6, ans = s * 12;
+    return buildNumQ(
+      `有一個正方體紙箱，它的表面積是 ${surf} 平方公分，請問這個正方體「所有邊長的總和」是多少公分？`,
+      "", ans, "公分", [s * 6, s * 8, surf / 6],
+      `先將表面積除以 6 算出「1 個正方形面的面積」，想想看「哪個數字自己乘自己」等於它，找出邊長後再乘以 12 條邊！`,
+      `1 個面＝${surf} ÷ 6 ＝ ${s*s}，因為 ${s} × ${s} ＝ ${s*s}，所以邊長是 ${s} 公分；邊長總和＝${s} × 12 ＝ ${ans} 公分！`, star);
+  }
+  // 5. 粉刷教室牆壁與天花板（扣地板與門窗）
+  const l = randInt(8, 12), w = randInt(6, 9), h = 4, doorWin = pick([14, 16, 18, 20]);
+  const ans = l * w + (l * h + w * h) * 2 - doorWin;
+  return buildNumQ(
+    `粉刷一間長 ${l} 公尺、寬 ${w} 公尺、高 ${h} 公尺的教室，要粉刷「四面牆壁與天花板」（地板不刷），還要扣除門窗面積 ${doorWin} 平方公尺，請問實際需要粉刷的面積是多少平方公尺？`,
+    "", ans, "平方公尺", [l * w + (l * h + w * h) * 2, (l * w + l * h + w * h) * 2 - doorWin, (l * h + w * h) * 2 - doorWin],
+    `先算天花板（長 × 寬）加上四面牆壁，最後別忘記扣掉門窗面積 ${doorWin} 平方公尺喔！`,
+    `天花板 ${l*w} ＋ 四面牆 ${(l*h+w*h)*2} － 門窗 ${doorWin} ＝ ${ans} 平方公尺！`, star);
+}
+
+// ================= 5TH UNIT: INTEGER FOUR OPERATIONS (南一五上第七單元) =================
+function genOpsQuestion(gymKey, star) {
+  if (gymKey === "fire") { // 7-1 連除性質、連減性質、7-2 四則順序
+    const sc = pick([0, 1, 2, 3]);
+    if (sc === 0) { // 先乘除後加減（含括號變化）
+      const a = randInt(30, 80), b = randInt(6, 15), c = randInt(4, 9);
+      const ans = a + b * c;
+      return buildNumQ(`請依照四則運算順序計算：<div class="math-expr" style="margin-top:8px;">${a} ＋ ${b} × ${c} ＝ ？</div>`, "", ans, "",
+        [(a + b) * c, a + b + c, ans + 10],
+        `沒有括號時，記得「先乘除、後加減」，一定要先算後面的 ${b} × ${c}！`,
+        `先乘除後加減：先算 ${b} × ${c}＝${b*c}，再算 ${a} ＋ ${b*c}＝${ans}！`, star);
+    }
+    if (sc === 1) { // 連除性質 a ÷ b ÷ c = a ÷ (b × c)
+      const [b, c] = pick([[4, 5], [5, 6], [4, 25], [8, 5], [6, 5], [2, 5]]);
+      const q = randInt(6, 18), a = q * b * c;
+      return buildNumQ(`利用連除性質巧算：<div class="math-expr" style="margin-top:8px;">${a} ÷ ${b} ÷ ${c} ＝ ？</div>`, "", q, "",
+        [q * c, q * b, q + 2],
+        `連除兩個數，等於除以這兩個數的「積」：把 ${b} × ${c} 先乘起來變成好除的整數！`,
+        `${a} ÷ ${b} ÷ ${c} ＝ ${a} ÷ (${b} × ${c}) ＝ ${a} ÷ ${b*c} ＝ ${q}！`, star);
+    }
+    if (sc === 2) { // 連減性質 a - b - c = a - (b + c)
+      const b1 = randInt(12, 38) * 10 + pick([3, 4, 6, 7, 8]);
+      const c1 = (randInt(10, 25) * 10) + (10 - (b1 % 10));
+      const sumBC = b1 + c1;
+      const a = sumBC + randInt(150, 450);
+      const ans = a - sumBC;
+      return buildNumQ(`利用連減性質巧算：<div class="math-expr" style="margin-top:8px;">${a} － ${b1} － ${c1} ＝ ？</div>`, "", ans, "",
+        [a - (b1 - c1), ans + 10, ans - 10],
+        `連續減去兩個數，等於減去這兩個數的「和」：先算 ${b1} ＋ ${c1} 會湊出整十喔！`,
+        `${a} － (${b1} ＋ ${c1}) ＝ ${a} － ${sumBC} ＝ ${ans}！`, star);
+    }
+    // 乘除同級由左而右 + 括號優先
+    const c = randInt(3, 7), q = randInt(8, 16), b = randInt(4, 8), a = q * b;
+    const ans = (a / b) * c;
+    return buildNumQ(`小心運算順序（同級由左而右）：<div class="math-expr" style="margin-top:8px;">${a} ÷ ${b} × ${c} ＝ ？</div>`, "", ans, "",
+      [Math.max(1, Math.round(a / (b * c))), ans + c, ans - b],
+      `乘法和除法是同等級的，沒有括號時要「由左往右」先算 ${a} ÷ ${b}，再乘以 ${c}！`,
+      `由左而右計算：${a} ÷ ${b}＝${q}，再乘以 ${c}＝${ans}！`, star);
+  }
+
+  if (gymKey === "water") { // 7-4 分配律 & 7-5 簡化計算
+    const sc = pick([0, 1, 2, 3]);
+    if (sc === 0) { // a × k + b × k = (a + b) × k (湊整百)
+      const a = randInt(23, 77), b = 100 - a, k = randInt(14, 48);
+      const ans = 100 * k;
+      return buildNumQ(`用「分配律」簡化計算：<div class="math-expr" style="margin-top:8px;">${a} × ${k} ＋ ${b} × ${k} ＝ ？</div>`, "", ans, "",
+        [ans + k, ans - 100, (a + b) + k],
+        `兩邊都有「× ${k}」！把共同的 ${k} 提出來，先算 (${a} ＋ ${b}) 會剛好湊成 100 喔！`,
+        `(${a} ＋ ${b}) × ${k} ＝ 100 × ${k} ＝ ${ans}！`, star);
+    }
+    if (sc === 1) { // 好朋友相乘 25×4 或 125×8
+      const is125 = randInt(0, 1) === 0;
+      const p1 = is125 ? 125 : 25, p2 = is125 ? 8 : 4;
+      const mid = randInt(13, 39);
+      const ans = p1 * p2 * mid;
+      return buildNumQ(`利用乘法交換律找「好朋友」簡化計算：<div class="math-expr" style="margin-top:8px;">${p1} × ${mid} × ${p2} ＝ ？</div>`, "", ans, "",
+        [ans / 10, ans + p1, (p1 + p2) * mid],
+        `先把好朋友「${p1} × ${p2}」合在一起算成 ${p1*p2}，再乘以 ${mid} 就能秒殺！`,
+        `(${p1} × ${p2}) × ${mid} ＝ ${p1*p2} × ${mid} ＝ ${ans}！`, star);
+    }
+    if (sc === 2) { // 拆數分配律：k × 99 或 k × 101
+      const is99 = randInt(0, 1) === 0, k = randInt(18, 65);
+      const m = is99 ? 99 : 101, ans = k * m;
+      return buildNumQ(`把 ${m} 拆成「100 ${is99?"－":"＋"} 1」來簡化計算：<div class="math-expr" style="margin-top:8px;">${k} × ${m} ＝ ？</div>`, "", ans, "",
+        [is99 ? k * 100 + k : k * 100 - k, k * 100 - 1, ans + 10],
+        `把 ${m} 想成 (100 ${is99?"－":"＋"} 1)，再用分配律算 ${k} × 100 ${is99?"－":"＋"} ${k} × 1！`,
+        `${k} × (100 ${is99?"－":"＋"} 1) ＝ ${k*100} ${is99?"－":"＋"} ${k} ＝ ${ans}！`, star);
+    }
+    // 減法分配律：a × k - b × k = 100 × k
+    const b = randInt(18, 56), a = b + 100, k = randInt(12, 35);
+    const ans = 100 * k;
+    return buildNumQ(`用「分配律」簡化計算：<div class="math-expr" style="margin-top:8px;">${a} × ${k} － ${b} × ${k} ＝ ？</div>`, "", ans, "",
+      [ans + k, (a + b) * k, ans - 100],
+      `兩邊都有「× ${k}」！把 ${k} 提出來，先算 (${a} － ${b}) 會剛好是 100 喔！`,
+      `(${a} － ${b}) × ${k} ＝ 100 × ${k} ＝ ${ans}！`, star);
+  }
+
+  // GRASS GYM (指令方塊塔 / 運算核心): 5 workbook-level scenarios (7-2 併式 & 7-3 平均問題)
+  const sc = pick([0, 1, 2, 3, 4]);
+  if (sc === 0) { // 1. 已知 4 科平均，反推第 4 科成績（南一 7-3 必考！）
+    const avg = randInt(86, 94);
+    const s1 = avg + randInt(-6, 5), s2 = avg + randInt(-5, 6), s3 = avg + randInt(-4, 5);
+    const s4 = avg * 4 - (s1 + s2 + s3);
+    if (s4 < 70 || s4 > 100) return genOpsQuestion(gymKey, star);
+    return buildNumQ(
+      `小智期中考國語 ${s1} 分、英語 ${s2} 分、自然 ${s3} 分，如果他希望加上數學後的「4 科平均」剛好達到 ${avg} 分，請問他的數學必須考幾分？`,
+      "", s4, "分", [avg, s4 + 4, Math.max(60, s4 - 4)],
+      `先算出 4 科的「總分」（${avg} × 4），再減掉前面已經知道的 3 科分數總和喔！`,
+      `4 科總分＝${avg} × 4 ＝ ${avg*4} 分；數學＝${avg*4} － (${s1} ＋ ${s2} ＋ ${s3}) ＝ ${s4} 分！`, star);
+  }
+  if (sc === 1) { // 2. 兩組不同人數合併求全班總平均（防直接把兩個平均相加÷2）
+    const n1 = pick([12, 15]), n2 = pick([18, 15]);
+    if (n1 === n2) return genOpsQuestion(gymKey, star);
+    const avg1 = randInt(80, 90), avg2 = avg1 + pick([5, 10]);
+    const tot = n1 * avg1 + n2 * avg2;
+    if (tot % (n1 + n2) !== 0) return genOpsQuestion(gymKey, star);
+    const ans = tot / (n1 + n2);
+    const wrongAvg = Math.round((avg1 + avg2) / 2);
+    return buildNumQ(
+      `五年甲班男生有 ${n1} 人，數學測驗平均 ${avg1} 分；女生有 ${n2} 人，平均 ${avg2} 分。請問「全班」這次測驗的平均分數是幾分？`,
+      "", ans, "分", [wrongAvg, ans + 2, ans - 2],
+      `小心陷阱！男女生人數不一樣，不能直接 (${avg1}＋${avg2})÷2；要先把「男生總分＋女生總分」再除以全班總人數！`,
+      `全班總分＝${n1}×${avg1} ＋ ${n2}×${avg2} ＝ ${tot} 分，再除以 (${n1}＋${n2}) ＝ ${ans} 分！`, star);
+  }
+  if (sc === 2) { // 3. 連除分裝箱數應用題（南一 7-1）
+    const perBox = pick([6, 8, 12]), perCarton = pick([4, 5, 6]);
+    const cartons = randInt(5, 12), total = perBox * perCarton * cartons;
+    return buildNumQ(
+      `蛋捲工廠今天生產了 ${total} 根手工蛋捲，每 ${perBox} 根裝成 1 盒，每 ${perCarton} 盒裝成 1 大箱，請問今天一共可以裝滿幾大箱？`,
+      "", cartons, "箱", [cartons * perCarton, cartons + 2, Math.max(1, cartons - 2)],
+      `先除以 ${perBox} 算出幾盒，再除以 ${perCarton} 算出幾箱；也可以用連除性質一次除以 (${perBox} × ${perCarton})！`,
+      `${total} ÷ ${perBox} ÷ ${perCarton} ＝ ${total} ÷ ${perBox*perCarton} ＝ ${cartons} 箱！`, star);
+  }
+  if (sc === 3) { // 4. 多步驟併式（分配律生活題：買 N 份套餐共花多少或找零）
+    const pA = randInt(55, 85), pB = 100 - pA + pick([0, 20, 50]);
+    const cnt = randInt(6, 12), totalCost = (pA + pB) * cnt;
+    const pay = Math.ceil((totalCost + 100) / 500) * 500;
+    const ans = pay - totalCost;
+    return buildNumQ(
+      `園遊會一份雞塊賣 ${pA} 元、一杯紅茶賣 ${pB} 元。班長買了 ${cnt} 份雞塊和 ${cnt} 杯紅茶，付給老闆 ${pay} 元，請問應該找回幾元？`,
+      "", ans, "元", [totalCost, pay - pA * cnt - pB, ans + 50],
+      `先用分配律把 1 組「雞塊＋紅茶」的價錢加起來，乘以 ${cnt} 組算出總花費，最後再用 ${pay} 元去減！`,
+      `總花費＝(${pA} ＋ ${pB}) × ${cnt} ＝ ${totalCost} 元；找回 ${pay} － ${totalCost} ＝ ${ans} 元！`, star);
+  }
+  // 5. 兩步驟購物單價差（併式計算）
+  const k = pick([4, 5, 6, 8]);
+  const unitA = randInt(45, 75), unitB = unitA - randInt(12, 25);
+  const boxA = unitA * k, boxB = unitB * k;
+  const ans = unitA - unitB;
+  return buildNumQ(
+    `水果行裡，${k} 顆水蜜桃裝成一盒賣 ${boxA} 元，${k} 顆蘋果裝成一盒賣 ${boxB} 元，請問「1 顆水蜜桃」比「1 顆蘋果」貴幾元？`,
+    "", ans, "元", [boxA - boxB, unitA + unitB, ans + 5],
+    `可以先算出「兩盒相差幾元」，再除以 ${k} 顆；或各自除以 ${k} 算出單價再相減！`,
+    `(${boxA} － ${boxB}) ÷ ${k} ＝ ${boxA - boxB} ÷ ${k} ＝ ${ans} 元！`, star);
 }
 function buildNumQ(text, svg, ans, unit, distList, nudge, hint, star) {
   const seen = new Set([ans]), opts = [{ html: `${ans} ${unit}`, correct: true }];
@@ -1837,6 +2269,79 @@ function genDetectiveSet(islandId) {
 }
 
 function genDetectiveBySlot(islandId, slot) {
+  if (islandId === "ops") {
+    if (slot === 0) { // Bug: forgot multiply before add
+      const a = randInt(15, 35), b = randInt(5, 12), c = randInt(3, 6);
+      return {
+        prompt: `檢查整數四則計算：${a} ＋ ${b} × ${c}`,
+        steps: [
+          `從左邊開始先算加法：${a} ＋ ${b} ＝ ${a+b}`,
+          `再乘以 ${c}：${a+b} × ${c} ＝ ${(a+b)*c}`,
+          `答：計算結果是 ${(a+b)*c}`
+        ],
+        bugIndex: 0,
+        reasons: [`忘記「先乘除、後加減」！應該要先算 ${b} × ${c}`, `${a} ＋ ${b} 加錯了`, "應該要改成除法"],
+        correctReason: 0,
+        explain: `沒有括號時要「先乘除、後加減」，先算 ${b}×${c}＝${b*c}，再加 ${a} 得 ${a + b*c}！`
+      };
+    }
+    if (slot === 1) { // Bug: continuous division added parens without changing ÷ to ×
+      const a = 240, b = 6, c = 2;
+      return {
+        prompt: `檢查連除簡化計算：${a} ÷ ${b} ÷ ${c}`,
+        steps: [
+          `先把後面兩個數加括號：${a} ÷ (${b} ÷ ${c})`,
+          `算括號裡面：${b} ÷ ${c} ＝ ${b/c}`,
+          `相除得答案：${a} ÷ ${b/c} ＝ ${a / (b/c)}`
+        ],
+        bugIndex: 0,
+        reasons: [`連除加括號時，裡面的除號要變成「乘號」：${a} ÷ (${b} × ${c})`, `${b} ÷ ${c} 算錯了`, `應該先算 ${a} ÷ ${c}`],
+        correctReason: 0,
+        explain: `連除性質是 a ÷ b ÷ c ＝ a ÷ (b × c)！正確應為 ${a} ÷ 12 ＝ 20。`
+      };
+    }
+    if (slot === 2) { // Bug: distributive law forgot to multiply second term
+      const a = 25, b = randInt(6, 12), k = 4;
+      return {
+        prompt: `檢查分配律展開計算：(${a} ＋ ${b}) × ${k}`,
+        steps: [
+          `把括號拆開計算：${a} × ${k} ＋ ${b}`,
+          `先算乘法：${a*k} ＋ ${b}`,
+          `相加得答案：${a*k + b}`
+        ],
+        bugIndex: 0,
+        reasons: [`分配律展開時，後面的 ${b} 漏掉了「× ${k}」`, `${a} × ${k} 乘錯了`, "括號裡應該改成減法"],
+        correctReason: 0,
+        explain: `分配律兩項都要乘以 ${k}：${a}×${k} ＋ ${b}×${k} ＝ ${a*k} ＋ ${b*k} ＝ ${(a+b)*k}！`
+      };
+    }
+    if (slot === 3) { // Bug: same precedence ÷ and × did right-to-left
+      const b = pick([4, 6, 8]), q = randInt(10, 20), a = b * q, c = 2;
+      return {
+        prompt: `檢查乘除混合計算：${a} ÷ ${b} × ${c}`,
+        steps: [
+          `先算後面的乘法：${b} × ${c} ＝ ${b*c}`,
+          `再用前面的數除以它：${a} ÷ ${b*c} ＝ ${a / (b*c)}`,
+          `答：結果是 ${a / (b*c)}`
+        ],
+        bugIndex: 0,
+        reasons: [`乘除同級沒有括號時，必須「由左往右」先算 ${a} ÷ ${b}`, `${b} × ${c} 算錯了`, "應該先把三個數全乘起來"],
+        correctReason: 0,
+        explain: `乘除同級要由左往右算：先算 ${a} ÷ ${b} ＝ ${q}，再乘以 ${c} ＝ ${q*c}！`
+      };
+    }
+    // slot === 4: CLEAN
+    const a = 46, b = 54, k = randInt(15, 29);
+    return {
+      prompt: `檢查這題分配律簡算有沒有錯：${a} × ${k} ＋ ${b} × ${k}`,
+      steps: [
+        `提出共同的乘數 ${k}：(${a} ＋ ${b}) × ${k}`,
+        `先算括號裡面湊整百：100 × ${k}`,
+        `相乘得答案：${100 * k}`
+      ],
+      bugIndex: -1, explain: "分配律提出公因數湊整百，每一步都完全正確，檢驗合格！"
+    };
+  }
   if (islandId === "fraction") {
     if (slot === 0) { // Bug: forgot to subtract whole number when borrowing
       const w1 = randInt(4, 7), w2 = randInt(1, 3);
@@ -2107,7 +2612,7 @@ function renderHome() {
   document.getElementById("st-acc").textContent = s.overallAcc;
 
   const lv = 1 + Math.floor(s.badgeCount / 2);
-  const pct = Math.min(100, Math.max(8, Math.round((s.badgeCount / 40) * 100)));
+  const pct = Math.min(100, Math.max(8, Math.round((s.badgeCount / 50) * 100)));
   document.getElementById("mc-xp-txt").textContent = `Lv.${lv}（已收集 ${s.badgeCount} 枚）`;
   document.getElementById("mc-xp-fill").style.width = pct + "%";
 
@@ -2125,7 +2630,7 @@ function renderHome() {
       ? `<span class="b-dot ${(state.detective[isl.id]||0)>0?'mc-emerald':''}" title="紅石拆彈綠寶石">${(state.detective[isl.id]||0)>0?'💚':'🧨'}</span>`
       : `<span class="b-dot ${(state.detective[isl.id]||0)>0?'det':''}" title="偵探徽章">🔍</span>`);
 
-    return `<div class="island-card ${locked?'locked':''}" onclick="${locked ? 'alert(\'這區還沒教到喔！請家長到右上角「家長專區」解鎖。\')' : `openIsland('${isl.id}')`}">
+    return `<div class="island-card ${locked?'locked':''}" onclick="${locked ? 'alert(\'這區還沒教到喔！等老師教到後再請家長幫忙解鎖吧。\')' : `openIsland('${isl.id}')`}">
       ${locked ? '<span class="lock-tag">🔒 待解鎖</span>' : ''}
       <div>
         <div class="art-banner">${artImgHTML(currentTheme, isl.id, islandName(isl))}</div>
@@ -2253,7 +2758,7 @@ function startGym(islandId, gymKey, star) {
   showView("battle"); renderQuestion();
 }
 function generateOne(islandId, gymKey, star, isRetry) {
-  const q = islandId === "fraction" ? genFractionQuestion(gymKey, star) : islandId === "geometry" ? genGeometryQuestion(gymKey, star) : islandId === "time" ? genTimeQuestion(gymKey, star) : genCubeQuestion(gymKey, star);
+  const q = islandId === "ops" ? genOpsQuestion(gymKey, star) : islandId === "fraction" ? genFractionQuestion(gymKey, star) : islandId === "geometry" ? genGeometryQuestion(gymKey, star) : islandId === "time" ? genTimeQuestion(gymKey, star) : genCubeQuestion(gymKey, star);
   q.isRetry = isRetry; return q;
 }
 function startDetective(islandId) {
@@ -2555,7 +3060,24 @@ function renderDex() {
   document.getElementById("dex-wall-sub").textContent = isMc ? "每個礦區依難度分為 鐵錠(★) → 黃金錠(★★) → 鑽石(★★★)，加上每區的「紅石拆彈綠寶石」。" : "每個道館依難度分為 銅(★) → 銀(★★) → 金(★★★)，加上每座島的「金眼偵探徽章」。";
   document.getElementById("dex-grid-title").textContent = isMc ? "📖 方塊生物圖鑑（摸摸夥伴會開心互動喔！）" : "📖 精靈圖鑑（摸摸精靈會開心互動喔！）";
   document.getElementById("badge-wall").innerHTML = ISLANDS.map(isl => `<div style="margin-bottom:12px;"><div style="font-weight:800;margin-bottom:6px;">${isMc ? "⛏️" : isl.icon} ${islandName(isl)}</div><div style="display:flex;gap:6px;flex-wrap:wrap;">${isl.gyms.map(g => `<span class="pill-btn" style="cursor:default;">${gymName(g)}：${tierLabel(state.badges[`${isl.id}_${g.key}`] || 0)}</span>`).join("")}<span class="pill-btn" style="cursor:default;">${isMc ? "🧨 拆彈" : "🕵️ 偵探"}：${(state.detective[isl.id]||0)>0?(isMc?"💚 綠寶石":"🏅 已獲得"):"未獲得"}</span></div></div>`).join("");
-  document.getElementById("dex-grid").innerHTML = ["fire","water","grass","detective","leg_fraction","leg_geometry","leg_time","leg_cube"].map(k => {
+  const ownedTCount = TREASURES.filter(t => (state.treasures && state.treasures[t.id] > 0)).length;
+  document.getElementById("dex-treasure-title").textContent = isMc ? `🎁 神秘寶物收藏箱（已收集 ${ownedTCount} / ${TREASURES.length} 種）` : `🥚 幸運彩蛋寶物櫃（已收集 ${ownedTCount} / ${TREASURES.length} 種）`;
+  document.getElementById("treasure-grid").innerHTML = TREASURES.map(t => {
+    const cnt = (state.treasures && state.treasures[t.id]) || 0;
+    const owned = cnt > 0;
+    const icon = isMc ? t.iconMc : t.iconPoke;
+    const name = isMc ? t.nameMc : t.namePoke;
+    const rarCls = t.rarity === "legend" ? "rarity-legend" : t.rarity === "rare" ? "rarity-rare" : "rarity-common";
+    const rarTxt = t.rarity === "legend" ? "🌟 傳說" : t.rarity === "rare" ? "✨ 稀有" : "普通";
+    return `<div class="treasure-card ${owned?'':'unowned'}" ${owned ? `style="cursor:pointer;" onclick="celebrateTreasure(this, '${icon}')"` : ''}>
+      ${owned ? `<span class="treasure-count">×${cnt}</span>` : ''}
+      <div class="treasure-icon">${owned ? icon : '❓'}</div>
+      <div style="font-weight:800;font-size:0.86rem;">${owned ? name : '尚未發現'}</div>
+      <span class="rarity-tag ${rarCls}">${rarTxt}</span>
+    </div>`;
+  }).join("");
+
+  document.getElementById("dex-grid").innerHTML = ["fire","water","grass","detective","leg_ops","leg_fraction","leg_geometry","leg_time","leg_cube"].map(k => {
     const c = getCreature(k), owned = ["fire","water","grass"].includes(k) || (k === "detective" && Object.values(state.detective).some(v => v > 0)) || !!state.legendaries[k];
     return `<div class="dex-card ${owned?'':'unowned'}">
       <div class="dex-pet-wrap" ${owned ? `onclick="petCreature(this, '${k}')"` : ''}>${c.svg}</div>
@@ -2580,6 +3102,11 @@ function petCreature(el, k) {
   spawnParticles(["❤️","✨","🌟"], 8, rect.left + rect.width / 2, rect.top + rect.height / 2);
   setTimeout(() => bub.remove(), 1200);
 }
+function celebrateTreasure(el, icon) {
+  sfxChest();
+  const rect = el.getBoundingClientRect();
+  spawnParticles([icon, "✨", "🌟"], 10, rect.left + rect.width / 2, rect.top + rect.height / 2);
+}
 function replayDex(k) { const c = getCreature(k); runCelebration({ passed: true, islandName: "圖鑑動畫重播", badgeLabel: c.name, creatureKey: k, unlockedLeg: k.startsWith("leg_"), acc: 100, maxCombo: 5 }); }
 function closeModal(id) { document.getElementById(id).classList.remove("show"); }
 function openLoginModal() {
@@ -2594,6 +3121,58 @@ async function submitLogin() {
   await syncDownload(currentPlayerId);
   btn.disabled = false; btn.textContent = "開始冒險並同步雲端"; closeModal("modal-login"); renderHome();
 }
+let brandTapCount = 0;
+let brandTapTimer = null;
+function handleBrandTap() {
+  brandTapCount++;
+  clearTimeout(brandTapTimer);
+  if (brandTapCount >= 5) {
+    brandTapCount = 0;
+    openParentLockModal();
+    return;
+  }
+  brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 2200);
+  if (currentView !== "home") showView("home");
+}
+
+function openParentLockModal() {
+  const inp = document.getElementById("parent-pin-input");
+  inp.value = "";
+  document.getElementById("parent-pin-msg").textContent = "";
+  document.getElementById("modal-parent-lock").classList.add("show");
+  setTimeout(() => inp.focus(), 60);
+}
+
+function verifyParentPin() {
+  const entered = document.getElementById("parent-pin-input").value.trim();
+  const expected = String(state.parentPin || "6666");
+  if (entered === expected) {
+    closeModal("modal-parent-lock");
+    openParentModal();
+  } else {
+    sfxWrong();
+    document.getElementById("parent-pin-msg").textContent = "❌ 密碼不正確，請再試一次。";
+    const inp = document.getElementById("parent-pin-input");
+    inp.value = "";
+    inp.focus();
+  }
+}
+
+function updateParentPin() {
+  const newPin = document.getElementById("cfg-new-pin").value.trim();
+  const st = document.getElementById("pin-status");
+  if (!/^[0-9]{4,8}$/.test(newPin)) {
+    st.style.color = "var(--danger)";
+    st.textContent = "❌ 請輸入 4～8 位純數字作為新密碼。";
+    return;
+  }
+  state.parentPin = newPin;
+  document.getElementById("cfg-new-pin").value = "";
+  syncUpload();
+  st.style.color = "var(--grass)";
+  st.textContent = "✅ 家長密碼已更新並同步至雲端！";
+}
+
 function openParentModal() {
   const cubeName = currentTheme === "mc" ? "雪原冰刺" : "方塊雪山";
   const maxH = state.maxHearts || 5;
@@ -2604,7 +3183,7 @@ function openParentModal() {
   document.getElementById("cfg-hearts").disabled = !state.strictMode;
   document.getElementById("cfg-cooldown").disabled = !state.strictMode;
   document.getElementById("btn-toggle-cube").textContent = state.unlockedCube ? `🔒 重新封印「${cubeName}」` : `🔓 解鎖「${cubeName}」`;
-  document.getElementById("cfg-url").value = cloudUrl; document.getElementById("cfg-token").value = cloudToken; document.getElementById("cfg-status").textContent = "";
+  document.getElementById("cfg-url").value = cloudUrl; document.getElementById("cfg-token").value = cloudToken; document.getElementById("cfg-status").textContent = ""; document.getElementById("pin-status").textContent = ""; document.getElementById("cfg-new-pin").value = "";
   document.getElementById("parent-stats-table").innerHTML = `<tr><th>單元</th><th>累計練習</th><th>正確率</th></tr>` + ISLANDS.map(isl => { const s = state.stats[isl.id] || { right:0, total:0 }; return `<tr><td>${isl.icon} ${islandName(isl)}</td><td>${s.total} 題</td><td>${s.total ? Math.round(s.right / s.total * 100) + "%" : "—"}</td></tr>`; }).join("");
   document.getElementById("modal-parent").classList.add("show");
 }
@@ -2630,7 +3209,7 @@ async function saveCloudConfig() {
 function exportBackup() { prompt("請複製以下備份代碼保存：", btoa(unescape(encodeURIComponent(JSON.stringify(state))))); }
 function importBackup() {
   const code = prompt("請貼上之前匯出的備份代碼："); if (!code) return;
-  try { state = Object.assign(defaultState(), JSON.parse(decodeURIComponent(escape(atob(code.trim()))))); syncUpload(); renderHome(); alert("✅ 存檔已成功還原！"); } catch(e) { alert("❌ 代碼格式不正確。"); }
+  try { state = normalizeState(JSON.parse(decodeURIComponent(escape(atob(code.trim()))))); syncUpload(); renderHome(); alert("✅ 存檔已成功還原！"); } catch(e) { alert("❌ 代碼格式不正確。"); }
 }
 
 // ================= BOOT =================
