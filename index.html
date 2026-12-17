@@ -799,6 +799,134 @@
     border-radius: 999px; margin-left: 4px; vertical-align: middle;
   }
 
+
+  /* ================= GACHA MACHINE & SECRET EASTER EGGS ================= */
+  .rarity-mythic {
+    background: linear-gradient(135deg, #6c3ce9 0%, #c74bde 50%, #f59f00 100%);
+    color: #fff; border: 1px solid #ffd43b;
+  }
+  .treasure-card.has-secret {
+    box-shadow: 0 0 0 2px rgba(217, 155, 38, 0.35), 0 4px 14px rgba(217, 155, 38, 0.18);
+    animation: secretPulse 2.4s ease-in-out infinite;
+  }
+  @keyframes secretPulse {
+    0%, 100% { box-shadow: 0 0 0 2px rgba(217, 155, 38, 0.25), 0 4px 12px rgba(217, 155, 38, 0.14); }
+    50% { box-shadow: 0 0 0 3px rgba(255, 200, 40, 0.65), 0 4px 18px rgba(217, 155, 38, 0.32); }
+  }
+  .secret-spark {
+    position: absolute; top: 6px; left: 8px; font-size: 0.78rem;
+    animation: sparkTwinkle 1.4s ease-in-out infinite;
+  }
+  @keyframes sparkTwinkle {
+    0%, 100% { opacity: 0.45; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.25); }
+  }
+  .treasure-card.gacha-ready {
+    border-color: #d99b26 !important;
+    background: linear-gradient(180deg, #fffdf2 0%, #fff6d6 100%);
+  }
+  .gacha-trigger-btn {
+    margin-top: 7px; width: 100%; padding: 5px 6px;
+    border-radius: 999px; font-size: 0.74rem; font-weight: 900;
+    background: linear-gradient(135deg, #f59f00 0%, #e8590c 100%);
+    color: #fff; box-shadow: 0 3px 8px rgba(232, 89, 12, 0.28);
+  }
+  .gacha-trigger-btn:hover { filter: brightness(1.08); }
+  body.theme-mc .gacha-trigger-btn { border-radius: 3px; border: 2px solid #5c2400; }
+
+  .egg-wobble-1 { animation: eggWob1 0.35s ease; }
+  .egg-wobble-2 { animation: eggWob2 0.42s ease; }
+  @keyframes eggWob1 {
+    0%,100%{transform:rotate(0)} 30%{transform:rotate(-10deg)} 70%{transform:rotate(10deg)}
+  }
+  @keyframes eggWob2 {
+    0%,100%{transform:rotate(0) scale(1)} 25%{transform:rotate(-18deg) scale(1.12)} 50%{transform:rotate(18deg) scale(1.12)} 75%{transform:rotate(-12deg) scale(1.08)}
+  }
+
+  /* Totem of Undying / Rainbow Feather Fullscreen Pop */
+  .totem-overlay {
+    position: fixed; inset: 0; z-index: 240; pointer-events: none;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle, rgba(255, 240, 150, 0.48) 0%, rgba(46, 204, 113, 0.22) 55%, rgba(0,0,0,0) 100%);
+    animation: ultFade 1.8s ease forwards;
+  }
+  .totem-pop-icon {
+    font-size: 6.2rem;
+    filter: drop-shadow(0 0 28px rgba(255, 215, 0, 0.95));
+    animation: totemSpinZoom 1.65s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+  }
+  @keyframes totemSpinZoom {
+    0% { transform: scale(0.2) rotate(-180deg); opacity: 0; }
+    35% { transform: scale(1.35) rotate(15deg); opacity: 1; }
+    70% { transform: scale(1.15) rotate(-8deg); opacity: 1; }
+    100% { transform: scale(1.8) rotate(20deg); opacity: 0; }
+  }
+
+  /* Flying Dragon / Star Sprite across screen */
+  .dragon-flyer {
+    position: fixed; top: 26%; left: -180px; z-index: 245; pointer-events: none;
+    display: flex; align-items: center; gap: 8px;
+    animation: flyAcross 3.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+  @keyframes flyAcross {
+    0% { left: -180px; top: 34%; transform: scale(0.85) rotate(-6deg); }
+    30% { top: 20%; transform: scale(1.15) rotate(6deg); }
+    65% { top: 30%; transform: scale(1.1) rotate(-4deg); }
+    100% { left: 112vw; top: 16%; transform: scale(0.95) rotate(4deg); }
+  }
+  .egg-toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    z-index: 246; background: rgba(35, 39, 42, 0.94); color: #fff;
+    padding: 10px 20px; border-radius: 999px; font-weight: 800; font-size: 0.95rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28); pointer-events: none;
+    animation: toastFade 2.6s ease forwards;
+  }
+  body.theme-mc .egg-toast { border-radius: 4px; border: 2.5px solid #ffd43b; }
+  @keyframes toastFade {
+    0% { opacity: 0; transform: translate(-50%, 16px); }
+    12% { opacity: 1; transform: translate(-50%, 0); }
+    82% { opacity: 1; transform: translate(-50%, 0); }
+    100% { opacity: 0; transform: translate(-50%, -10px); }
+  }
+
+  /* Gacha Machine Modal */
+  .gacha-stage {
+    padding: 16px 12px; margin: 10px 0 14px; border-radius: 16px;
+    background: linear-gradient(180deg, #fff9e6 0%, #f4efe0 100%);
+    border: 2px solid #e6c97a; text-align: center; position: relative;
+  }
+  body.theme-mc .gacha-stage {
+    border-radius: 4px; border: 3px solid #4a4a4a;
+    background: linear-gradient(180deg, #e7f0f7 0%, #d9e2e8 100%);
+  }
+  .gacha-machine-box {
+    width: 132px; height: 132px; margin: 0 auto; display: flex;
+    align-items: center; justify-content: center;
+  }
+  .gacha-machine-box.shaking {
+    animation: gachaShake 0.16s ease-in-out infinite;
+  }
+  @keyframes gachaShake {
+    0%,100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(-5px, -3px) rotate(-5deg); }
+    75% { transform: translate(5px, 2px) rotate(5deg); }
+  }
+  .gacha-capsule {
+    font-size: 3.4rem; margin: 10px auto; display: inline-block;
+    animation: capsuleBounce 0.65s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  }
+  @keyframes capsuleBounce {
+    0% { transform: translateY(-40px) scale(0.3); opacity: 0; }
+    60% { transform: translateY(8px) scale(1.18); opacity: 1; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+  }
+  .gacha-prize-card {
+    background: #fff; border: 2.5px solid #d99b26; border-radius: 14px;
+    padding: 12px; margin: 8px auto; max-width: 300px;
+    box-shadow: 0 6px 18px rgba(217, 155, 38, 0.22);
+  }
+  body.theme-mc .gacha-prize-card { border-radius: 4px; border: 3px solid #4a4a4a; }
+
 </style>
 </head>
 <body>
@@ -898,7 +1026,7 @@
     </div>
     <div class="card" style="margin-bottom:16px;">
       <h2 style="margin:0 0 6px;" id="dex-treasure-title">🎁 神秘寶物收藏櫃</h2>
-      <p style="margin:0 0 12px;color:var(--muted);font-size:0.9rem;" id="dex-treasure-sub">答題中途點開路過的寶箱／幸運彩蛋即可收集稀有寶物，還能免費幫夥伴補回 1 顆愛心！</p>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:0.9rem;" id="dex-treasure-sub">同一種寶物集滿 <strong>3 個</strong>就能啟動「🎰 神秘扭蛋機」抽限定神話寶物！聽說某些閃著微光的寶物身上藏著秘密機關，試著點點看（或連點幾下）會發生什麼事？</p>
       <div class="treasure-grid" id="treasure-grid"></div>
     </div>
     <div class="card">
@@ -955,6 +1083,7 @@
         <button class="pill-btn primary" id="btn-toggle-cube" onclick="toggleCubeIsland()">解鎖第四單元</button>
         <button class="pill-btn" onclick="previewCelebration()">🎉 預覽破關動畫</button>
         <button class="pill-btn" onclick="closeModal('modal-parent');triggerUltimateFX('fire');">⚡ 預覽連擊大絕招</button>
+        <button class="pill-btn" onclick="closeModal('modal-parent');openGachaModal(null, true);">🎰 預覽神秘扭蛋機</button>
       </div>
       <div class="strict-grid">
         <div>
@@ -1030,6 +1159,17 @@
 
 <!-- FX PARTICLE LAYER -->
 <div id="fx-layer"></div>
+
+<!-- GACHA MACHINE MODAL -->
+<div class="modal-backdrop" id="modal-gacha">
+  <div class="modal" style="text-align:center;max-width:440px;">
+    <button class="modal-close" id="btn-gacha-close" onclick="closeModal('modal-gacha')">✕</button>
+    <h2 id="gacha-title" style="margin-bottom:4px;">🎰 神秘扭蛋機</h2>
+    <p id="gacha-sub" style="margin:0 0 8px;font-size:0.88rem;color:var(--muted);"></p>
+    <div class="gacha-stage" id="gacha-stage"></div>
+    <div id="gacha-actions"></div>
+  </div>
+</div>
 
 <!-- CELEBRATION MODAL -->
 <div class="modal-backdrop" id="modal-cel">
@@ -1263,23 +1403,32 @@ const TREASURES = [
   { id: "t1", iconMc: "🍎", nameMc: "附魔金蘋果", iconPoke: "🍬", namePoke: "神奇糖果", rarity: "common", weight: 18 },
   { id: "t2", iconMc: "🧭", nameMc: "遺跡探險羅盤", iconPoke: "🍓", namePoke: "金色樹果", rarity: "common", weight: 18 },
   { id: "t3", iconMc: "🧪", nameMc: "迅捷藥水", iconPoke: "🧪", namePoke: "全滿回復藥", rarity: "common", weight: 16 },
-  { id: "t4", iconMc: "🔔", nameMc: "村莊金鐘", iconPoke: "🔔", namePoke: "安撫之鈴", rarity: "common", weight: 14 },
+  { id: "t4", iconMc: "🔔", nameMc: "村莊金鐘", iconPoke: "🔔", namePoke: "安撫之鈴", rarity: "common", weight: 14, secret: "bell" },
   { id: "t5", iconMc: "🔱", nameMc: "深海三叉戟", iconPoke: "💎", namePoke: "進化之石", rarity: "rare", weight: 10 },
   { id: "t6", iconMc: "🐚", nameMc: "海洋之心", iconPoke: "🔮", namePoke: "超進化鑰石", rarity: "rare", weight: 9 },
-  { id: "t7", iconMc: "🗿", nameMc: "不死圖騰", iconPoke: "🪶", namePoke: "虹色之羽", rarity: "rare", weight: 7 },
+  { id: "t7", iconMc: "🗿", nameMc: "不死圖騰", iconPoke: "🪶", namePoke: "虹色之羽", rarity: "rare", weight: 7, secret: "totem" },
   { id: "t8", iconMc: "🪽", nameMc: "終界鞘翅", iconPoke: "🌟", namePoke: "許願星碎片", rarity: "legend", weight: 4 },
   { id: "t9", iconMc: "⭐", nameMc: "下界之星", iconPoke: "🔴", namePoke: "傳說大師球", rarity: "legend", weight: 2.5 },
-  { id: "t10", iconMc: "🥚", nameMc: "終界龍蛋", iconPoke: "👑", namePoke: "冠軍王者皇冠", rarity: "legend", weight: 1.5 }
+  { id: "t10", iconMc: "🥚", nameMc: "終界龍蛋", iconPoke: "👑", namePoke: "冠軍王者皇冠", rarity: "legend", weight: 1.5, secret: "egg" },
+  // 3 Gacha-Exclusive Mythic Treasures!
+  { id: "m1", iconMc: "🟪", nameMc: "指令方塊", iconPoke: "🌠", namePoke: "夢幻之星", rarity: "mythic", gachaOnly: true, secret: "mythic" },
+  { id: "m2", iconMc: "👑", nameMc: "基岩皇冠", iconPoke: "⌛", namePoke: "時空懷錶", rarity: "mythic", gachaOnly: true, secret: "mythic" },
+  { id: "m3", iconMc: "⚡", nameMc: "雷霆三叉戟", iconPoke: "🌈", namePoke: "彩虹大師球", rarity: "mythic", gachaOnly: true, secret: "mythic" }
 ];
 
+function isTreasureUnlocked(id) {
+  return !!((state.treasuresUnlocked && state.treasuresUnlocked[id]) || (state.treasures && state.treasures[id] > 0));
+}
+
 function drawTreasure() {
-  const totalW = TREASURES.reduce((s, t) => s + t.weight, 0);
+  const pool = TREASURES.filter(t => !t.gachaOnly);
+  const totalW = pool.reduce((s, t) => s + t.weight, 0);
   let r = Math.random() * totalW;
-  for (const t of TREASURES) {
+  for (const t of pool) {
     r -= t.weight;
     if (r <= 0) return t;
   }
-  return TREASURES[0];
+  return pool[0];
 }
 
 function openLuckyChest(btn) {
@@ -1288,8 +1437,10 @@ function openLuckyChest(btn) {
   const isMc = currentTheme === "mc";
   const item = drawTreasure();
   if (!state.treasures) state.treasures = {};
-  const isNew = !(state.treasures[item.id] > 0);
+  if (!state.treasuresUnlocked) state.treasuresUnlocked = {};
+  const isNew = !isTreasureUnlocked(item.id);
   state.treasures[item.id] = (state.treasures[item.id] || 0) + 1;
+  state.treasuresUnlocked[item.id] = true;
 
   // Bonus practical effect: heal +1 heart if not full!
   let healMsg = "";
@@ -1298,6 +1449,7 @@ function openLuckyChest(btn) {
     updateHeartsUI(false);
     healMsg = " ＋ ❤️ 免費回復 1 顆愛心！";
   }
+  const gachaTip = state.treasures[item.id] >= 3 ? " 🎰 已滿 3 個，可以去圖鑑轉扭蛋囉！" : "";
   syncUpload();
 
   const icon = isMc ? item.iconMc : item.iconPoke;
@@ -1307,10 +1459,281 @@ function openLuckyChest(btn) {
   const slot = document.getElementById("lucky-chest-slot");
   slot.innerHTML = `<div style="padding:10px 16px;border-radius:12px;background:#fff8db;border:2px solid #d99b26;color:#7a5409;font-weight:900;font-size:0.94rem;">
     🎉 抽中【${rarTxt}】${icon} ${name}！${isNew ? '<span class="new-pill">NEW!</span>' : `（已收集 ${state.treasures[item.id]} 個）`}<br>
-    <span style="font-size:0.84rem;font-weight:700;">已收入「${isMc ? '礦物圖鑑' : '徽章圖鑑'} → 神秘寶物櫃」${healMsg}</span>
+    <span style="font-size:0.84rem;font-weight:700;">已收入「${isMc ? '礦物圖鑑' : '徽章圖鑑'} → 神秘寶物櫃」${healMsg}${gachaTip}</span>
   </div>`;
   const pEl = document.getElementById("fighter-player");
   if (pEl) { pEl.classList.remove("hop"); void pEl.offsetWidth; pEl.classList.add("hop"); }
+}
+
+// ================= GACHA MACHINE & SECRET EGG SFX + ENGINE =================
+function sfxBell() {
+  [880, 1318, 1760].forEach((f, i) => playTone(f, 0.55, "sine", i * 0.08, 0.12));
+  [880, 1318].forEach((f, i) => playTone(f, 0.6, "triangle", 0.35 + i * 0.08, 0.09));
+}
+function sfxTotem() {
+  [523, 659, 784, 1046, 1318, 1568].forEach((f, i) => playTone(f, 0.25, "triangle", i * 0.055, 0.13));
+  playNoise(0.25, 0.15, 0.10, 2800, "highpass");
+}
+function sfxGachaCrank() {
+  [0, 0.22, 0.44, 0.66, 0.88].forEach((d, i) => {
+    playTone(260 + i * 55, 0.08, "square", d, 0.07);
+    playNoise(0.05, d, 0.09, 1200 + i * 200, "bandpass");
+  });
+}
+
+const GACHA_MACHINE_MC_SVG = `<svg viewBox="0 0 120 120" width="120" height="120">
+  <rect x="20" y="14" width="80" height="92" fill="#8b8f94" stroke="#2b2d30" stroke-width="4"/>
+  <rect x="28" y="22" width="64" height="44" fill="#d6f0ff" stroke="#2b2d30" stroke-width="3"/>
+  <rect x="36" y="42" width="14" height="14" fill="#e85d3f" stroke="#2b2d30" stroke-width="2"/>
+  <rect x="54" y="36" width="14" height="14" fill="#ffd43b" stroke="#2b2d30" stroke-width="2"/>
+  <rect x="70" y="44" width="14" height="14" fill="#4be3f0" stroke="#2b2d30" stroke-width="2"/>
+  <rect x="44" y="28" width="12" height="12" fill="#80e838" stroke="#2b2d30" stroke-width="2"/>
+  <rect x="44" y="76" width="32" height="22" fill="#23272a" stroke="#4a4a4a" stroke-width="2"/>
+  <circle cx="84" cy="84" r="7" fill="#d93829" stroke="#2b2d30" stroke-width="2.5"/>
+</svg>`;
+const GACHA_MACHINE_POKE_SVG = `<svg viewBox="0 0 120 120" width="120" height="120">
+  <rect x="26" y="64" width="68" height="44" rx="10" fill="#e85d3f" stroke="#2c3338" stroke-width="4"/>
+  <circle cx="60" cy="44" r="32" fill="#edf6fc" stroke="#2c3338" stroke-width="4"/>
+  <circle cx="48" cy="48" r="9" fill="#ffd43b" stroke="#2c3338" stroke-width="2"/>
+  <circle cx="66" cy="52" r="9" fill="#5ab2e6" stroke="#2c3338" stroke-width="2"/>
+  <circle cx="58" cy="34" r="9" fill="#ff8a5b" stroke="#2c3338" stroke-width="2"/>
+  <circle cx="72" cy="38" r="8" fill="#88d498" stroke="#2c3338" stroke-width="2"/>
+  <circle cx="60" cy="84" r="10" fill="#fff" stroke="#2c3338" stroke-width="3"/>
+  <line x1="52" y1="84" x2="68" y2="84" stroke="#2c3338" stroke-width="3"/>
+</svg>`;
+
+let activeGachaSource = null;
+let activeGachaPreview = false;
+
+function openGachaModal(sourceId, isPreview = false) {
+  activeGachaSource = sourceId;
+  activeGachaPreview = isPreview;
+  const isMc = currentTheme === "mc";
+  const srcItem = sourceId ? TREASURES.find(t => t.id === sourceId) : null;
+  const srcName = srcItem ? (isMc ? srcItem.nameMc : srcItem.namePoke) : "測試代幣";
+  const srcIcon = srcItem ? (isMc ? srcItem.iconMc : srcItem.iconPoke) : "🪙";
+
+  document.getElementById("gacha-title").textContent = isMc ? "🎰 紅石神秘扭蛋機" : "🎰 精靈球神秘扭蛋機";
+  document.getElementById("gacha-sub").textContent = isPreview
+    ? "【家長預覽模式】免費體驗轉扭蛋與開蛋驚喜（不會扣寶物也不會寫入存檔）"
+    : `消耗 3 個 ${srcIcon} ${srcName}，轉出「扭蛋限定神話寶物」或「未收集新寶物」！`;
+
+  document.getElementById("gacha-stage").innerHTML = `
+    <div class="gacha-machine-box" id="gacha-machine-box">${isMc ? GACHA_MACHINE_MC_SVG : GACHA_MACHINE_POKE_SVG}</div>
+    <div id="gacha-status-txt" style="margin-top:8px;font-weight:800;font-size:0.92rem;color:var(--muted);">
+      ${isMc ? "拉下紅石拉桿，看看會掉出什麼神話方塊！" : "轉動金色把手，看看會轉出什麼夢幻寶物！"}
+    </div>`;
+
+  document.getElementById("gacha-actions").innerHTML = `
+    <button class="submit-btn" style="width:100%;" id="btn-gacha-spin" onclick="spinGacha()">🎰 拉下拉桿轉扭蛋！</button>`;
+  document.getElementById("btn-gacha-close").disabled = false;
+  document.getElementById("modal-gacha").classList.add("show");
+}
+
+function drawGachaPrizes() {
+  const mythics = TREASURES.filter(t => t.gachaOnly);
+  const unownedMythics = mythics.filter(t => !isTreasureUnlocked(t.id));
+  const regulars = TREASURES.filter(t => !t.gachaOnly);
+  const unownedRegulars = regulars.filter(t => !isTreasureUnlocked(t.id));
+  const rareOrLeg = regulars.filter(t => t.rarity === "rare" || t.rarity === "legend");
+
+  const roll = Math.random();
+  // 15% Double Jackpot!
+  if (roll < 0.15) {
+    const p1 = unownedMythics.length ? pick(unownedMythics) : (unownedRegulars.length ? pick(unownedRegulars) : pick(mythics));
+    const p2 = pick(rareOrLeg.filter(x => x.id !== p1.id));
+    return { isDouble: true, items: [p1, p2] };
+  }
+  // 38% Mythic Exclusive!
+  if (roll < 0.53) {
+    const p = unownedMythics.length ? pick(unownedMythics) : pick(mythics);
+    return { isDouble: false, items: [p] };
+  }
+  // 47% Guaranteed New Regular (or Mythic if all regular owned)
+  if (unownedRegulars.length) {
+    const unownedHigh = unownedRegulars.filter(t => t.rarity === "legend" || t.rarity === "rare");
+    const p = unownedHigh.length ? pick(unownedHigh) : pick(unownedRegulars);
+    return { isDouble: false, items: [p] };
+  }
+  return { isDouble: false, items: [pick(mythics)] };
+}
+
+function spinGacha() {
+  const btn = document.getElementById("btn-gacha-spin");
+  if (!btn || btn.disabled) return;
+  btn.disabled = true;
+  document.getElementById("btn-gacha-close").disabled = true;
+
+  if (!activeGachaPreview && activeGachaSource) {
+    if (!state.treasures || (state.treasures[activeGachaSource] || 0) < 3) {
+      alert("寶物數量不足 3 個喔！");
+      closeModal("modal-gacha");
+      return;
+    }
+    state.treasures[activeGachaSource] -= 3;
+    state.treasuresUnlocked[activeGachaSource] = true;
+  }
+
+  sfxGachaCrank();
+  const box = document.getElementById("gacha-machine-box");
+  if (box) box.classList.add("shaking");
+  const stTxt = document.getElementById("gacha-status-txt");
+  if (stTxt) stTxt.textContent = "喀啦喀啦喀啦……扭蛋滾下來了！";
+
+  setTimeout(() => {
+    const isMc = currentTheme === "mc";
+    const result = drawGachaPrizes();
+    const newFlags = [];
+    if (!activeGachaPreview) {
+      if (!state.treasures) state.treasures = {};
+      if (!state.treasuresUnlocked) state.treasuresUnlocked = {};
+      result.items.forEach(item => {
+        newFlags.push(!isTreasureUnlocked(item.id));
+        state.treasures[item.id] = (state.treasures[item.id] || 0) + 1;
+        state.treasuresUnlocked[item.id] = true;
+      });
+      syncUpload();
+    } else {
+      result.items.forEach(() => newFlags.push(true));
+    }
+
+    sfxFanfare();
+    spawnParticles(isMc ? ["💎","🟪","⭐","✨","🎉"] : ["🌠","🌈","✨","🌟","🎉"], 34);
+
+    const cardsHTML = result.items.map((item, idx) => {
+      const icon = isMc ? item.iconMc : item.iconPoke;
+      const name = isMc ? item.nameMc : item.namePoke;
+      const rarCls = item.rarity === "mythic" ? "rarity-mythic" : item.rarity === "legend" ? "rarity-legend" : item.rarity === "rare" ? "rarity-rare" : "rarity-common";
+      const rarTxt = item.rarity === "mythic" ? "🌌 神話限定" : item.rarity === "legend" ? "🌟 傳說" : item.rarity === "rare" ? "✨ 稀有" : "普通";
+      return `<div class="gacha-prize-card">
+        <div class="gacha-capsule">${icon}</div>
+        <div style="font-size:1.1rem;font-weight:900;">${name} ${newFlags[idx] ? '<span class="new-pill">NEW!</span>' : ''}</div>
+        <span class="rarity-tag ${rarCls}">${rarTxt}</span>
+      </div>`;
+    }).join("");
+
+    document.getElementById("gacha-stage").innerHTML = `
+      <div style="font-weight:900;font-size:1.05rem;color:#c96b00;margin-bottom:6px;">
+        ${result.isDouble ? "🎆 雙倍幸運大爆發！一次轉出 2 個大獎！" : "✨ 扭蛋打開啦！恭喜獲得！"}
+      </div>
+      ${cardsHTML}`;
+
+    document.getElementById("gacha-actions").innerHTML = `
+      <button class="submit-btn" style="width:100%;" onclick="closeModal('modal-gacha');if(currentView==='dex')renderDex();">收進神秘寶物櫃！</button>`;
+    document.getElementById("btn-gacha-close").disabled = false;
+  }, 1350);
+}
+
+// ================= HIDDEN CLICK EASTER EGGS (MICRO-HINTS + PROGRESSIVE) =================
+const eggTapMap = {};
+
+function showEggToast(text) {
+  const layer = document.getElementById("fx-layer");
+  const t = document.createElement("div");
+  t.className = "egg-toast";
+  t.textContent = text;
+  layer.appendChild(t);
+  setTimeout(() => t.remove(), 2700);
+}
+
+function triggerTotemEgg(isMc) {
+  sfxTotem();
+  const layer = document.getElementById("fx-layer");
+  const ov = document.createElement("div");
+  ov.className = "totem-overlay";
+  ov.innerHTML = `<div class="totem-pop-icon">${isMc ? "🗿" : "🪶"}</div>`;
+  layer.appendChild(ov);
+  spawnParticles(isMc ? ["✨","🟢","🟨","💎","⭐"] : ["🪶","🌈","✨","🌟","💖"], 36);
+  showEggToast(isMc ? "🗿 不死圖騰發動！獲得滿滿守護能量！" : "🪶 虹色之羽閃耀！彩虹祝福降臨！");
+  setTimeout(() => ov.remove(), 1850);
+}
+
+function triggerBellPartyEgg(isMc) {
+  sfxBell();
+  showEggToast(isMc ? "🔔 噹～噹～！召喚所有方塊夥伴開派對！" : "🔔 叮鈴鈴～！召喚所有精靈夥伴一起跳舞！");
+  const pets = document.querySelectorAll("#dex-grid .dex-card:not(.unowned) .dex-pet-wrap");
+  pets.forEach((p, idx) => {
+    setTimeout(() => {
+      p.classList.remove("pet-happy");
+      void p.offsetWidth;
+      p.classList.add("pet-happy");
+      const r = p.getBoundingClientRect();
+      spawnParticles(["🎵","❤️","✨"], 5, r.left + r.width / 2, r.top + r.height / 2);
+    }, idx * 90);
+  });
+}
+
+function triggerDragonHatchEgg(isMc) {
+  sfxFanfare();
+  const layer = document.getElementById("fx-layer");
+  const flyer = document.createElement("div");
+  flyer.className = "dragon-flyer";
+  const mcDragonSVG = `<svg viewBox="0 0 120 70" width="120" height="70">
+    <rect x="40" y="24" width="46" height="22" fill="#2b2838" stroke="#121018" stroke-width="3"/>
+    <rect x="84" y="18" width="26" height="20" fill="#2b2838" stroke="#121018" stroke-width="3"/>
+    <rect x="96" y="24" width="6" height="5" fill="#d977ff"/>
+    <polygon points="48,24 22,4 66,24" fill="#463f5c" stroke="#121018" stroke-width="2.5"/>
+    <polygon points="48,46 28,64 66,46" fill="#463f5c" stroke="#121018" stroke-width="2.5"/>
+    <rect x="14" y="30" width="26" height="10" fill="#2b2838" stroke="#121018" stroke-width="2.5"/>
+  </svg>`;
+  const pokeStarSVG = `<svg viewBox="0 0 100 70" width="110" height="75">
+    <polygon points="50,6 60,26 84,28 66,42 72,64 50,52 28,64 34,42 16,28 40,26" fill="#ffd43b" stroke="#c97a00" stroke-width="3"/>
+    <circle cx="43" cy="34" r="3.5" fill="#2c3338"/><circle cx="57" cy="34" r="3.5" fill="#2c3338"/>
+    <path d="M46,42 Q50,46 54,42" stroke="#2c3338" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </svg>`;
+  flyer.innerHTML = `<span style="font-size:1.8rem;">✨</span>${isMc ? mcDragonSVG : pokeStarSVG}`;
+  layer.appendChild(flyer);
+  spawnParticles(isMc ? ["🐉","🟪","✨","🔥","⭐"] : ["👑","🌟","✨","🌈","🎉"], 36);
+  showEggToast(isMc ? "🐉 哇！迷你終界龍破殼飛出來啦！！" : "👑 王者皇冠覺醒！金色傳說星精靈飛過去了！！");
+  setTimeout(() => flyer.remove(), 3300);
+}
+
+function handleTreasureTap(el, id) {
+  const item = TREASURES.find(t => t.id === id);
+  if (!item) return;
+  const isMc = currentTheme === "mc";
+  const icon = isMc ? item.iconMc : item.iconPoke;
+  const rect = el.getBoundingClientRect();
+
+  if (item.secret === "totem") {
+    triggerTotemEgg(isMc);
+    return;
+  }
+  if (item.secret === "bell") {
+    triggerBellPartyEgg(isMc);
+    return;
+  }
+  if (item.secret === "egg") {
+    eggTapMap[id] = (eggTapMap[id] || 0) + 1;
+    const n = eggTapMap[id];
+    el.classList.remove("egg-wobble-1", "egg-wobble-2");
+    void el.offsetWidth;
+    if (n < 5) {
+      playTone(320 + n * 95, 0.1, "triangle", 0, 0.11);
+      el.classList.add(n >= 3 ? "egg-wobble-2" : "egg-wobble-1");
+      const bub = document.createElement("div");
+      bub.className = "pet-bubble";
+      bub.textContent = n <= 2
+        ? (isMc ? "咦？蛋殼好像動了一下…" : "咦？皇冠好像發亮了…")
+        : (isMc ? `喀啦！快破殼了（${n}/5）` : `能量快滿了！（${n}/5）`);
+      el.appendChild(bub);
+      spawnParticles(["✨", icon], 5, rect.left + rect.width / 2, rect.top + rect.height / 2);
+      setTimeout(() => bub.remove(), 1100);
+    } else {
+      eggTapMap[id] = 0;
+      triggerDragonHatchEgg(isMc);
+    }
+    return;
+  }
+  if (item.secret === "mythic") {
+    sfxTotem();
+    spawnParticles([icon, "🌈", "✨", "🌟", "💫"], 24, rect.left + rect.width / 2, rect.top + rect.height / 2);
+    showEggToast(`🌌 神話寶物【${isMc ? item.nameMc : item.namePoke}】釋放出彩虹能量！`);
+    return;
+  }
+  // Normal treasure tap
+  sfxChest();
+  spawnParticles([icon, "✨", "🌟"], 10, rect.left + rect.width / 2, rect.top + rect.height / 2);
 }
 
 // ================= APPROACH 2: PARTNER HEALING RESCUE =================
@@ -1591,7 +2014,7 @@ function toggleTheme() {
 function defaultState() {
   return {
     unlockedCube: false, strictMode: true, maxHearts: 5, cooldownSec: 3, parentPin: "6666",
-    badges: {}, detective: {}, legendaries: {}, treasures: {},
+    badges: {}, detective: {}, legendaries: {}, treasures: {}, treasuresUnlocked: {},
     stats: { ops:{right:0,total:0}, fraction:{right:0,total:0}, geometry:{right:0,total:0}, time:{right:0,total:0}, cube:{right:0,total:0} },
     updatedAt: 0
   };
@@ -1604,6 +2027,8 @@ function normalizeState(raw) {
   merged.detective = Object.assign({}, (raw && raw.detective) || {});
   merged.legendaries = Object.assign({}, (raw && raw.legendaries) || {});
   merged.treasures = Object.assign({}, (raw && raw.treasures) || {});
+  merged.treasuresUnlocked = Object.assign({}, (raw && raw.treasuresUnlocked) || {});
+  Object.keys(merged.treasures).forEach(k => { if (merged.treasures[k] > 0) merged.treasuresUnlocked[k] = true; });
   return merged;
 }
 let currentPlayerId = localStorage.getItem("mg_last_player") || "";
@@ -3060,20 +3485,24 @@ function renderDex() {
   document.getElementById("dex-wall-sub").textContent = isMc ? "每個礦區依難度分為 鐵錠(★) → 黃金錠(★★) → 鑽石(★★★)，加上每區的「紅石拆彈綠寶石」。" : "每個道館依難度分為 銅(★) → 銀(★★) → 金(★★★)，加上每座島的「金眼偵探徽章」。";
   document.getElementById("dex-grid-title").textContent = isMc ? "📖 方塊生物圖鑑（摸摸夥伴會開心互動喔！）" : "📖 精靈圖鑑（摸摸精靈會開心互動喔！）";
   document.getElementById("badge-wall").innerHTML = ISLANDS.map(isl => `<div style="margin-bottom:12px;"><div style="font-weight:800;margin-bottom:6px;">${isMc ? "⛏️" : isl.icon} ${islandName(isl)}</div><div style="display:flex;gap:6px;flex-wrap:wrap;">${isl.gyms.map(g => `<span class="pill-btn" style="cursor:default;">${gymName(g)}：${tierLabel(state.badges[`${isl.id}_${g.key}`] || 0)}</span>`).join("")}<span class="pill-btn" style="cursor:default;">${isMc ? "🧨 拆彈" : "🕵️ 偵探"}：${(state.detective[isl.id]||0)>0?(isMc?"💚 綠寶石":"🏅 已獲得"):"未獲得"}</span></div></div>`).join("");
-  const ownedTCount = TREASURES.filter(t => (state.treasures && state.treasures[t.id] > 0)).length;
+  const ownedTCount = TREASURES.filter(t => isTreasureUnlocked(t.id)).length;
   document.getElementById("dex-treasure-title").textContent = isMc ? `🎁 神秘寶物收藏箱（已收集 ${ownedTCount} / ${TREASURES.length} 種）` : `🥚 幸運彩蛋寶物櫃（已收集 ${ownedTCount} / ${TREASURES.length} 種）`;
   document.getElementById("treasure-grid").innerHTML = TREASURES.map(t => {
     const cnt = (state.treasures && state.treasures[t.id]) || 0;
-    const owned = cnt > 0;
+    const owned = isTreasureUnlocked(t.id);
+    const canGacha = cnt >= 3;
     const icon = isMc ? t.iconMc : t.iconPoke;
     const name = isMc ? t.nameMc : t.namePoke;
-    const rarCls = t.rarity === "legend" ? "rarity-legend" : t.rarity === "rare" ? "rarity-rare" : "rarity-common";
-    const rarTxt = t.rarity === "legend" ? "🌟 傳說" : t.rarity === "rare" ? "✨ 稀有" : "普通";
-    return `<div class="treasure-card ${owned?'':'unowned'}" ${owned ? `style="cursor:pointer;" onclick="celebrateTreasure(this, '${icon}')"` : ''}>
+    const rarCls = t.rarity === "mythic" ? "rarity-mythic" : t.rarity === "legend" ? "rarity-legend" : t.rarity === "rare" ? "rarity-rare" : "rarity-common";
+    const rarTxt = t.rarity === "mythic" ? "🌌 神話限定" : t.rarity === "legend" ? "🌟 傳說" : t.rarity === "rare" ? "✨ 稀有" : "普通";
+    const extraCls = (owned && t.secret ? " has-secret" : "") + (canGacha ? " gacha-ready" : "");
+    return `<div class="treasure-card ${owned ? '' : 'unowned'}${extraCls}" ${owned ? `style="cursor:pointer;" onclick="handleTreasureTap(this, '${t.id}')"` : ''}>
+      ${owned && t.secret ? `<span class="secret-spark" title="似乎藏著秘密…">✨</span>` : ''}
       ${owned ? `<span class="treasure-count">×${cnt}</span>` : ''}
-      <div class="treasure-icon">${owned ? icon : '❓'}</div>
-      <div style="font-weight:800;font-size:0.86rem;">${owned ? name : '尚未發現'}</div>
+      <div class="treasure-icon">${owned ? icon : (t.gachaOnly ? '🎰' : '❓')}</div>
+      <div style="font-weight:800;font-size:0.86rem;">${owned ? name : (t.gachaOnly ? '扭蛋限定' : '尚未發現')}</div>
       <span class="rarity-tag ${rarCls}">${rarTxt}</span>
+      ${canGacha ? `<button class="gacha-trigger-btn" onclick="event.stopPropagation();openGachaModal('${t.id}', false)">🎰 3合1轉扭蛋！</button>` : ''}
     </div>`;
   }).join("");
 
