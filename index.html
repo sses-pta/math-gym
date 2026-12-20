@@ -1061,17 +1061,41 @@
   .pin-sub { font-size: 0.68rem; color: #dbe7f5; white-space: nowrap; margin-top: 1px; }
   .pin-dots { display: flex; justify-content: center; gap: 2px; margin-top: 3px; font-size: 0.72rem; }
 
-  /* Cute Active Partner Standing on Map Path */
+  /* Cute Protagonist + Active Partner Duo Standing & Walking on Map Path */
   .map-walker {
-    position: absolute; left: 41%; top: 61%; transform: translate(-50%, -50%);
-    z-index: 6; width: 58px; height: 58px; cursor: pointer;
-    filter: drop-shadow(0 6px 8px rgba(0,0,0,0.42));
-    animation: walkerBob 2.2s ease-in-out infinite;
+    position: absolute; left: 39%; top: 58%; transform: translate(-50%, -50%);
+    z-index: 7; cursor: pointer;
+    transition: left 0.58s cubic-bezier(0.35, 0.05, 0.25, 1), top 0.58s cubic-bezier(0.35, 0.05, 0.25, 1);
+    filter: drop-shadow(0 6px 8px rgba(0,0,0,0.45));
   }
-  .map-walker:hover { filter: drop-shadow(0 6px 14px rgba(255,212,59,0.9)); }
+  .map-walker::after {
+    content: ""; position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%);
+    width: 88%; height: 12px; border-radius: 50%;
+    background: rgba(0,0,0,0.32); z-index: -1;
+  }
+  .map-walker:hover { filter: drop-shadow(0 6px 14px rgba(255,212,59,0.95)); }
+  .walker-inner {
+    display: flex; align-items: flex-end; gap: 2px;
+    animation: walkerBob 2.2s ease-in-out infinite;
+    transition: transform 0.15s ease;
+  }
+  .map-walker.face-left .walker-inner { transform: scaleX(-1); }
+  .map-walker.walking .walker-inner { animation: walkerStride 0.19s ease-in-out infinite; }
+  .map-walker.walking.face-left .walker-inner { animation: walkerStrideLeft 0.19s ease-in-out infinite; }
+  .walker-hero { width: 78px; height: 78px; flex-shrink: 0; display: flex; align-items: flex-end; justify-content: center; }
+  .walker-hero img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
+  .walker-pet { width: 54px; height: 54px; flex-shrink: 0; margin-left: -6px; }
   @keyframes walkerBob {
-    0%, 100% { transform: translate(-50%, -50%) translateY(0); }
-    50% { transform: translate(-50%, -50%) translateY(-6px); }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+  @keyframes walkerStride {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(4deg); }
+  }
+  @keyframes walkerStrideLeft {
+    0%, 100% { transform: scaleX(-1) translateY(0) rotate(0deg); }
+    50% { transform: scaleX(-1) translateY(-10px) rotate(4deg); }
   }
 
   .map-footer-tip {
@@ -1099,7 +1123,7 @@
     .pin-title { font-size: 0.72rem; }
     .pin-sub { display: none; }
     .pin-dots { font-size: 0.6rem; }
-    .map-walker { width: 38px; height: 38px; }
+    .walker-hero { width: 48px; height: 48px; } .walker-pet { width: 36px; height: 36px; }
     .map-footer-tip { font-size: 0.66rem; padding: 3px 10px; }
   }
 
@@ -1203,6 +1227,7 @@
           </div>
 
           <div class="hud-right-group">
+            <button class="hud-btn" onclick="openPartnerPicker()" title="快速切換出戰夥伴">🐾 換夥伴</button>
             <button class="hud-btn gacha-btn" id="btn-home-gacha" onclick="openTicketGacha()">🎰 扭蛋券 ×<span id="st-tickets">0</span></button>
             <button class="hud-btn" id="btn-map-mode" onclick="toggleHomeLayout()">📋 清單</button>
           </div>
@@ -1219,6 +1244,7 @@
       <div class="list-mode-bar">
         <div class="section-title" id="map-section-title" style="margin:0;">🗺️ 數學道館地圖</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="pill-btn" onclick="openPartnerPicker()">🐾 換夥伴</button>
           <button class="pill-btn ticket-pill" onclick="openFinalModal()">🏆 期末冠軍賽</button>
           <button class="pill-btn" onclick="toggleHomeLayout()">🗺️ 返回冒險地圖</button>
         </div>
@@ -1462,6 +1488,16 @@
   </div>
 </div>
 
+<!-- QUICK PARTNER PICKER MODAL -->
+<div class="modal-backdrop" id="modal-partner">
+  <div class="modal" style="max-width:540px;">
+    <button class="modal-close" onclick="closeModal('modal-partner')">✕</button>
+    <h2 style="margin-bottom:4px;">🐾 選擇出戰夥伴</h2>
+    <p id="partner-picker-sub" style="font-size:0.86rem;color:var(--muted);margin-top:0;">點選任何已解鎖的角色，馬上換牠陪你走在世界地圖上、一起挑戰數學！</p>
+    <div class="dex-grid" id="partner-picker-grid"></div>
+  </div>
+</div>
+
 <!-- CELEBRATION MODAL -->
 <div class="modal-backdrop" id="modal-cel">
   <div class="modal">
@@ -1635,6 +1671,11 @@ function sfxChest() {
 function sfxPet() {
   playTone(660, 0.08, "sine", 0, 0.11, 980);
   playTone(980, 0.12, "sine", 0.08, 0.10, 1240);
+}
+function sfxStep() {
+  [0, 0.18, 0.36].forEach((d, i) => {
+    playTone(260 + i * 35, 0.055, "triangle", d, 0.07, 180);
+  });
 }
 
 // ================= SURPRISE ANIMATION HELPERS =================
@@ -2387,8 +2428,9 @@ function toggleTheme() {
   else if (currentView === "battle" && battle) {
     const isl = ISLANDS.find(x => x.id === battle.islandId);
     setBattleBackdrop(battle.islandId);
-    document.getElementById("fighter-player").innerHTML = getCreature(battle.mode === "detective" ? "fire" : battle.gymKey).svg;
-    document.getElementById("fighter-boss").innerHTML = getCreature(battle.mode === "detective" ? "detective" : isl.legendary).svg;
+    document.getElementById("fighter-player").innerHTML = getCreature(getActivePartnerKey()).svg;
+    const bossKey = battle.mode === "detective" ? "detective" : (battle.mode === "final_mixed" ? "leg_ops" : (isl ? isl.legendary : "leg_ops"));
+    document.getElementById("fighter-boss").innerHTML = getCreature(bossKey).svg;
   }
 }
 
@@ -2396,7 +2438,7 @@ function toggleTheme() {
 function defaultState() {
   return {
     unlockedCube: false, strictMode: true, maxHearts: 5, cooldownSec: 3, parentPin: "6666",
-    activePartner: "fire", gachaTickets: 1, homeLayout: "map",
+    activePartner: "fire", gachaTickets: 1, homeLayout: "map", lastLocation: "center",
     examUnits: ["ops", "fraction", "geometry", "time"],
     badges: {}, detective: {}, legendaries: {}, treasures: {}, treasuresUnlocked: {},
     gachaChars: {}, shinyCreatures: {}, finalWins: 0,
@@ -3407,7 +3449,9 @@ function genDetectiveBySlot(islandId, slot) {
 
 // ================= NAVIGATION & RENDERING =================
 let activeIslandId = null;
+let isWalking = false;
 function showView(name) {
+  isWalking = false;
   clearCooldown();
   currentView = name;
   ["home", "island", "battle", "dex", "exam"].forEach(v => {
@@ -3433,6 +3477,47 @@ const MAP_COORDS = {
   time:     { left: 77, top: 76 },
   cube:     { left: 22, top: 77 }
 };
+const WALKER_SPOTS = {
+  center:   { left: 39, top: 58 },
+  ops:      { left: 26, top: 52 },
+  fraction: { left: 37, top: 38 },
+  geometry: { left: 48, top: 55 },
+  time:     { left: 66, top: 75 },
+  cube:     { left: 32, top: 75 },
+  final:    { left: 69, top: 35 }
+};
+
+function walkToAndRun(locKey, callback) {
+  const walker = document.getElementById("map-walker");
+  const target = WALKER_SPOTS[locKey] || WALKER_SPOTS.center;
+  if (!walker || state.homeLayout === "list") {
+    state.lastLocation = locKey;
+    saveLocal();
+    callback();
+    return;
+  }
+  if (isWalking) return;
+  const curSpot = WALKER_SPOTS[state.lastLocation] || WALKER_SPOTS.center;
+  const dist = Math.hypot(target.left - curSpot.left, target.top - curSpot.top);
+  state.lastLocation = locKey;
+  saveLocal();
+  if (dist < 2) {
+    sfxPet();
+    callback();
+    return;
+  }
+  isWalking = true;
+  walker.classList.toggle("face-left", target.left < curSpot.left);
+  walker.classList.add("walking");
+  sfxStep();
+  walker.style.left = target.left + "%";
+  walker.style.top = target.top + "%";
+  setTimeout(() => {
+    walker.classList.remove("walking");
+    isWalking = false;
+    callback();
+  }, 620);
+}
 
 function fallbackWorldMapImg(img) {
   const step = Number(img.dataset.step || 0);
@@ -3446,7 +3531,21 @@ function fallbackWorldMapImg(img) {
   }
 }
 
+function fallbackHeroImg(img) {
+  const step = Number(img.dataset.step || 0);
+  const base = img.dataset.base || "images/poke_hero";
+  const exts = [".PNG", ".jpg", ".jpeg", ".JPG"];
+  if (step < exts.length) {
+    img.dataset.step = String(step + 1);
+    img.src = base + exts[step];
+  } else {
+    img.style.display = "none";
+    if (img.nextElementSibling) img.nextElementSibling.style.display = "block";
+  }
+}
+
 function petMapWalker(el) {
+  if (isWalking) return;
   const k = getActivePartnerKey();
   sfxPet();
   const rect = el.getBoundingClientRect();
@@ -3475,7 +3574,53 @@ function renderHome() {
   document.getElementById("hero-evo-fill").style.width = evoPct + "%";
 
   const walker = document.getElementById("map-walker");
-  if (walker) walker.innerHTML = partner.svg;
+  if (walker) {
+    const heroMcSVG = `<svg viewBox="0 0 80 100" width="100%" height="100%">
+      <!-- Head -->
+      <rect x="24" y="8" width="32" height="28" fill="#d9a57e" stroke="#2c2218" stroke-width="3"/>
+      <rect x="25" y="9" width="30" height="8" fill="#4b321e"/>
+      <rect x="30" y="20" width="5" height="4" fill="#fff"/><rect x="33" y="20" width="3" height="4" fill="#3a4d8f"/>
+      <rect x="45" y="20" width="5" height="4" fill="#fff"/><rect x="44" y="20" width="3" height="4" fill="#3a4d8f"/>
+      <rect x="35" y="28" width="10" height="4" fill="#8c5a3c"/>
+      <!-- Body -->
+      <rect x="22" y="36" width="36" height="30" fill="#2cb1bc" stroke="#1b4d54" stroke-width="3"/>
+      <!-- Arms -->
+      <rect x="10" y="36" width="12" height="26" fill="#d9a57e" stroke="#2c2218" stroke-width="2.5"/>
+      <rect x="58" y="36" width="12" height="26" fill="#d9a57e" stroke="#2c2218" stroke-width="2.5"/>
+      <!-- Diamond Pickaxe -->
+      <line x1="65" y1="54" x2="76" y2="26" stroke="#7a4f2b" stroke-width="4" stroke-linecap="round"/>
+      <path d="M62,22 Q74,16 80,30" fill="none" stroke="#4be3f0" stroke-width="5" stroke-linecap="round"/>
+      <!-- Legs -->
+      <rect x="24" y="66" width="15" height="26" fill="#3b4d9b" stroke="#1d2652" stroke-width="3"/>
+      <rect x="41" y="66" width="15" height="26" fill="#3b4d9b" stroke="#1d2652" stroke-width="3"/>
+    </svg>`;
+    const heroPokeSVG = `<svg viewBox="0 0 80 100" width="100%" height="100%">
+      <!-- Cap -->
+      <path d="M22,24 C22,10 58,10 58,24 Z" fill="#e85d3f" stroke="#2c3338" stroke-width="3"/>
+      <rect x="18" y="22" width="44" height="6" rx="3" fill="#e85d3f" stroke="#2c3338" stroke-width="2.5"/>
+      <circle cx="40" cy="18" r="4" fill="#fff"/>
+      <!-- Face -->
+      <circle cx="40" cy="34" r="14" fill="#ffe0c2" stroke="#2c3338" stroke-width="2.5"/>
+      <circle cx="34" cy="33" r="2.6" fill="#2c3338"/><circle cx="46" cy="33" r="2.6" fill="#2c3338"/>
+      <path d="M36,40 Q40,44 44,40" stroke="#2c3338" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <!-- Scarf & Jacket -->
+      <rect x="26" y="47" width="28" height="24" rx="6" fill="#2b82c9" stroke="#1c4e78" stroke-width="2.5"/>
+      <path d="M27,48 Q40,54 53,48 L50,55 Q40,59 30,55 Z" fill="#ffbe3b" stroke="#c97a00" stroke-width="1.5"/>
+      <!-- Arms -->
+      <rect x="17" y="49" width="9" height="19" rx="4" fill="#ffe0c2" stroke="#2c3338" stroke-width="2"/>
+      <rect x="54" y="49" width="9" height="19" rx="4" fill="#ffe0c2" stroke="#2c3338" stroke-width="2"/>
+      <!-- Legs -->
+      <rect x="28" y="71" width="10" height="21" rx="3" fill="#3a4552" stroke="#23272a" stroke-width="2.5"/>
+      <rect x="42" y="71" width="10" height="21" rx="3" fill="#3a4552" stroke="#23272a" stroke-width="2.5"/>
+    </svg>`;
+    const curSpot = WALKER_SPOTS[state.lastLocation] || WALKER_SPOTS.center;
+    walker.classList.remove("walking");
+    walker.style.left = curSpot.left + "%";
+    walker.style.top = curSpot.top + "%";
+    const heroBase = isMc ? "images/mc_hero" : "images/poke_hero";
+    const heroFallback = isMc ? heroMcSVG : heroPokeSVG;
+    walker.innerHTML = `<div class="walker-inner"><div class="walker-hero"><img src="${heroBase}.png" data-base="${heroBase}" data-step="0" alt="小主角" onerror="fallbackHeroImg(this)"><div style="display:none;width:100%;height:100%;">${heroFallback}</div></div><div class="walker-pet">${partner.svg}</div></div>`;
+  }
 
   // Tickets Pill
   const tks = state.gachaTickets || 0;
@@ -3506,7 +3651,7 @@ function renderHome() {
       return lv === 3 ? "🥇" : lv === 2 ? "🥈" : lv === 1 ? "🥉" : "▫️";
     }).join("") + ((state.detective[isl.id] || 0) > 0 ? (isMc ? "💚" : "🔍") : "");
     return `<div class="map-pin pin-${isl.id} ${locked ? 'locked' : ''}" style="left:${pos.left}%;top:${pos.top}%;"
-      onclick="${locked ? "alert('這區還沒教到喔！等老師教到後再請家長幫忙解鎖吧。')" : `openIsland('${isl.id}')`}">
+      onclick="${locked ? "alert('這區還沒教到喔！等老師教到後再請家長幫忙解鎖吧。')" : `walkToAndRun('${isl.id}', () => openIsland('${isl.id}'))`}">
       <div class="pin-marker"><span>${locked ? '🔒' : isl.icon}</span></div>
       <div class="pin-plaque">
         <div class="pin-title">${islandName(isl)}</div>
@@ -3514,7 +3659,7 @@ function renderHome() {
         <div class="pin-dots">${locked ? '🔒 待解鎖' : dotIcons}</div>
       </div>
     </div>`;
-  }).join("") + `<div class="map-pin pin-final" style="left:80%;top:28%;" onclick="openFinalModal()">
+  }).join("") + `<div class="map-pin pin-final" style="left:80%;top:28%;" onclick="walkToAndRun('final', openFinalModal)">
       <div class="pin-marker"><span>🏆</span></div>
       <div class="pin-plaque">
         <div class="pin-title">${isMc ? '終界大決戰' : '期末冠軍賽'}</div>
@@ -3681,7 +3826,7 @@ function startDetective(islandId) {
   document.getElementById("fighter-boss").innerHTML = getCreature("detective").svg;
   showView("battle"); renderQuestion();
 }
-function exitBattle() { clearCooldown(); battle = null; showView("island"); }
+function exitBattle() { clearCooldown(); const back = (battle && battle.mode === "final_mixed") ? "home" : "island"; battle = null; showView(back); }
 
 function renderQuestion() {
   clearCooldown();
@@ -4167,7 +4312,34 @@ function setActivePartner(k) {
   state.activePartner = k;
   sfxPet();
   syncUpload();
-  renderDex();
+  if (currentView === "dex") renderDex();
+  if (currentView === "home") renderHome();
+}
+
+function openPartnerPicker() {
+  const activeP = getActivePartnerKey();
+  const ownedKeys = ALL_CREATURE_KEYS.filter(k => isCreatureOwned(k));
+  const subEl = document.getElementById("partner-picker-sub");
+  if (subEl) {
+    subEl.textContent = `目前已解鎖 ${ownedKeys.length} / ${ALL_CREATURE_KEYS.length} 隻夥伴（轉神秘扭蛋或征服島嶼可解鎖更多！）`;
+  }
+  document.getElementById("partner-picker-grid").innerHTML = ownedKeys.map(k => {
+    const c = getCreature(k), shiny = isCreatureShiny(k), isAct = (k === activeP);
+    return `<div class="dex-card ${isAct ? 'is-active' : ''}${shiny ? ' is-shiny' : ''}" style="cursor:pointer;" onclick="selectPartnerFromPicker('${k}')">
+      <div style="width:64px;height:64px;margin:0 auto;">${c.svg}</div>
+      <div style="font-weight:800;font-size:0.88rem;margin-top:4px;">${c.name}</div>
+      <div style="font-size:0.72rem;color:var(--muted);">${c.type}</div>
+      ${shiny ? '<div class="shiny-badge">✨ 異色閃光版</div>' : ''}
+      <button class="partner-select-btn ${isAct ? 'active' : ''}" type="button">${isAct ? '✅ 目前出戰中' : '⭐ 換牠出戰'}</button>
+    </div>`;
+  }).join("");
+  document.getElementById("modal-partner").classList.add("show");
+}
+
+function selectPartnerFromPicker(k) {
+  setActivePartner(k);
+  closeModal("modal-partner");
+  showEggToast(`✨ 已切換出戰夥伴：${getCreature(k).name}！`);
 }
 
 // ================= DEX & MODALS =================
