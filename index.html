@@ -927,6 +927,138 @@
   }
   body.theme-mc .gacha-prize-card { border-radius: 4px; border: 3px solid #4a4a4a; }
 
+
+  /* ================= WORLD MAP HOME (STYLE 1) ================= */
+  .status-strip {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; padding: 12px 16px; margin-bottom: 14px;
+    background: linear-gradient(135deg, #ffffff 0%, #f9f6ee 100%);
+  }
+  body.theme-mc .status-strip { background: #f5f5f0; }
+  .partner-mini-card {
+    display: flex; align-items: center; gap: 10px; cursor: pointer;
+    padding: 6px 12px; border-radius: 14px; background: #fff;
+    border: 2px solid var(--border); transition: transform .15s ease;
+  }
+  .partner-mini-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+  body.theme-mc .partner-mini-card { border-radius: 4px; border: 2.5px solid #4a4a4a; }
+  .partner-mini-svg { width: 46px; height: 46px; flex-shrink: 0; position: relative; }
+  .evo-bar-mini {
+    width: 110px; height: 7px; background: #e6e1d6; border-radius: 999px; overflow: hidden; margin-top: 3px;
+  }
+  .evo-bar-fill { height: 100%; background: linear-gradient(90deg, #f59f00, #ffd43b); transition: width .35s ease; }
+  .ticket-pill {
+    background: linear-gradient(135deg, #fff3cc 0%, #ffe066 100%);
+    border: 2px solid #d99b26 !important; color: #6e4500; font-weight: 900;
+  }
+  .ticket-pill.has-tickets { animation: chestBounce 1.1s ease-in-out infinite; }
+
+  .world-map-wrap {
+    position: relative; width: 100%; aspect-ratio: 16 / 9;
+    border-radius: 20px; overflow: hidden;
+    border: 3px solid var(--border); box-shadow: 0 12px 32px rgba(30,40,50,0.16);
+    background: linear-gradient(180deg, #6ec3e8 0%, #3b95c4 100%);
+    margin-bottom: 16px; user-select: none;
+  }
+  body.theme-mc .world-map-wrap {
+    border-radius: 6px; border: 4px solid #4a4a4a;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.18);
+  }
+  .world-map-bg {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .map-pin {
+    position: absolute; transform: translate(-50%, -50%);
+    z-index: 5; cursor: pointer; text-align: center;
+    transition: transform .18s cubic-bezier(0.2, 0.8, 0.3, 1.2);
+  }
+  .map-pin:hover { transform: translate(-50%, -56%) scale(1.07); z-index: 10; }
+  .map-pin.locked { filter: grayscale(0.85); opacity: 0.9; }
+  .pin-badge-box {
+    background: rgba(25, 30, 36, 0.86); color: #fff;
+    padding: 6px 11px; border-radius: 14px;
+    border: 2px solid rgba(255,255,255,0.85);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+    backdrop-filter: blur(4px); min-width: 112px;
+  }
+  body.theme-mc .pin-badge-box {
+    border-radius: 4px; border: 2.5px solid #ffd43b;
+    background: rgba(28, 32, 36, 0.9);
+  }
+  .pin-title { font-size: 0.9rem; font-weight: 900; white-space: nowrap; text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
+  .pin-sub { font-size: 0.7rem; color: #dbe4ed; white-space: nowrap; margin-top: 1px; }
+  .pin-dots { display: flex; justify-content: center; gap: 3px; margin-top: 4px; font-size: 0.72rem; }
+  .pin-final .pin-badge-box {
+    background: linear-gradient(135deg, rgba(96, 36, 168, 0.94) 0%, rgba(186, 98, 12, 0.94) 100%);
+    border: 2.5px solid #ffe066;
+    animation: secretPulse 2s ease-in-out infinite;
+    min-width: 136px;
+  }
+  .map-footer-tip {
+    position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+    background: rgba(20, 24, 28, 0.82); color: #fff;
+    padding: 5px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    white-space: nowrap; pointer-events: none; z-index: 4;
+  }
+  body.theme-mc .map-footer-tip { border-radius: 4px; border: 1.5px solid #888; }
+
+  @media (max-width: 680px) {
+    .pin-badge-box { padding: 4px 7px; min-width: 84px; }
+    .pin-title { font-size: 0.74rem; }
+    .pin-sub { display: none; }
+    .pin-dots { font-size: 0.62rem; }
+    .map-footer-tip { font-size: 0.68rem; padding: 3px 10px; }
+  }
+
+  /* ================= FINAL EXAM VIEW ================= */
+  .exam-nav-bar {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px;
+    padding: 12px; background: #fff; border: 2px solid var(--border); border-radius: 14px;
+  }
+  body.theme-mc .exam-nav-bar { border-radius: 4px; border: 2.5px solid #4a4a4a; }
+  .exam-q-pill {
+    width: 34px; height: 34px; border-radius: 8px; font-weight: 800; font-size: 0.84rem;
+    background: #f2efe9; color: var(--muted); border: 1.5px solid #d5cfc3;
+  }
+  .exam-q-pill.answered { background: #dff4e6; color: #1d6b39; border-color: #6bc48a; }
+  .exam-q-pill.current { background: var(--ink); color: #fff; border-color: var(--ink); transform: scale(1.08); }
+  .exam-result-card {
+    background: #fff; border: 2px solid var(--border); border-radius: 18px; padding: 20px;
+  }
+  .exam-wrong-item {
+    border: 1.5px solid #f2c4c4; background: #fff8f8; border-radius: 12px;
+    padding: 12px 14px; margin-bottom: 10px; font-size: 0.92rem;
+  }
+  .exam-unit-check {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 10px; background: #fff; border: 1.5px solid #d5cfc3;
+    border-radius: 8px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+  }
+
+  /* ================= SHINY & ACTIVE PARTNER ================= */
+  .dex-card.is-active {
+    border-color: var(--grass) !important;
+    background: linear-gradient(180deg, #f2fbf5 0%, #ffffff 100%);
+    box-shadow: 0 0 0 2px rgba(58, 157, 93, 0.25);
+  }
+  .dex-card.is-shiny {
+    border-color: #d99b26 !important;
+    background: linear-gradient(135deg, #fffdf0 0%, #f5eeff 50%, #edf8ff 100%);
+    box-shadow: 0 0 14px rgba(217, 155, 38, 0.35);
+  }
+  .shiny-svg { filter: hue-rotate(38deg) saturate(1.35) drop-shadow(0 0 6px rgba(255, 212, 59, 0.85)); }
+  .shiny-badge {
+    display: inline-block; font-size: 0.68rem; font-weight: 900;
+    padding: 2px 7px; border-radius: 999px; margin-top: 3px;
+    background: linear-gradient(135deg, #f59f00, #e64980, #7950f2); color: #fff;
+  }
+  .partner-select-btn {
+    margin-top: 6px; width: 100%; padding: 5px 8px; border-radius: 999px;
+    font-size: 0.74rem; font-weight: 800; background: var(--ink); color: #fff;
+  }
+  .partner-select-btn.active { background: var(--grass); }
+  body.theme-mc .partner-select-btn { border-radius: 3px; }
+
 </style>
 </head>
 <body>
@@ -946,35 +1078,58 @@
 </header>
 
 <main class="container">
-  <!-- HOME VIEW -->
+  <!-- HOME VIEW (STYLE 1: INTERACTIVE ADVENTURE WORLD MAP) -->
   <section id="view-home">
-    <div class="card hero-banner">
-      <div class="hero-left">
-        <div class="trainer-row">
-          <div class="trainer-avatar-box" id="hero-avatar"></div>
+    <div class="card status-strip">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div class="partner-mini-card" onclick="showView('dex')" title="點擊前往圖鑑切換或摸摸出戰夥伴">
+          <div class="partner-mini-svg" id="hero-avatar"></div>
           <div>
-            <div class="trainer-chip"><span id="hero-role-label">🎒 訓練家</span>：<span id="home-trainer-name">尚未設定</span></div>
+            <div style="font-weight:900;font-size:0.9rem;"><span id="hero-partner-name">炎尾狐</span> <span id="hero-partner-evo" style="font-size:0.74rem;color:var(--gold);"></span></div>
+            <div style="font-size:0.74rem;color:var(--muted);" id="hero-evo-txt">累計答對 0 題</div>
+            <div class="evo-bar-mini"><div class="evo-bar-fill" id="hero-evo-fill" style="width:10%"></div></div>
           </div>
         </div>
-        <h1 id="hero-heading">選擇挑戰島嶼，收集全部道館徽章！</h1>
-        <p id="hero-sub">每座島嶼都有「三星階梯特訓」與「精靈偵探找碴關」，集滿單島 3 枚金徽章即可解鎖傳說神獸。</p>
-        <div class="mc-xp-wrap">
-          <div class="mc-xp-label">
-            <span>⚔️ 冒險家經驗條（收集礦物徽章升級！）</span>
-            <span id="mc-xp-txt">Lv.1</span>
-          </div>
-          <div class="mc-xp-bar"><div class="mc-xp-fill" id="mc-xp-fill" style="width:10%"></div></div>
+        <div>
+          <div class="trainer-chip"><span id="hero-role-label">🎒 訓練家</span>：<span id="home-trainer-name">尚未設定</span></div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;" id="hero-sub">點擊地圖上的島嶼開始特訓，或挑戰右上角「期末冠軍賽」賺免費扭蛋！</div>
         </div>
       </div>
-      <div class="stats-mini">
-        <div class="stat-box"><div class="num" id="st-badges">0</div><div class="lbl" id="lbl-badges">獲得徽章</div></div>
-        <div class="stat-box"><div class="num" id="st-answered">0</div><div class="lbl">累計答題</div></div>
-        <div class="stat-box"><div class="num" id="st-acc">0%</div><div class="lbl">總正確率</div></div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button class="pill-btn ticket-pill" id="btn-home-gacha" onclick="openTicketGacha()">🎰 免費扭蛋：<span id="st-tickets">0</span> 張</button>
+        <div class="stat-box" style="padding:6px 10px;min-width:68px;"><div class="num" id="st-badges" style="font-size:1.08rem;">0</div><div class="lbl" id="lbl-badges">徽章</div></div>
+        <div class="stat-box" style="padding:6px 10px;min-width:68px;"><div class="num" id="st-acc" style="font-size:1.08rem;">0%</div><div class="lbl">正確率</div></div>
+        <button class="pill-btn" id="btn-map-mode" onclick="toggleHomeLayout()">📋 清單</button>
       </div>
     </div>
 
-    <div class="section-title" id="map-section-title">🗺️ 數學道館地圖</div>
-    <div class="island-grid" id="island-grid"></div>
+    <!-- INTERACTIVE WORLD MAP -->
+    <div id="home-map-container">
+      <div class="world-map-wrap" id="world-map-wrap">
+        <img class="world-map-bg" id="world-map-img" src="images/poke_world_map.jpg" alt="冒險世界地圖"
+          onerror="this.style.opacity='0.15'">
+        <div id="world-map-pins"></div>
+        <div class="map-footer-tip" id="map-footer-tip">🎯 點擊地圖上的島嶼開始特訓 ｜ 挑戰右上角「🏆 期末冠軍賽」賺免費扭蛋抽新角色！</div>
+      </div>
+    </div>
+
+    <!-- OPTIONAL LIST FALLBACK -->
+    <div id="home-list-container" class="hidden">
+      <div class="section-title" id="map-section-title">🗺️ 數學道館地圖</div>
+      <div class="island-grid" id="island-grid"></div>
+    </div>
+  </section>
+
+  <!-- FINAL EXAM VIEW (20 / 25 QUESTIONS MOCK EXAM) -->
+  <section id="view-exam" class="hidden">
+    <div class="battle-header">
+      <button class="pill-btn" onclick="if(confirm('確定要退出模擬考嗎？目前作答不會計分。')) showView('home')">← 退出模擬考</button>
+      <div style="font-weight:900;font-size:1.02rem;" id="exam-header-title">📝 五上數學期末模擬考</div>
+      <span class="combo-pill" id="exam-progress-pill">已作答 0 / 20</span>
+      <button class="submit-btn" style="padding:8px 16px;font-size:0.9rem;" onclick="submitFinalExam()">✅ 交卷批改</button>
+    </div>
+    <div class="exam-nav-bar" id="exam-nav-bar"></div>
+    <div id="exam-body"></div>
   </section>
 
   <!-- ISLAND DETAIL VIEW -->
@@ -1108,6 +1263,12 @@
       <p id="strict-desc" style="margin:8px 0 0;font-size:0.8rem;color:var(--muted);">防猜模式開啟時：第 1 次答錯不顯示答案且強制重算；愛心用完「不會退關」，而是觸發「夥伴補血救援」答對 1 題暖身題即可原地滿血繼續！</p>
     </div>
 
+    <div class="card" style="background:#faf8f4;box-shadow:none;margin-bottom:14px;padding:14px;">
+      <div style="font-weight:800;margin-bottom:8px;">🏆 期末冠軍賽／模擬考出題範圍</div>
+      <div id="parent-exam-units" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+      <p style="margin:6px 0 0;font-size:0.78rem;color:var(--muted);">勾選的單元會自動平均分配進「10 題混合挑戰」與「20 / 25 題期末模擬考」中。</p>
+    </div>
+
     <div style="font-weight:800;margin-bottom:6px;">📊 各單元正確率統計</div>
     <table class="stats-table" id="parent-stats-table"></table>
 
@@ -1168,6 +1329,29 @@
     <p id="gacha-sub" style="margin:0 0 8px;font-size:0.88rem;color:var(--muted);"></p>
     <div class="gacha-stage" id="gacha-stage"></div>
     <div id="gacha-actions"></div>
+  </div>
+</div>
+
+<!-- FINAL CHAMPIONSHIP MODAL -->
+<div class="modal-backdrop" id="modal-final">
+  <div class="modal" style="text-align:center;max-width:480px;">
+    <button class="modal-close" onclick="closeModal('modal-final')">✕</button>
+    <h2 id="final-modal-title" style="margin-bottom:6px;">🏆 期末冠軍賽：全單元混合大挑戰</h2>
+    <p id="final-modal-scope" style="font-size:0.86rem;color:var(--muted);margin-top:0;"></p>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;">
+      <button class="star-btn" style="padding:14px 16px;border-color:#2b82c9;background:#edf6fc;" onclick="startFinalMixed(10)">
+        <span style="text-align:left;"><strong>⚡ 一般混合挑戰（10 題）</strong><br><span style="font-size:0.78rem;color:var(--muted);">跨單元暖身，保有補血救援與連擊大絕招</span></span>
+        <span class="tag" style="background:#ffe066;color:#6e4500;font-weight:900;">送 1 張扭蛋券</span>
+      </button>
+      <button class="star-btn" style="padding:14px 16px;border-color:#d99b26;background:#fdf6e3;" onclick="startFinalExam(20)">
+        <span style="text-align:left;"><strong>📝 完整期末模擬考（20 題・每題 5 分）</strong><br><span style="font-size:0.78rem;color:var(--muted);">真實考場手感！可自由跳題檢查，交卷後批改＋錯題清單</span></span>
+        <span class="tag" style="background:#ffe066;color:#6e4500;font-weight:900;">送 2 張扭蛋券</span>
+      </button>
+      <button class="star-btn" style="padding:14px 16px;border-color:#7c5cbf;background:#f4f0fb;" onclick="startFinalExam(25)">
+        <span style="text-align:left;"><strong>👑 終極期末模擬考（25 題・每題 4 分）</strong><br><span style="font-size:0.78rem;color:var(--muted);">滿分 100 分完整試卷，80 分以上再蓋「特優」印章＋送寶物！</span></span>
+        <span class="tag" style="background:#ffe066;color:#6e4500;font-weight:900;">送 2 張扭蛋券</span>
+      </button>
+    </div>
   </div>
 </div>
 
@@ -1505,23 +1689,34 @@ const GACHA_MACHINE_POKE_SVG = `<svg viewBox="0 0 120 120" width="120" height="1
 let activeGachaSource = null;
 let activeGachaPreview = false;
 
+function openTicketGacha() {
+  if ((state.gachaTickets || 0) <= 0) {
+    alert("目前沒有免費扭蛋券喔！\n去挑戰地圖右上角的「🏆 期末冠軍賽」或把寶物集滿 3 個就能轉扭蛋！");
+    return;
+  }
+  openGachaModal("TICKET", false);
+}
+
 function openGachaModal(sourceId, isPreview = false) {
   activeGachaSource = sourceId;
   activeGachaPreview = isPreview;
   const isMc = currentTheme === "mc";
-  const srcItem = sourceId ? TREASURES.find(t => t.id === sourceId) : null;
-  const srcName = srcItem ? (isMc ? srcItem.nameMc : srcItem.namePoke) : "測試代幣";
-  const srcIcon = srcItem ? (isMc ? srcItem.iconMc : srcItem.iconPoke) : "🪙";
+  const isTicket = sourceId === "TICKET";
+  const srcItem = (!isTicket && sourceId) ? TREASURES.find(t => t.id === sourceId) : null;
+  const srcName = isTicket ? "免費扭蛋券" : (srcItem ? (isMc ? srcItem.nameMc : srcItem.namePoke) : "測試代幣");
+  const srcIcon = isTicket ? "🎟️" : (srcItem ? (isMc ? srcItem.iconMc : srcItem.iconPoke) : "🪙");
 
   document.getElementById("gacha-title").textContent = isMc ? "🎰 紅石神秘扭蛋機" : "🎰 精靈球神秘扭蛋機";
   document.getElementById("gacha-sub").textContent = isPreview
-    ? "【家長預覽模式】免費體驗轉扭蛋與開蛋驚喜（不會扣寶物也不會寫入存檔）"
-    : `消耗 3 個 ${srcIcon} ${srcName}，轉出「扭蛋限定神話寶物」或「未收集新寶物」！`;
+    ? "【家長預覽模式】免費體驗轉扭蛋（含 6 隻限定新角色與✨異色閃光彩蛋）"
+    : (isTicket
+      ? `消耗 1 張 ${srcIcon} 免費扭蛋券（剩餘 ${state.gachaTickets || 0} 張），有機會抽到「限定新角色、✨異色閃光版」或神話寶物！`
+      : `消耗 3 個 ${srcIcon} ${srcName}，有機會抽到「限定新角色、✨異色閃光版」或神話寶物！`);
 
   document.getElementById("gacha-stage").innerHTML = `
     <div class="gacha-machine-box" id="gacha-machine-box">${isMc ? GACHA_MACHINE_MC_SVG : GACHA_MACHINE_POKE_SVG}</div>
     <div id="gacha-status-txt" style="margin-top:8px;font-weight:800;font-size:0.92rem;color:var(--muted);">
-      ${isMc ? "拉下紅石拉桿，看看會掉出什麼神話方塊！" : "轉動金色把手，看看會轉出什麼夢幻寶物！"}
+      ${isMc ? "拉下紅石拉桿，看看會掉出新夥伴還是神話方塊！" : "轉動金色把手，看看會轉出新精靈還是夢幻寶物！"}
     </div>`;
 
   document.getElementById("gacha-actions").innerHTML = `
@@ -1531,31 +1726,29 @@ function openGachaModal(sourceId, isPreview = false) {
 }
 
 function drawGachaPrizes() {
+  const unownedChars = GACHA_CHAR_KEYS.filter(k => !isCreatureOwned(k));
+  const nonShinyChars = ALL_CREATURE_KEYS.filter(k => isCreatureOwned(k) && !isCreatureShiny(k));
   const mythics = TREASURES.filter(t => t.gachaOnly);
   const unownedMythics = mythics.filter(t => !isTreasureUnlocked(t.id));
   const regulars = TREASURES.filter(t => !t.gachaOnly);
   const unownedRegulars = regulars.filter(t => !isTreasureUnlocked(t.id));
-  const rareOrLeg = regulars.filter(t => t.rarity === "rare" || t.rarity === "legend");
 
   const roll = Math.random();
-  // 15% Double Jackpot!
-  if (roll < 0.15) {
-    const p1 = unownedMythics.length ? pick(unownedMythics) : (unownedRegulars.length ? pick(unownedRegulars) : pick(mythics));
-    const p2 = pick(rareOrLeg.filter(x => x.id !== p1.id));
-    return { isDouble: true, items: [p1, p2] };
+  // 50% Character Gacha! (Prioritize unowned new characters, 22% chance Shiny!)
+  if (roll < 0.50) {
+    const charKey = unownedChars.length ? pick(unownedChars) : pick(GACHA_CHAR_KEYS);
+    const shiny = Math.random() < 0.22 || (!unownedChars.length && nonShinyChars.length > 0 && Math.random() < 0.45);
+    return { isDouble: false, items: [{ kind: "char", charKey, shiny }] };
   }
-  // 38% Mythic Exclusive!
-  if (roll < 0.53) {
-    const p = unownedMythics.length ? pick(unownedMythics) : pick(mythics);
-    return { isDouble: false, items: [p] };
+  // 15% Double Jackpot (1 Character + 1 Mythic/Rare Treasure)
+  if (roll < 0.65) {
+    const charKey = unownedChars.length ? pick(unownedChars) : pick(GACHA_CHAR_KEYS);
+    const t = unownedMythics.length ? pick(unownedMythics) : pick(mythics);
+    return { isDouble: true, items: [{ kind: "char", charKey, shiny: Math.random() < 0.2 }, { kind: "treasure", treasure: t }] };
   }
-  // 47% Guaranteed New Regular (or Mythic if all regular owned)
-  if (unownedRegulars.length) {
-    const unownedHigh = unownedRegulars.filter(t => t.rarity === "legend" || t.rarity === "rare");
-    const p = unownedHigh.length ? pick(unownedHigh) : pick(unownedRegulars);
-    return { isDouble: false, items: [p] };
-  }
-  return { isDouble: false, items: [pick(mythics)] };
+  // 35% Mythic / Guaranteed New Treasure
+  const t = unownedMythics.length ? pick(unownedMythics) : (unownedRegulars.length ? pick(unownedRegulars) : pick(mythics));
+  return { isDouble: false, items: [{ kind: "treasure", treasure: t }] };
 }
 
 function spinGacha() {
@@ -1564,14 +1757,17 @@ function spinGacha() {
   btn.disabled = true;
   document.getElementById("btn-gacha-close").disabled = true;
 
-  if (!activeGachaPreview && activeGachaSource) {
-    if (!state.treasures || (state.treasures[activeGachaSource] || 0) < 3) {
-      alert("寶物數量不足 3 個喔！");
-      closeModal("modal-gacha");
-      return;
+  if (!activeGachaPreview) {
+    if (activeGachaSource === "TICKET") {
+      if ((state.gachaTickets || 0) <= 0) { alert("免費扭蛋券不足！"); closeModal("modal-gacha"); return; }
+      state.gachaTickets--;
+    } else if (activeGachaSource) {
+      if (!state.treasures || (state.treasures[activeGachaSource] || 0) < 3) {
+        alert("寶物數量不足 3 個喔！"); closeModal("modal-gacha"); return;
+      }
+      state.treasures[activeGachaSource] -= 3;
+      state.treasuresUnlocked[activeGachaSource] = true;
     }
-    state.treasures[activeGachaSource] -= 3;
-    state.treasuresUnlocked[activeGachaSource] = true;
   }
 
   sfxGachaCrank();
@@ -1583,34 +1779,47 @@ function spinGacha() {
   setTimeout(() => {
     const isMc = currentTheme === "mc";
     const result = drawGachaPrizes();
-    const newFlags = [];
-    if (!activeGachaPreview) {
-      if (!state.treasures) state.treasures = {};
-      if (!state.treasuresUnlocked) state.treasuresUnlocked = {};
-      result.items.forEach(item => {
-        newFlags.push(!isTreasureUnlocked(item.id));
+    const cardsHTML = result.items.map(entry => {
+      if (entry.kind === "char") {
+        const k = entry.charKey;
+        const wasOwned = isCreatureOwned(k);
+        const wasShiny = isCreatureShiny(k);
+        if (!activeGachaPreview) {
+          if (!state.gachaChars) state.gachaChars = {};
+          if (!state.shinyCreatures) state.shinyCreatures = {};
+          state.gachaChars[k] = true;
+          if (entry.shiny) state.shinyCreatures[k] = true;
+        }
+        const base = (isMc ? CREATURES_MC[k] : CREATURES_POKE[k]);
+        const svgHTML = entry.shiny ? `<div class="shiny-svg" style="width:76px;height:76px;margin:0 auto;">${base.svg}</div>` : `<div style="width:76px;height:76px;margin:0 auto;">${base.svg}</div>`;
+        return `<div class="gacha-prize-card" style="${entry.shiny ? 'background:linear-gradient(135deg,#fffdf0,#f5eeff,#edf8ff);' : ''}">
+          ${svgHTML}
+          <div style="font-size:1.1rem;font-weight:900;margin-top:6px;">${entry.shiny ? '✨ ' : ''}${base.name} ${!wasOwned ? '<span class="new-pill">NEW角色!</span>' : (entry.shiny && !wasShiny ? '<span class="new-pill">閃光覺醒!</span>' : '')}</div>
+          ${entry.shiny ? '<div class="shiny-badge">✨ 稀有異色閃光版！</div>' : '<span class="rarity-tag rarity-mythic">🌟 扭蛋限定夥伴</span>'}
+        </div>`;
+      }
+      const item = entry.treasure;
+      const isNew = !isTreasureUnlocked(item.id);
+      if (!activeGachaPreview) {
+        if (!state.treasures) state.treasures = {};
+        if (!state.treasuresUnlocked) state.treasuresUnlocked = {};
         state.treasures[item.id] = (state.treasures[item.id] || 0) + 1;
         state.treasuresUnlocked[item.id] = true;
-      });
-      syncUpload();
-    } else {
-      result.items.forEach(() => newFlags.push(true));
-    }
-
-    sfxFanfare();
-    spawnParticles(isMc ? ["💎","🟪","⭐","✨","🎉"] : ["🌠","🌈","✨","🌟","🎉"], 34);
-
-    const cardsHTML = result.items.map((item, idx) => {
+      }
       const icon = isMc ? item.iconMc : item.iconPoke;
       const name = isMc ? item.nameMc : item.namePoke;
       const rarCls = item.rarity === "mythic" ? "rarity-mythic" : item.rarity === "legend" ? "rarity-legend" : item.rarity === "rare" ? "rarity-rare" : "rarity-common";
       const rarTxt = item.rarity === "mythic" ? "🌌 神話限定" : item.rarity === "legend" ? "🌟 傳說" : item.rarity === "rare" ? "✨ 稀有" : "普通";
       return `<div class="gacha-prize-card">
         <div class="gacha-capsule">${icon}</div>
-        <div style="font-size:1.1rem;font-weight:900;">${name} ${newFlags[idx] ? '<span class="new-pill">NEW!</span>' : ''}</div>
+        <div style="font-size:1.1rem;font-weight:900;">${name} ${isNew ? '<span class="new-pill">NEW!</span>' : ''}</div>
         <span class="rarity-tag ${rarCls}">${rarTxt}</span>
       </div>`;
     }).join("");
+
+    if (!activeGachaPreview) syncUpload();
+    sfxFanfare();
+    spawnParticles(isMc ? ["💎","🟪","⭐","✨","🎉"] : ["🌠","🌈","✨","🌟","🎉"], 36);
 
     document.getElementById("gacha-stage").innerHTML = `
       <div style="font-weight:900;font-size:1.05rem;color:#c96b00;margin-bottom:6px;">
@@ -1619,7 +1828,7 @@ function spinGacha() {
       ${cardsHTML}`;
 
     document.getElementById("gacha-actions").innerHTML = `
-      <button class="submit-btn" style="width:100%;" onclick="closeModal('modal-gacha');if(currentView==='dex')renderDex();">收進神秘寶物櫃！</button>`;
+      <button class="submit-btn" style="width:100%;" onclick="closeModal('modal-gacha');if(currentView==='dex')renderDex();if(currentView==='home')renderHome();">收進圖鑑收藏！</button>`;
     document.getElementById("btn-gacha-close").disabled = false;
   }, 1350);
 }
@@ -1775,7 +1984,7 @@ let activeRescueQ = null;
 function openRescueModal() {
   clearCooldown();
   const isMc = currentTheme === "mc";
-  const pet = getCreature(battle.mode === "detective" ? "fire" : battle.gymKey);
+  const pet = getCreature(getActivePartnerKey());
   activeRescueQ = getRescueWarmup(battle.islandId);
 
   document.getElementById("rescue-title").textContent = isMc ? "🍎 夥伴補血救援！（金蘋果支援）" : "🍓 夥伴補血救援！（樹果支援）";
@@ -1907,15 +2116,85 @@ const CREATURES_MC = {
   leg_ops: { name: "紅石巨傀儡", type: "紅石機關城 Boss", svg: `<svg viewBox="0 0 100 100"><rect x="20" y="16" width="60" height="62" fill="#9ea3a8" stroke="#3a3d40" stroke-width="4"/><rect x="30" y="30" width="12" height="10" fill="#e03131"/><rect x="58" y="30" width="12" height="10" fill="#e03131"/><rect x="44" y="42" width="12" height="20" fill="#7a7e82" stroke="#3a3d40" stroke-width="2"/><path d="M22,26 L38,44 M78,26 L62,44 M30,66 L70,66" stroke="#e03131" stroke-width="4"/></svg>` }
 };
 
+// 6 Gacha-Exclusive Characters (g1 ~ g6)
+Object.assign(CREATURES_POKE, {
+  g1: { name: "星光獨角獸", type: "扭蛋限定・幻獸", gachaChar: true, svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="56" r="26" fill="#f8f0ff" stroke="#9c6ade" stroke-width="3"/><polygon points="50,8 43,34 57,34" fill="#ffd43b" stroke="#c99212" stroke-width="2"/><ellipse cx="32" cy="36" rx="7" ry="12" fill="#e5c8ff"/><ellipse cx="68" cy="36" rx="7" ry="12" fill="#e5c8ff"/><circle cx="40" cy="54" r="4.5" fill="#4c2a85"/><circle cx="60" cy="54" r="4.5" fill="#4c2a85"/><path d="M45,64 Q50,69 55,64" stroke="#4c2a85" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="24" cy="64" r="6" fill="#ff99c8" opacity="0.7"/><circle cx="76" cy="64" r="6" fill="#99e2ff" opacity="0.7"/></svg>` },
+  g2: { name: "雷電小貓", type: "扭蛋限定・電系", gachaChar: true, svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="56" r="27" fill="#ffe066" stroke="#c99212" stroke-width="3"/><polygon points="26,40 20,16 42,30" fill="#f5b82e"/><polygon points="74,40 80,16 58,30" fill="#f5b82e"/><circle cx="39" cy="52" r="4.5" fill="#2c3338"/><circle cx="61" cy="52" r="4.5" fill="#2c3338"/><circle cx="30" cy="60" r="5" fill="#ff6b6b" opacity="0.75"/><circle cx="70" cy="60" r="5" fill="#ff6b6b" opacity="0.75"/><path d="M45,60 Q50,64 55,60" stroke="#2c3338" stroke-width="2.5" fill="none"/></svg>` },
+  g3: { name: "水晶企鵝", type: "扭蛋限定・冰系", gachaChar: true, svg: `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="56" rx="28" ry="30" fill="#4dabf7" stroke="#1c7ed6" stroke-width="3"/><ellipse cx="50" cy="62" rx="18" ry="20" fill="#fff"/><circle cx="40" cy="48" r="4" fill="#2c3338"/><circle cx="60" cy="48" r="4" fill="#2c3338"/><polygon points="45,54 55,54 50,62" fill="#ffa94d"/><polygon points="50,16 42,28 58,28" fill="#a5d8ff"/></svg>` },
+  g4: { name: "暗影小龍", type: "扭蛋限定・龍系", gachaChar: true, svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="56" r="26" fill="#5c4d7d" stroke="#2d2342" stroke-width="3"/><polygon points="24,42 10,24 34,34" fill="#845ef7"/><polygon points="76,42 90,24 66,34" fill="#845ef7"/><circle cx="40" cy="52" r="5" fill="#ffd43b"/><circle cx="60" cy="52" r="5" fill="#ffd43b"/><circle cx="40" cy="52" r="2.2" fill="#23272a"/><circle cx="60" cy="52" r="2.2" fill="#23272a"/><path d="M44,65 Q50,69 56,65" stroke="#fff" stroke-width="2.5" fill="none"/></svg>` },
+  g5: { name: "櫻花精靈", type: "扭蛋限定・妖精", gachaChar: true, svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="56" r="25" fill="#ffc9de" stroke="#e64980" stroke-width="3"/><circle cx="34" cy="30" r="10" fill="#ff87b2"/><circle cx="66" cy="30" r="10" fill="#ff87b2"/><circle cx="50" cy="24" r="10" fill="#ffa8c9"/><circle cx="41" cy="54" r="4" fill="#5c1a36"/><circle cx="59" cy="54" r="4" fill="#5c1a36"/><path d="M46,62 Q50,66 54,62" stroke="#5c1a36" stroke-width="2.5" fill="none"/></svg>` },
+  g6: { name: "太陽神鳥", type: "扭蛋限定・傳說", gachaChar: true, svg: `<svg viewBox="0 0 100 100"><path d="M10,48 Q30,16 50,38 Q70,16 90,48 Q70,66 50,58 Q30,66 10,48 Z" fill="#ff922b" stroke="#d9480f" stroke-width="2.5"/><circle cx="50" cy="50" r="18" fill="#ffd43b"/><circle cx="43" cy="47" r="3.5" fill="#2c3338"/><circle cx="57" cy="47" r="3.5" fill="#2c3338"/><polygon points="46,53 54,53 50,60" fill="#e8590c"/></svg>` }
+});
+
+Object.assign(CREATURES_MC, {
+  g1: { name: "粉紅美西螈", type: "扭蛋限定・深海", gachaChar: true, svg: `<svg viewBox="0 0 100 100"><rect x="22" y="28" width="56" height="46" fill="#ff9ec4" stroke="#b54372" stroke-width="4"/><rect x="8" y="34" width="14" height="8" fill="#e64980"/><rect x="8" y="48" width="14" height="8" fill="#e64980"/><rect x="78" y="34" width="14" height="8" fill="#e64980"/><rect x="78" y="48" width="14" height="8" fill="#e64980"/><rect x="32" y="44" width="8" height="8" fill="#23272a"/><rect x="60" y="44" width="8" height="8" fill="#23272a"/><rect x="44" y="56" width="12" height="5" fill="#b54372"/></svg>` },
+  g2: { name: "光之悅靈", type: "扭蛋限定・精靈", gachaChar: true, svg: `<svg viewBox="0 0 100 100"><rect x="26" y="24" width="48" height="48" fill="#5ce1e6" stroke="#188894" stroke-width="4"/><polygon points="26,44 8,28 26,60" fill="#a8f5f7" stroke="#188894" stroke-width="2.5"/><polygon points="74,44 92,28 74,60" fill="#a8f5f7" stroke="#188894" stroke-width="2.5"/><rect x="36" y="40" width="8" height="12" fill="#fff"/><rect x="56" y="40" width="8" height="12" fill="#fff"/></svg>` },
+  g3: { name: "終界使者", type: "扭蛋限定・終界", gachaChar: true, svg: `<svg viewBox="0 0 100 100"><rect x="22" y="20" width="56" height="58" fill="#1b1b22" stroke="#000" stroke-width="4"/><rect x="28" y="44" width="16" height="8" fill="#e599f7"/><rect x="33" y="44" width="6" height="8" fill="#9c36b5"/><rect x="56" y="44" width="16" height="8" fill="#e599f7"/><rect x="61" y="44" width="6" height="8" fill="#9c36b5"/></svg>` },
+  g4: { name: "南瓜雪傀儡", type: "扭蛋限定・雪原", gachaChar: true, svg: `<svg viewBox="0 0 100 100"><rect x="24" y="18" width="52" height="44" fill="#f08c00" stroke="#7a4100" stroke-width="4"/><rect x="34" y="30" width="9" height="9" fill="#2b1800"/><rect x="57" y="30" width="9" height="9" fill="#2b1800"/><rect x="36" y="46" width="28" height="7" fill="#2b1800"/><rect x="28" y="62" width="44" height="24" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/></svg>` },
+  g5: { name: "深暗監守者", type: "扭蛋限定・傳說", gachaChar: true, svg: `<svg viewBox="0 0 100 100"><rect x="22" y="22" width="56" height="58" fill="#133a44" stroke="#081c22" stroke-width="4"/><rect x="10" y="16" width="14" height="18" fill="#22b8cf"/><rect x="76" y="16" width="14" height="18" fill="#22b8cf"/><rect x="34" y="46" width="32" height="20" fill="#15aabf" stroke="#66d9e8" stroke-width="2.5"/></svg>` },
+  g6: { name: "骷髏弓箭手", type: "扭蛋限定・射手", gachaChar: true, svg: `<svg viewBox="0 0 100 100"><rect x="22" y="20" width="56" height="58" fill="#e2e6ea" stroke="#495057" stroke-width="4"/><rect x="30" y="40" width="14" height="10" fill="#212529"/><rect x="56" y="40" width="14" height="10" fill="#212529"/><rect x="45" y="52" width="10" height="7" fill="#495057"/><rect x="32" y="64" width="36" height="7" fill="#212529"/></svg>` }
+});
+
+const ALL_CREATURE_KEYS = ["fire","water","grass","detective","leg_ops","leg_fraction","leg_geometry","leg_time","leg_cube","g1","g2","g3","g4","g5","g6"];
+const GACHA_CHAR_KEYS = ["g1","g2","g3","g4","g5","g6"];
+
+const EVO_NAMES = {
+  poke: {
+    fire: ["炎尾狐", "烈焰狐", "九尾神狐"],
+    water: ["泡泡龜", "水砲龜", "蒼海巨龜"],
+    grass: ["葉耳兔", "疾風草兔", "森之聖兔"]
+  },
+  mc: {
+    fire: ["熔岩小史萊姆", "烈焰史萊姆", "附魔岩漿王"],
+    water: ["海洋方塊龜", "裝甲方塊龜", "鑽石海龜王"],
+    grass: ["叢林方塊兔", "黃金跳躍兔", "附魔叢林王"]
+  }
+};
+
+function getTotalRightAnswers() {
+  return Object.values(state.stats || {}).reduce((sum, s) => sum + (s.right || 0), 0);
+}
+function getEvoStage() {
+  const r = getTotalRightAnswers();
+  return r >= 80 ? 3 : r >= 30 ? 2 : 1;
+}
+function isCreatureOwned(k) {
+  if (["fire","water","grass"].includes(k)) return true;
+  if (k === "detective") return Object.values(state.detective || {}).some(v => v > 0);
+  if (k.startsWith("leg_")) return !!(state.legendaries && state.legendaries[k]);
+  return !!(state.gachaChars && state.gachaChars[k]);
+}
+function isCreatureShiny(k) {
+  return !!(state.shinyCreatures && state.shinyCreatures[k]);
+}
+function getActivePartnerKey() {
+  const k = state.activePartner || "fire";
+  return isCreatureOwned(k) ? k : "fire";
+}
 function getCreature(k) {
-  return (currentTheme === "mc" ? CREATURES_MC[k] : CREATURES_POKE[k]) || CREATURES_POKE.fire;
+  const isMc = currentTheme === "mc";
+  const base = (isMc ? CREATURES_MC[k] : CREATURES_POKE[k]) || CREATURES_POKE.fire;
+  let name = base.name;
+  let type = base.type;
+  let svg = base.svg;
+  if (["fire","water","grass"].includes(k)) {
+    const stg = getEvoStage();
+    name = (isMc ? EVO_NAMES.mc[k] : EVO_NAMES.poke[k])[stg - 1];
+    if (stg === 2) type = base.type + "・二階進化";
+    if (stg === 3) type = base.type + "・究極體 👑";
+  }
+  if (isCreatureShiny(k)) {
+    name = "✨ " + name;
+    svg = `<div class="shiny-svg" style="width:100%;height:100%;">${svg}</div>`;
+  }
+  return { name, type, svg, rawSvg: base.svg };
 }
 
 // ================= ISLANDS / BIOMES METADATA =================
 const ISLANDS = [
   {
     id: "ops", namePoke: "雷電齒輪廠", nameMc: "紅石機關城",
-    icon: "⚡", unit: "整數四則計算（南一五上第七單元）", legendary: "leg_ops",
+    icon: "⚡", unit: "整數四則計算", legendary: "leg_ops",
     gyms: [
       { key: "fire", namePoke: "電光爐道館", nameMc: "紅石中繼站", desc: "7-1 連除性質、連減簡算與四則順序" },
       { key: "water", namePoke: "冷卻槽道館", nameMc: "發射器陣列", desc: "7-4 分配律與 7-5 湊整簡化計算" },
@@ -1978,12 +2257,10 @@ function applyThemeUI() {
   document.getElementById("brand-title").textContent = isMc ? "五年級數學方塊聯盟" : "五年級數學道館聯盟";
   document.getElementById("btn-theme").textContent = isMc ? "🔴 切換精靈道館" : "⛏️ 切換麥塊風格";
   document.getElementById("btn-dex-nav").textContent = isMc ? "💎 礦物圖鑑" : "🏆 徽章圖鑑";
-  document.getElementById("hero-avatar").innerHTML = isMc ? MC_STEVE_HEAD : CREATURES_POKE.fire.svg;
-  document.getElementById("hero-role-label").textContent = isMc ? "⛏️ 方塊冒險家" : "🎒 訓練家";
-  document.getElementById("hero-heading").textContent = isMc ? "選擇生態域特訓，開採全部礦物徽章！" : "選擇挑戰島嶼，收集全部道館徽章！";
+  document.getElementById("hero-role-label").textContent = isMc ? "⛏️ 冒險家" : "🎒 訓練家";
   document.getElementById("hero-sub").textContent = isMc
-    ? "每個生態域都有「鐵錠 → 黃金 → 鑽石」階梯特訓與「紅石拆彈找碴關」，集滿 3 顆鑽石召喚終極 Boss！"
-    : "每座島嶼都有「三星階梯特訓」與「精靈偵探找碴關」，集滿單島 3 枚金徽章即可解鎖傳說神獸。";
+    ? "點擊地圖生態域特訓，或挑戰右上角「🏆 終界大決戰」賺免費扭蛋抽新角色！"
+    : "點擊地圖島嶼開始特訓，或挑戰右上角「🏆 期末冠軍賽」賺免費扭蛋抽新精靈！";
   document.getElementById("lbl-badges").textContent = isMc ? "礦物徽章" : "獲得徽章";
   document.getElementById("map-section-title").textContent = isMc ? "🗺️ 選擇生態域特訓（麥塊世界）" : "🗺️ 數學道館地圖（精靈世界）";
 }
@@ -2014,7 +2291,10 @@ function toggleTheme() {
 function defaultState() {
   return {
     unlockedCube: false, strictMode: true, maxHearts: 5, cooldownSec: 3, parentPin: "6666",
+    activePartner: "fire", gachaTickets: 1, homeLayout: "map",
+    examUnits: ["ops", "fraction", "geometry", "time"],
     badges: {}, detective: {}, legendaries: {}, treasures: {}, treasuresUnlocked: {},
+    gachaChars: {}, shinyCreatures: {}, finalWins: 0,
     stats: { ops:{right:0,total:0}, fraction:{right:0,total:0}, geometry:{right:0,total:0}, time:{right:0,total:0}, cube:{right:0,total:0} },
     updatedAt: 0
   };
@@ -2028,6 +2308,10 @@ function normalizeState(raw) {
   merged.legendaries = Object.assign({}, (raw && raw.legendaries) || {});
   merged.treasures = Object.assign({}, (raw && raw.treasures) || {});
   merged.treasuresUnlocked = Object.assign({}, (raw && raw.treasuresUnlocked) || {});
+  merged.gachaChars = Object.assign({}, (raw && raw.gachaChars) || {});
+  merged.shinyCreatures = Object.assign({}, (raw && raw.shinyCreatures) || {});
+  if (!Array.isArray(merged.examUnits) || merged.examUnits.length === 0) merged.examUnits = ["ops", "fraction", "geometry", "time"];
+  if (typeof merged.gachaTickets !== "number") merged.gachaTickets = 1;
   Object.keys(merged.treasures).forEach(k => { if (merged.treasures[k] > 0) merged.treasuresUnlocked[k] = true; });
   return merged;
 }
@@ -3021,25 +3305,93 @@ let activeIslandId = null;
 function showView(name) {
   clearCooldown();
   currentView = name;
-  ["home", "island", "battle", "dex"].forEach(v => document.getElementById("view-" + v).classList.toggle("hidden", v !== name));
+  ["home", "island", "battle", "dex", "exam"].forEach(v => {
+    const el = document.getElementById("view-" + v);
+    if (el) el.classList.toggle("hidden", v !== name);
+  });
   if (name === "home") renderHome();
   if (name === "island") renderIsland(activeIslandId);
   if (name === "dex") renderDex();
   window.scrollTo(0, 0);
 }
 
+function toggleHomeLayout() {
+  state.homeLayout = state.homeLayout === "list" ? "map" : "list";
+  saveLocal();
+  renderHome();
+}
+
+const MAP_COORDS = {
+  ops:      { left: 19, top: 47 },
+  fraction: { left: 37, top: 24 },
+  geometry: { left: 55, top: 47 },
+  time:     { left: 77, top: 75 },
+  cube:     { left: 23, top: 77 }
+};
+
 function renderHome() {
   const s = computeSummary(), isMc = currentTheme === "mc";
   document.getElementById("nav-trainer").textContent = currentPlayerId ? currentPlayerId.split("#")[0] : "未登入";
-  document.getElementById("home-trainer-name").textContent = currentPlayerId || "尚未登入（點擊右上角報到）";
+  document.getElementById("home-trainer-name").textContent = currentPlayerId ? currentPlayerId.split("#")[0] : "尚未登入";
   document.getElementById("st-badges").textContent = s.badgeCount;
-  document.getElementById("st-answered").textContent = s.totalAnswered;
   document.getElementById("st-acc").textContent = s.overallAcc;
 
-  const lv = 1 + Math.floor(s.badgeCount / 2);
-  const pct = Math.min(100, Math.max(8, Math.round((s.badgeCount / 50) * 100)));
-  document.getElementById("mc-xp-txt").textContent = `Lv.${lv}（已收集 ${s.badgeCount} 枚）`;
-  document.getElementById("mc-xp-fill").style.width = pct + "%";
+  // Active Partner + Evolution Bar
+  const pKey = getActivePartnerKey();
+  const partner = getCreature(pKey);
+  const totalRight = getTotalRightAnswers();
+  const stg = getEvoStage();
+  const nextTarget = stg === 1 ? 30 : stg === 2 ? 80 : 80;
+  const evoPct = stg === 3 ? 100 : Math.min(100, Math.max(8, Math.round((totalRight / nextTarget) * 100)));
+  document.getElementById("hero-avatar").innerHTML = partner.svg;
+  document.getElementById("hero-partner-name").textContent = partner.name;
+  document.getElementById("hero-partner-evo").textContent = stg === 3 ? "👑究極" : stg === 2 ? "⭐二階" : "Lv." + (1 + Math.floor(totalRight / 5));
+  document.getElementById("hero-evo-txt").textContent = stg === 3 ? `累計答對 ${totalRight} 題（已滿階！）` : `答對 ${totalRight}/${nextTarget} 題進化`;
+  document.getElementById("hero-evo-fill").style.width = evoPct + "%";
+
+  // Tickets Pill
+  const tks = state.gachaTickets || 0;
+  document.getElementById("st-tickets").textContent = tks;
+  document.getElementById("btn-home-gacha").classList.toggle("has-tickets", tks > 0);
+
+  // Map vs List layout
+  const isList = state.homeLayout === "list";
+  document.getElementById("home-map-container").classList.toggle("hidden", isList);
+  document.getElementById("home-list-container").classList.toggle("hidden", !isList);
+  document.getElementById("btn-map-mode").textContent = isList ? "🗺️ 地圖" : "📋 清單";
+
+  // Render World Map Image & Interactive Pins
+  const mapImg = document.getElementById("world-map-img");
+  mapImg.style.opacity = "1";
+  mapImg.src = isMc ? "images/mc_world_map.jpg" : "images/poke_world_map.jpg";
+  document.getElementById("map-footer-tip").textContent = isMc
+    ? "🎯 點擊地圖生態域開始特訓 ｜ 挑戰右上角「🏆 終界大決戰」賺免費扭蛋抽新角色！"
+    : "🎯 點擊地圖島嶼開始特訓 ｜ 挑戰右上角「🏆 期末冠軍賽」賺免費扭蛋抽新精靈！";
+
+  const pinsHTML = ISLANDS.map(isl => {
+    const pos = MAP_COORDS[isl.id] || { left: 50, top: 50 };
+    const locked = isl.id === "cube" && !state.unlockedCube;
+    const dotIcons = isl.gyms.map(g => {
+      const lv = state.badges[`${isl.id}_${g.key}`] || 0;
+      if (isMc) return lv === 3 ? "💎" : lv === 2 ? "🟨" : lv === 1 ? "⬜" : "▫️";
+      return lv === 3 ? "🥇" : lv === 2 ? "🥈" : lv === 1 ? "🥉" : "▫️";
+    }).join("") + ((state.detective[isl.id] || 0) > 0 ? (isMc ? "💚" : "🔍") : "");
+    return `<div class="map-pin ${locked ? 'locked' : ''}" style="left:${pos.left}%;top:${pos.top}%;"
+      onclick="${locked ? "alert('這區還沒教到喔！等老師教到後再請家長幫忙解鎖吧。')" : `openIsland('${isl.id}')`}">
+      <div class="pin-badge-box">
+        <div class="pin-title">${locked ? '🔒 ' : ''}${islandName(isl)}</div>
+        <div class="pin-sub">${isl.unit}</div>
+        <div class="pin-dots">${locked ? '待解鎖' : dotIcons}</div>
+      </div>
+    </div>`;
+  }).join("") + `<div class="map-pin pin-final" style="left:81%;top:24%;" onclick="openFinalModal()">
+      <div class="pin-badge-box">
+        <div class="pin-title">🏆 ${isMc ? '終界大決戰' : '期末冠軍賽'}</div>
+        <div class="pin-sub">10題暖身 / 20・25題模擬考</div>
+        <div class="pin-dots">🎰 完賽送免費扭蛋！</div>
+      </div>
+    </div>`;
+  document.getElementById("world-map-pins").innerHTML = pinsHTML;
 
   document.getElementById("island-grid").innerHTML = ISLANDS.map(isl => {
     const locked = isl.id === "cube" && !state.unlockedCube;
@@ -3178,7 +3530,7 @@ function startGym(islandId, gymKey, star) {
   setBattleBackdrop(islandId);
   document.getElementById("battle-title").textContent = `${islandName(isl)}・${gymName(gym)}`;
   document.getElementById("battle-sub").textContent = isMc ? (star===1?"★ 鐵錠級":star===2?"★★ 黃金級":"★★★ 鑽石級（手動填答＋弱點再戰）") : (star===1?"★ 見習級":star===2?"★★ 精英級":"★★★ 大師級（手動填答＋弱點再戰）");
-  document.getElementById("fighter-player").innerHTML = getCreature(gymKey).svg;
+  document.getElementById("fighter-player").innerHTML = getCreature(getActivePartnerKey()).svg;
   document.getElementById("fighter-boss").innerHTML = getCreature(isl.legendary).svg;
   showView("battle"); renderQuestion();
 }
@@ -3194,7 +3546,7 @@ function startDetective(islandId) {
   setBattleBackdrop(islandId);
   document.getElementById("battle-title").textContent = `${islandName(isl)}・${isMc ? "🧨 紅石陷阱拆除" : "🕵️ 精靈偵探挑戰"}`;
   document.getElementById("battle-sub").textContent = "5 回合不重複！找出哪一步有粗心錯誤，或判斷完全沒錯！";
-  document.getElementById("fighter-player").innerHTML = getCreature("fire").svg;
+  document.getElementById("fighter-player").innerHTML = getCreature(getActivePartnerKey()).svg;
   document.getElementById("fighter-boss").innerHTML = getCreature("detective").svg;
   showView("battle"); renderQuestion();
 }
@@ -3246,7 +3598,7 @@ function handleAttempt(isCorrect, nudgeText, fullHintText, wrongElement = null) 
   const pEl = document.getElementById("fighter-player"), bEl = document.getElementById("fighter-boss");
   pEl.classList.remove("hop","shake"); bEl.classList.remove("hop","shake"); void pEl.offsetWidth;
   const fb = document.getElementById("q-feedback");
-  const st = state.stats[battle.islandId];
+  const curQ = battle.queue[battle.idx]; const statId = (curQ && curQ.unitId) || battle.islandId; const st = state.stats[statId] || state.stats.ops;
 
   // CORRECT!
   if (isCorrect) {
@@ -3421,6 +3773,19 @@ function finishBattle(forcedFail = false) {
   const acc = battle.total ? Math.round((battle.right / battle.total) * 100) : 0;
   const passed = !forcedFail; // Completing all questions always earns the celebration & badge!
   const isPerfect = (battle.rescues === 0 && battle.hearts === battle.maxHearts && acc === 100);
+  const isMc = currentTheme === "mc";
+  if (battle.mode === "final_mixed") {
+    state.finalWins = (state.finalWins || 0) + 1;
+    state.gachaTickets = (state.gachaTickets || 0) + 1;
+    syncUpload();
+    runCelebration({
+      passed: true, forcedFail: false, isPerfect,
+      islandName: isMc ? "終界大決戰（10 題混合挑戰）" : "期末冠軍賽（10 題混合挑戰）",
+      badgeLabel: "👑 期末混合冠軍 ＋ 🎟️ 免費扭蛋券 ×1",
+      creatureKey: getActivePartnerKey(), unlockedLeg: false, acc, maxCombo: battle.maxCombo
+    });
+    return;
+  }
   const isl = ISLANDS.find(x => x.id === battle.islandId);
   let unlockedLeg = false;
   if (passed) {
@@ -3435,11 +3800,10 @@ function finishBattle(forcedFail = false) {
     }
   }
   syncUpload();
-  const isMc = currentTheme === "mc";
   runCelebration({
     passed, forcedFail, isPerfect, islandName: islandName(isl),
     badgeLabel: battle.mode === "detective" ? (isMc ? "💚 紅石拆彈綠寶石" : "🔍 金眼偵探徽章") : tierLabel(battle.star) + "徽章",
-    creatureKey: unlockedLeg ? isl.legendary : battle.gymKey, unlockedLeg, acc, maxCombo: battle.maxCombo
+    creatureKey: unlockedLeg ? isl.legendary : getActivePartnerKey(), unlockedLeg, acc, maxCombo: battle.maxCombo
   });
 }
 
@@ -3471,11 +3835,208 @@ function runCelebration(info) {
     el.innerHTML = `<div class="cert-card"><div class="cert-title">${isMc ? "💎 方塊冒險榮譽成就" : "🏅 道館榮譽通關證書"}</div><div style="width:76px;height:76px;margin:6px auto;">${pet.svg}</div><p style="margin:6px 0;font-weight:800;">${isMc ? "冒險家" : "訓練家"}：${currentPlayerId ? currentPlayerId.split("#")[0] : "冒險者"}</p><p style="margin:4px 0;">成功征服 <strong>${info.islandName}</strong></p><p style="margin:6px 0;font-size:1.05rem;">獲得：<strong>${info.badgeLabel}</strong></p>${info.isPerfect ? '<div class="perfect-stamp">🌟 滿血無傷・完美通關！</div>' : ''}<p style="margin:6px 0;font-size:0.88rem;color:var(--muted);">正確率 ${info.acc}% ｜ 最高連擊 ${info.maxCombo} Combo ｜ ☁️ 已同步雲端</p></div><button class="submit-btn" style="width:100%;" onclick="closeCelebration()">${isMc ? "收進礦物寶箱！" : "收進徽章牆！"}</button>`;
   }, 3700);
 }
-function closeCelebration() { closeModal("modal-cel"); if (battle) { battle = null; showView("island"); } }
+function closeCelebration() { closeModal("modal-cel"); if (battle) { const back = battle.mode === "final_mixed" ? "home" : "island"; battle = null; showView(back); } }
 function previewCelebration() {
   closeModal("modal-parent");
   const isMc = currentTheme === "mc";
   runCelebration({ passed: true, islandName: isMc ? "地獄岩漿礦坑" : "分數火山島", badgeLabel: isMc ? "💎 鑽石徽章（預覽模式）" : "🥇 金徽章（預覽模式）", creatureKey: "leg_fraction", unlockedLeg: true, acc: 100, maxCombo: 6 });
+}
+
+
+// ================= FINAL CHAMPIONSHIP & 20/25-Q MOCK EXAM ENGINE =================
+function getExamUnits() {
+  const valid = (state.examUnits || []).filter(id => ISLANDS.some(x => x.id === id));
+  return valid.length ? valid : ["ops", "fraction", "geometry", "time"];
+}
+
+function openFinalModal() {
+  const isMc = currentTheme === "mc";
+  const units = getExamUnits().map(id => {
+    const isl = ISLANDS.find(x => x.id === id);
+    return isl ? `${isl.icon}${islandName(isl)}` : id;
+  });
+  document.getElementById("final-modal-title").textContent = isMc ? "🏆 終界大決戰：全單元混合挑戰" : "🏆 期末冠軍賽：全單元混合挑戰";
+  document.getElementById("final-modal-scope").textContent = "目前考試範圍：" + units.join("、");
+  document.getElementById("modal-final").classList.add("show");
+}
+
+function buildMixedQueue(count, forceMCQ = false) {
+  const units = getExamUnits();
+  const list = [];
+  for (let i = 0; i < count; i++) {
+    const uid = units[i % units.length];
+    const gymKey = pick(["fire", "water", "grass"]);
+    const star = forceMCQ ? pick([1, 2]) : pick([1, 2, 2]);
+    const q = generateOne(uid, gymKey, star, false);
+    q.unitId = uid;
+    list.push(q);
+  }
+  return shuffle(list);
+}
+
+function startFinalMixed(count) {
+  closeModal("modal-final");
+  const queue = buildMixedQueue(count, false);
+  const maxH = state.maxHearts || 5;
+  battle = {
+    mode: "final_mixed", islandId: queue[0].unitId, gymKey: "fire", star: 2,
+    queue, idx: 0, right: 0, total: 0, combo: 0, maxCombo: 0,
+    hearts: maxH, maxHearts: maxH, rescues: 0,
+    luckyChestShown: false, luckyChestTargetIdx: randInt(2, 6), qAttempts: 0, answered: false
+  };
+  const isMc = currentTheme === "mc";
+  setBattleBackdrop(queue[0].unitId);
+  document.getElementById("battle-title").textContent = isMc ? "🏆 終界大決戰・混合挑戰" : "🏆 期末冠軍賽・混合挑戰";
+  document.getElementById("battle-sub").textContent = `全單元隨機 ${count} 題｜完賽即送 🎟️ 免費扭蛋券 ×1！`;
+  document.getElementById("fighter-player").innerHTML = getCreature(getActivePartnerKey()).svg;
+  document.getElementById("fighter-boss").innerHTML = getCreature("leg_ops").svg;
+  showView("battle");
+  renderQuestion();
+}
+
+let exam = null;
+function startFinalExam(count) {
+  closeModal("modal-final");
+  const queue = buildMixedQueue(count, true);
+  exam = { count, queue, answers: new Array(count).fill(null), idx: 0, submitted: false };
+  const isMc = currentTheme === "mc";
+  document.getElementById("exam-header-title").textContent = isMc ? `📝 終界期末模擬考（${count} 題）` : `📝 五上數學期末模擬考（${count} 題）`;
+  showView("exam");
+  renderExamQuestion();
+}
+
+function renderExamNav() {
+  const answeredCnt = exam.answers.filter(a => a !== null).length;
+  document.getElementById("exam-progress-pill").textContent = `已作答 ${answeredCnt} / ${exam.count}`;
+  document.getElementById("exam-nav-bar").innerHTML = exam.queue.map((_, i) => {
+    const cls = (i === exam.idx ? " current" : "") + (exam.answers[i] !== null ? " answered" : "");
+    return `<button class="exam-q-pill${cls}" onclick="jumpExamQ(${i})">${i + 1}</button>`;
+  }).join("");
+}
+
+function jumpExamQ(i) { exam.idx = i; renderExamQuestion(); }
+
+function renderExamQuestion() {
+  renderExamNav();
+  const q = exam.queue[exam.idx];
+  const isl = ISLANDS.find(x => x.id === q.unitId);
+  const chosen = exam.answers[exam.idx];
+  document.getElementById("exam-body").innerHTML = `
+    <div class="q-box">
+      <div class="q-tag">第 ${exam.idx + 1} 題 / 共 ${exam.count} 題 ｜ ${isl ? isl.icon + " " + isl.unit : ""}</div>
+      <div class="q-text">${q.text}</div>
+      <div class="q-svg-wrap">${q.svg || ""}</div>
+      <div class="options-grid">
+        ${q.options.map((o, i) => `
+          <button class="opt-btn ${chosen === i ? 'correct' : ''}" onclick="pickExamOpt(${i})">${o.html}</button>
+        `).join("")}
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:16px;">
+        <button class="pill-btn" ${exam.idx === 0 ? "disabled" : ""} onclick="jumpExamQ(${exam.idx - 1})">← 上一題</button>
+        ${exam.idx < exam.count - 1
+          ? `<button class="submit-btn" onclick="jumpExamQ(${exam.idx + 1})">下一題 →</button>`
+          : `<button class="submit-btn" style="background:var(--grass);" onclick="submitFinalExam()">✅ 完成並交卷批改</button>`}
+      </div>
+    </div>`;
+}
+
+function pickExamOpt(optIdx) {
+  exam.answers[exam.idx] = optIdx;
+  sfxPet();
+  renderExamQuestion();
+}
+
+function submitFinalExam() {
+  const unanswered = exam.answers.filter(a => a === null).length;
+  if (unanswered > 0 && !confirm(`還有 ${unanswered} 題還沒作答，確定要直接交卷批改嗎？`)) return;
+
+  let right = 0;
+  const unitScore = {};
+  const wrongs = [];
+  exam.queue.forEach((q, i) => {
+    const uid = q.unitId;
+    if (!unitScore[uid]) unitScore[uid] = { right: 0, total: 0 };
+    unitScore[uid].total++;
+    const st = state.stats[uid];
+    if (st) st.total++;
+    const chosenIdx = exam.answers[i];
+    const isOk = chosenIdx !== null && q.options[chosenIdx] && q.options[chosenIdx].correct;
+    if (isOk) {
+      right++;
+      unitScore[uid].right++;
+      if (st) st.right++;
+    } else {
+      wrongs.push({
+        no: i + 1, unit: (ISLANDS.find(x => x.id === uid) || {}).unit || "",
+        text: q.text, svg: q.svg || "",
+        chosenHTML: chosenIdx !== null ? q.options[chosenIdx].html : "<span style='color:#999'>未作答</span>",
+        answerHTML: q.answerHTML, hint: q.hint
+      });
+    }
+  });
+
+  const score = Math.round((right / exam.count) * 100);
+  const isHonor = score >= 80;
+  state.finalWins = (state.finalWins || 0) + 1;
+  state.gachaTickets = (state.gachaTickets || 0) + 2;
+  let bonusTreasureMsg = "";
+  if (isHonor) {
+    const bonus = drawTreasure();
+    if (!state.treasures) state.treasures = {};
+    if (!state.treasuresUnlocked) state.treasuresUnlocked = {};
+    state.treasures[bonus.id] = (state.treasures[bonus.id] || 0) + 1;
+    state.treasuresUnlocked[bonus.id] = true;
+    const isMc = currentTheme === "mc";
+    bonusTreasureMsg = ` ＋ 加碼送寶物 ${isMc ? bonus.iconMc + bonus.nameMc : bonus.iconPoke + bonus.namePoke}`;
+  }
+  syncUpload();
+  sfxFanfare();
+  spawnParticles(["🎉","👑","✨","🎟️","🌟"], 36);
+
+  const unitRows = Object.keys(unitScore).map(uid => {
+    const isl = ISLANDS.find(x => x.id === uid);
+    const u = unitScore[uid];
+    const pct = Math.round((u.right / u.total) * 100);
+    return `<tr><td>${isl ? isl.icon + " " + isl.unit : uid}</td><td>${u.right} / ${u.total} 題</td><td><strong>${pct}%</strong></td></tr>`;
+  }).join("");
+
+  const wrongHTML = wrongs.length === 0
+    ? `<div style="padding:14px;background:var(--grass-bg);border-radius:12px;color:#1d5e35;font-weight:800;">🎉 太神啦！全部 ${exam.count} 題一題都沒錯，滿分 100 分！</div>`
+    : wrongs.map(w => `<div class="exam-wrong-item">
+        <div style="font-weight:800;margin-bottom:4px;">第 ${w.no} 題（${w.unit}）</div>
+        <div style="margin-bottom:6px;">${w.text}</div>
+        <div>你的答案：<strong>${w.chosenHTML}</strong> ｜ 正確答案：<strong style="color:var(--grass);">${w.answerHTML}</strong></div>
+        <div style="margin-top:4px;color:var(--muted);font-size:0.86rem;">💡 詳解：${w.hint}</div>
+      </div>`).join("");
+
+  document.getElementById("exam-nav-bar").classList.add("hidden");
+  document.getElementById("exam-body").innerHTML = `
+    <div class="exam-result-card">
+      <div style="text-align:center;margin-bottom:16px;">
+        <div style="font-size:2.8rem;font-weight:900;color:${score>=80?'var(--grass)':'var(--gold)'};">${score} 分</div>
+        <div style="font-weight:800;font-size:1rem;">答對 ${right} / ${exam.count} 題</div>
+        ${isHonor ? '<div class="perfect-stamp">👑 期末模擬考特優！</div>' : ''}
+        <div style="margin-top:8px;padding:8px 14px;background:#fff8db;border:2px solid #d99b26;border-radius:12px;font-weight:800;color:#7a5409;display:inline-block;">
+          🎁 完賽獎勵：🎟️ 免費扭蛋券 ×2${bonusTreasureMsg}
+        </div>
+      </div>
+      <h3 style="margin:14px 0 6px;">📊 各單元得分分析</h3>
+      <table class="stats-table" style="margin-bottom:16px;"><tr><th>單元</th><th>答對題數</th><th>正確率</th></tr>${unitRows}</table>
+      <h3 style="margin:14px 0 8px;">📝 錯題訂正清單（共 ${wrongs.length} 題）</h3>
+      ${wrongHTML}
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+        <button class="submit-btn" style="flex:1;" onclick="document.getElementById('exam-nav-bar').classList.remove('hidden');showView('home');">返回冒險地圖</button>
+        <button class="submit-btn" style="flex:1;background:#d99b26;" onclick="document.getElementById('exam-nav-bar').classList.remove('hidden');showView('home');openTicketGacha();">🎰 馬上使用免費扭蛋券！</button>
+      </div>
+    </div>`;
+}
+
+function setActivePartner(k) {
+  if (!isCreatureOwned(k)) return;
+  state.activePartner = k;
+  sfxPet();
+  syncUpload();
+  renderDex();
 }
 
 // ================= DEX & MODALS =================
@@ -3506,13 +4067,19 @@ function renderDex() {
     </div>`;
   }).join("");
 
-  document.getElementById("dex-grid").innerHTML = ["fire","water","grass","detective","leg_ops","leg_fraction","leg_geometry","leg_time","leg_cube"].map(k => {
-    const c = getCreature(k), owned = ["fire","water","grass"].includes(k) || (k === "detective" && Object.values(state.detective).some(v => v > 0)) || !!state.legendaries[k];
-    return `<div class="dex-card ${owned?'':'unowned'}">
+  const activeP = getActivePartnerKey();
+  document.getElementById("dex-grid").innerHTML = ALL_CREATURE_KEYS.map(k => {
+    const c = getCreature(k), owned = isCreatureOwned(k), shiny = isCreatureShiny(k), isAct = (k === activeP);
+    const isGacha = GACHA_CHAR_KEYS.includes(k);
+    return `<div class="dex-card ${owned ? '' : 'unowned'}${isAct ? ' is-active' : ''}${shiny ? ' is-shiny' : ''}">
       <div class="dex-pet-wrap" ${owned ? `onclick="petCreature(this, '${k}')"` : ''}>${c.svg}</div>
       <div style="font-weight:800;margin-top:4px;">${c.name}</div>
-      <div style="font-size:0.78rem;color:var(--muted);">${c.type}</div>
-      ${owned ? `<div style="font-size:0.72rem;color:var(--grass);margin-top:2px;">👆 點夥伴摸摸頭</div><button class="dex-replay-btn" onclick="replayDex('${k}')">▶ 重播破關動畫</button>` : `<div style="font-size:0.75rem;margin-top:6px;color:var(--muted);">🔒 尚未解鎖</div>`}
+      <div style="font-size:0.76rem;color:var(--muted);">${c.type}</div>
+      ${shiny ? '<div class="shiny-badge">✨ 異色閃光版</div>' : ''}
+      ${owned ? `
+        <button class="partner-select-btn ${isAct ? 'active' : ''}" onclick="setActivePartner('${k}')">${isAct ? '✅ 目前出戰中' : '⭐ 設為出戰夥伴'}</button>
+        <button class="dex-replay-btn" onclick="replayDex('${k}')">▶ 重播動畫</button>
+      ` : `<div style="font-size:0.75rem;margin-top:6px;color:var(--muted);">${isGacha ? '🎰 神秘扭蛋限定' : '🔒 尚未解鎖'}</div>`}
     </div>`;
   }).join("");
 }
@@ -3528,7 +4095,7 @@ function petCreature(el, k) {
   bub.textContent = pick(lines);
   el.appendChild(bub);
   const rect = el.getBoundingClientRect();
-  spawnParticles(["❤️","✨","🌟"], 8, rect.left + rect.width / 2, rect.top + rect.height / 2);
+  spawnParticles(isCreatureShiny(k) ? ["🌈","✨","💖","⭐","💎"] : ["❤️","✨","🌟"], isCreatureShiny(k) ? 14 : 8, rect.left + rect.width / 2, rect.top + rect.height / 2);
   setTimeout(() => bub.remove(), 1200);
 }
 function celebrateTreasure(el, icon) {
@@ -3613,8 +4180,19 @@ function openParentModal() {
   document.getElementById("cfg-cooldown").disabled = !state.strictMode;
   document.getElementById("btn-toggle-cube").textContent = state.unlockedCube ? `🔒 重新封印「${cubeName}」` : `🔓 解鎖「${cubeName}」`;
   document.getElementById("cfg-url").value = cloudUrl; document.getElementById("cfg-token").value = cloudToken; document.getElementById("cfg-status").textContent = ""; document.getElementById("pin-status").textContent = ""; document.getElementById("cfg-new-pin").value = "";
+  const curUnits = getExamUnits();
+  document.getElementById("parent-exam-units").innerHTML = ISLANDS.map(isl => {
+    const chk = curUnits.includes(isl.id) ? "checked" : "";
+    return `<label class="exam-unit-check"><input type="checkbox" value="${isl.id}" ${chk} onchange="updateExamUnits()"> ${isl.icon} ${islandName(isl)}</label>`;
+  }).join("");
   document.getElementById("parent-stats-table").innerHTML = `<tr><th>單元</th><th>累計練習</th><th>正確率</th></tr>` + ISLANDS.map(isl => { const s = state.stats[isl.id] || { right:0, total:0 }; return `<tr><td>${isl.icon} ${islandName(isl)}</td><td>${s.total} 題</td><td>${s.total ? Math.round(s.right / s.total * 100) + "%" : "—"}</td></tr>`; }).join("");
   document.getElementById("modal-parent").classList.add("show");
+}
+function updateExamUnits() {
+  const checked = Array.from(document.querySelectorAll('#parent-exam-units input:checked')).map(el => el.value);
+  if (checked.length === 0) { alert("至少要勾選 1 個考試單元喔！"); openParentModal(); return; }
+  state.examUnits = checked;
+  syncUpload();
 }
 function toggleStrictMode() { state.strictMode = !state.strictMode; syncUpload(); openParentModal(); }
 function updateStrictSettings() {
