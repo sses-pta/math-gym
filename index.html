@@ -172,7 +172,7 @@
   }
   .theme-switch-btn:hover { background: #e0effe; }
 
-  .container { max-width: 980px; margin: 0 auto; padding: 20px 16px 60px; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 14px 16px 50px; }
 
   /* Cards & Hero */
   .card {
@@ -928,86 +928,179 @@
   body.theme-mc .gacha-prize-card { border-radius: 4px; border: 3px solid #4a4a4a; }
 
 
-  /* ================= WORLD MAP HOME (STYLE 1) ================= */
-  .status-strip {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; flex-wrap: wrap; padding: 12px 16px; margin-bottom: 14px;
-    background: linear-gradient(135deg, #ffffff 0%, #f9f6ee 100%);
-  }
-  body.theme-mc .status-strip { background: #f5f5f0; }
-  .partner-mini-card {
-    display: flex; align-items: center; gap: 10px; cursor: pointer;
-    padding: 6px 12px; border-radius: 14px; background: #fff;
-    border: 2px solid var(--border); transition: transform .15s ease;
-  }
-  .partner-mini-card:hover { transform: translateY(-2px); border-color: var(--gold); }
-  body.theme-mc .partner-mini-card { border-radius: 4px; border: 2.5px solid #4a4a4a; }
-  .partner-mini-svg { width: 46px; height: 46px; flex-shrink: 0; position: relative; }
-  .evo-bar-mini {
-    width: 110px; height: 7px; background: #e6e1d6; border-radius: 999px; overflow: hidden; margin-top: 3px;
-  }
-  .evo-bar-fill { height: 100%; background: linear-gradient(90deg, #f59f00, #ffd43b); transition: width .35s ease; }
-  .ticket-pill {
-    background: linear-gradient(135deg, #fff3cc 0%, #ffe066 100%);
-    border: 2px solid #d99b26 !important; color: #6e4500; font-weight: 900;
-  }
-  .ticket-pill.has-tickets { animation: chestBounce 1.1s ease-in-out infinite; }
-
+  /* ================= WORLD MAP HOME (STYLE 1 - MOCKUP FAITHFUL) ================= */
   .world-map-wrap {
     position: relative; width: 100%; aspect-ratio: 16 / 9;
-    border-radius: 20px; overflow: hidden;
-    border: 3px solid var(--border); box-shadow: 0 12px 32px rgba(30,40,50,0.16);
+    border-radius: 22px; overflow: hidden;
+    border: 3px solid #d8d0c0; box-shadow: 0 14px 36px rgba(25,35,45,0.22);
     background: linear-gradient(180deg, #6ec3e8 0%, #3b95c4 100%);
     margin-bottom: 16px; user-select: none;
   }
   body.theme-mc .world-map-wrap {
-    border-radius: 6px; border: 4px solid #4a4a4a;
-    box-shadow: 0 8px 0 rgba(0,0,0,0.18);
+    border-radius: 6px; border: 4px solid #3f3830;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.22);
   }
   .world-map-bg {
     position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
   }
+
+  /* Floating RPG Top HUD inside World Map */
+  .map-hud-bar {
+    position: absolute; top: 12px; left: 12px; right: 12px; z-index: 12;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; pointer-events: none;
+  }
+  .map-hud-bar > * { pointer-events: auto; }
+  .hud-player-plaque {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 6px 14px 6px 8px; border-radius: 999px; cursor: pointer;
+    background: linear-gradient(180deg, rgba(24, 38, 62, 0.90) 0%, rgba(16, 26, 44, 0.94) 100%);
+    border: 2px solid #f0c35a; color: #fff;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    backdrop-filter: blur(6px);
+    transition: transform .15s ease;
+  }
+  .hud-player-plaque:hover { transform: translateY(-2px); }
+  body.theme-mc .hud-player-plaque {
+    border-radius: 4px;
+    background: linear-gradient(180deg, rgba(108, 74, 44, 0.94) 0%, rgba(76, 50, 28, 0.96) 100%);
+    border: 3px solid #3a2412;
+    box-shadow: inset 0 2px 0 rgba(255,220,160,0.3), 0 5px 0 rgba(0,0,0,0.32);
+  }
+  .hud-avatar-circle {
+    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+    background: rgba(255,255,255,0.16); border: 2px solid #ffd43b;
+    display: flex; align-items: center; justify-content: center; padding: 3px;
+  }
+  body.theme-mc .hud-avatar-circle { border-radius: 4px; background: rgba(0,0,0,0.28); }
+  .hud-avatar-circle svg { width: 100%; height: 100%; }
+  .hud-meta { display: flex; flex-direction: column; gap: 2px; line-height: 1.2; }
+  .hud-name-row { display: flex; align-items: center; gap: 7px; font-size: 0.86rem; font-weight: 900; }
+  .hud-evo-tag {
+    font-size: 0.68rem; padding: 1px 6px; border-radius: 999px;
+    background: rgba(255, 212, 59, 0.22); color: #ffe066; border: 1px solid rgba(255,212,59,0.5);
+  }
+  body.theme-mc .hud-evo-tag { border-radius: 2px; }
+  .hud-xp-row { display: flex; align-items: center; gap: 8px; font-size: 0.72rem; color: #dbe7f5; }
+  .hud-xp-track {
+    width: 82px; height: 7px; background: rgba(0,0,0,0.45);
+    border-radius: 999px; overflow: hidden; border: 1px solid rgba(255,255,255,0.2);
+  }
+  body.theme-mc .hud-xp-track { border-radius: 2px; }
+  .hud-xp-fill { height: 100%; background: linear-gradient(90deg, #69db7c, #ffd43b); transition: width .35s ease; }
+  .hud-divider { width: 1px; height: 26px; background: rgba(255,255,255,0.22); margin: 0 2px; }
+  .hud-stat-chips { display: flex; align-items: center; gap: 10px; font-size: 0.84rem; font-weight: 800; }
+  .hud-stat-chips span { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+
+  .hud-right-group { display: flex; align-items: center; gap: 8px; }
+  .hud-btn {
+    padding: 8px 13px; border-radius: 999px; font-size: 0.84rem; font-weight: 900;
+    color: #fff; border: 2px solid rgba(255,255,255,0.8);
+    background: rgba(24, 36, 56, 0.88); backdrop-filter: blur(6px);
+    box-shadow: 0 5px 14px rgba(0,0,0,0.3);
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .hud-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+  body.theme-mc .hud-btn {
+    border-radius: 4px; border: 2.5px solid #3a2412;
+    background: linear-gradient(180deg, #7c5838 0%, #593c23 100%);
+    box-shadow: inset 0 2px 0 rgba(255,230,180,0.28), 0 4px 0 rgba(0,0,0,0.3);
+  }
+  .hud-btn.gacha-btn {
+    background: linear-gradient(135deg, #7c3aed 0%, #d97706 100%);
+    border-color: #ffe066; color: #fff;
+  }
+  .hud-btn.gacha-btn.has-tickets { animation: chestBounce 1.15s ease-in-out infinite; }
+
+  /* Teardrop Game Map Pins */
   .map-pin {
     position: absolute; transform: translate(-50%, -50%);
     z-index: 5; cursor: pointer; text-align: center;
+    display: flex; flex-direction: column; align-items: center;
     transition: transform .18s cubic-bezier(0.2, 0.8, 0.3, 1.2);
   }
-  .map-pin:hover { transform: translate(-50%, -56%) scale(1.07); z-index: 10; }
-  .map-pin.locked { filter: grayscale(0.85); opacity: 0.9; }
-  .pin-badge-box {
-    background: rgba(25, 30, 36, 0.86); color: #fff;
-    padding: 6px 11px; border-radius: 14px;
-    border: 2px solid rgba(255,255,255,0.85);
-    box-shadow: 0 6px 16px rgba(0,0,0,0.35);
-    backdrop-filter: blur(4px); min-width: 112px;
+  .map-pin:hover { transform: translate(-50%, -58%) scale(1.08); z-index: 15; }
+  .map-pin.locked { filter: grayscale(0.85); opacity: 0.92; }
+
+  .pin-marker {
+    width: 36px; height: 36px; border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    display: flex; align-items: center; justify-content: center;
+    border: 2.5px solid #fff;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.38);
+    margin-bottom: 6px;
   }
-  body.theme-mc .pin-badge-box {
-    border-radius: 4px; border: 2.5px solid #ffd43b;
-    background: rgba(28, 32, 36, 0.9);
+  .pin-marker span { transform: rotate(45deg); font-size: 1.05rem; line-height: 1; }
+  .pin-ops .pin-marker      { background: linear-gradient(135deg, #e03131, #f08c00); }
+  .pin-fraction .pin-marker { background: linear-gradient(135deg, #f76707, #e8590c); }
+  .pin-geometry .pin-marker { background: linear-gradient(135deg, #2f9e44, #40c057); }
+  .pin-time .pin-marker     { background: linear-gradient(135deg, #1098ad, #22b8cf); }
+  .pin-cube .pin-marker     { background: linear-gradient(135deg, #4dabf7, #748ffc); }
+  .pin-final .pin-marker    {
+    width: 42px; height: 42px; border-color: #ffe066;
+    background: linear-gradient(135deg, #7950f2, #f59f00);
+    animation: secretPulse 1.9s ease-in-out infinite;
   }
-  .pin-title { font-size: 0.9rem; font-weight: 900; white-space: nowrap; text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
-  .pin-sub { font-size: 0.7rem; color: #dbe4ed; white-space: nowrap; margin-top: 1px; }
-  .pin-dots { display: flex; justify-content: center; gap: 3px; margin-top: 4px; font-size: 0.72rem; }
-  .pin-final .pin-badge-box {
-    background: linear-gradient(135deg, rgba(96, 36, 168, 0.94) 0%, rgba(186, 98, 12, 0.94) 100%);
-    border: 2.5px solid #ffe066;
-    animation: secretPulse 2s ease-in-out infinite;
-    min-width: 136px;
+
+  .pin-plaque {
+    background: rgba(18, 24, 32, 0.84); color: #fff;
+    padding: 4px 10px 5px; border-radius: 10px;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+    backdrop-filter: blur(4px);
   }
+  body.theme-mc .pin-plaque {
+    border-radius: 4px; border: 2px solid rgba(255, 212, 59, 0.85);
+    background: rgba(24, 22, 20, 0.88);
+  }
+  .pin-final .pin-plaque {
+    background: linear-gradient(135deg, rgba(78, 28, 138, 0.94), rgba(168, 85, 10, 0.94));
+    border: 2px solid #ffe066; padding: 5px 12px 6px;
+  }
+  .pin-title { font-size: 0.88rem; font-weight: 900; white-space: nowrap; text-shadow: 0 1px 3px rgba(0,0,0,0.7); }
+  .pin-sub { font-size: 0.68rem; color: #dbe7f5; white-space: nowrap; margin-top: 1px; }
+  .pin-dots { display: flex; justify-content: center; gap: 2px; margin-top: 3px; font-size: 0.72rem; }
+
+  /* Cute Active Partner Standing on Map Path */
+  .map-walker {
+    position: absolute; left: 41%; top: 61%; transform: translate(-50%, -50%);
+    z-index: 6; width: 58px; height: 58px; cursor: pointer;
+    filter: drop-shadow(0 6px 8px rgba(0,0,0,0.42));
+    animation: walkerBob 2.2s ease-in-out infinite;
+  }
+  .map-walker:hover { filter: drop-shadow(0 6px 14px rgba(255,212,59,0.9)); }
+  @keyframes walkerBob {
+    0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+    50% { transform: translate(-50%, -50%) translateY(-6px); }
+  }
+
   .map-footer-tip {
     position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
-    background: rgba(20, 24, 28, 0.82); color: #fff;
-    padding: 5px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    background: rgba(18, 24, 32, 0.82); color: #fff;
+    padding: 4px 14px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+    border: 1px solid rgba(255,255,255,0.28);
     white-space: nowrap; pointer-events: none; z-index: 4;
   }
-  body.theme-mc .map-footer-tip { border-radius: 4px; border: 1.5px solid #888; }
+  body.theme-mc .map-footer-tip { border-radius: 4px; border: 2px solid #5a4228; background: rgba(46, 32, 18, 0.9); }
 
-  @media (max-width: 680px) {
-    .pin-badge-box { padding: 4px 7px; min-width: 84px; }
-    .pin-title { font-size: 0.74rem; }
+  /* List mode compact header */
+  .list-mode-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+  }
+
+  @media (max-width: 760px) {
+    .map-hud-bar { position: static; padding: 0; margin-bottom: 10px; flex-wrap: wrap; }
+    .hud-player-plaque { width: 100%; justify-content: space-between; }
+    .hud-right-group { width: 100%; justify-content: flex-end; }
+    .pin-marker { width: 26px; height: 26px; margin-bottom: 3px; }
+    .pin-marker span { font-size: 0.78rem; }
+    .pin-plaque { padding: 3px 6px; }
+    .pin-title { font-size: 0.72rem; }
     .pin-sub { display: none; }
-    .pin-dots { font-size: 0.62rem; }
-    .map-footer-tip { font-size: 0.68rem; padding: 3px 10px; }
+    .pin-dots { font-size: 0.6rem; }
+    .map-walker { width: 38px; height: 38px; }
+    .map-footer-tip { font-size: 0.66rem; padding: 3px 10px; }
   }
 
   /* ================= FINAL EXAM VIEW ================= */
@@ -1080,42 +1173,56 @@
 <main class="container">
   <!-- HOME VIEW (STYLE 1: INTERACTIVE ADVENTURE WORLD MAP) -->
   <section id="view-home">
-    <div class="card status-strip">
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-        <div class="partner-mini-card" onclick="showView('dex')" title="點擊前往圖鑑切換或摸摸出戰夥伴">
-          <div class="partner-mini-svg" id="hero-avatar"></div>
-          <div>
-            <div style="font-weight:900;font-size:0.9rem;"><span id="hero-partner-name">炎尾狐</span> <span id="hero-partner-evo" style="font-size:0.74rem;color:var(--gold);"></span></div>
-            <div style="font-size:0.74rem;color:var(--muted);" id="hero-evo-txt">累計答對 0 題</div>
-            <div class="evo-bar-mini"><div class="evo-bar-fill" id="hero-evo-fill" style="width:10%"></div></div>
-          </div>
-        </div>
-        <div>
-          <div class="trainer-chip"><span id="hero-role-label">🎒 訓練家</span>：<span id="home-trainer-name">尚未設定</span></div>
-          <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;" id="hero-sub">點擊地圖上的島嶼開始特訓，或挑戰右上角「期末冠軍賽」賺免費扭蛋！</div>
-        </div>
-      </div>
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <button class="pill-btn ticket-pill" id="btn-home-gacha" onclick="openTicketGacha()">🎰 免費扭蛋：<span id="st-tickets">0</span> 張</button>
-        <div class="stat-box" style="padding:6px 10px;min-width:68px;"><div class="num" id="st-badges" style="font-size:1.08rem;">0</div><div class="lbl" id="lbl-badges">徽章</div></div>
-        <div class="stat-box" style="padding:6px 10px;min-width:68px;"><div class="num" id="st-acc" style="font-size:1.08rem;">0%</div><div class="lbl">正確率</div></div>
-        <button class="pill-btn" id="btn-map-mode" onclick="toggleHomeLayout()">📋 清單</button>
-      </div>
-    </div>
-
-    <!-- INTERACTIVE WORLD MAP -->
+    <!-- INTERACTIVE WORLD MAP WITH INTEGRATED FLOATING RPG HUD -->
     <div id="home-map-container">
       <div class="world-map-wrap" id="world-map-wrap">
         <img class="world-map-bg" id="world-map-img" src="images/poke_world_map.jpg" alt="冒險世界地圖"
-          onerror="this.style.opacity='0.15'">
+          onerror="fallbackWorldMapImg(this)">
+
+        <!-- Floating RPG HUD Bar -->
+        <div class="map-hud-bar">
+          <div class="hud-player-plaque" onclick="showView('dex')" title="點擊前往圖鑑切換或摸摸出戰夥伴">
+            <div class="hud-avatar-circle" id="hero-avatar"></div>
+            <div class="hud-meta">
+              <div class="hud-name-row">
+                <span id="hero-role-label">🎒</span>
+                <span id="home-trainer-name">冒險者</span>
+                <span class="hud-evo-tag" id="hero-partner-evo">Lv.1</span>
+              </div>
+              <div class="hud-xp-row">
+                <span id="hero-partner-name">炎尾狐</span>
+                <div class="hud-xp-track"><div class="hud-xp-fill" id="hero-evo-fill" style="width:10%"></div></div>
+                <span id="hero-evo-txt" style="opacity:0.9;">0題</span>
+              </div>
+            </div>
+            <div class="hud-divider"></div>
+            <div class="hud-stat-chips">
+              <span title="獲得徽章"><span id="hud-badge-ico">🏆</span><span id="st-badges">0</span></span>
+              <span title="總正確率">🎯<span id="st-acc">0%</span></span>
+            </div>
+          </div>
+
+          <div class="hud-right-group">
+            <button class="hud-btn gacha-btn" id="btn-home-gacha" onclick="openTicketGacha()">🎰 扭蛋券 ×<span id="st-tickets">0</span></button>
+            <button class="hud-btn" id="btn-map-mode" onclick="toggleHomeLayout()">📋 清單</button>
+          </div>
+        </div>
+
         <div id="world-map-pins"></div>
-        <div class="map-footer-tip" id="map-footer-tip">🎯 點擊地圖上的島嶼開始特訓 ｜ 挑戰右上角「🏆 期末冠軍賽」賺免費扭蛋抽新角色！</div>
+        <div class="map-walker" id="map-walker" onclick="petMapWalker(this)" title="點我摸摸頭！"></div>
+        <div class="map-footer-tip" id="map-footer-tip">🎯 點擊地圖島嶼開始特訓 ｜ 挑戰右上角「🏆 期末冠軍賽」賺免費扭蛋抽新角色！</div>
       </div>
     </div>
 
     <!-- OPTIONAL LIST FALLBACK -->
     <div id="home-list-container" class="hidden">
-      <div class="section-title" id="map-section-title">🗺️ 數學道館地圖</div>
+      <div class="list-mode-bar">
+        <div class="section-title" id="map-section-title" style="margin:0;">🗺️ 數學道館地圖</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="pill-btn ticket-pill" onclick="openFinalModal()">🏆 期末冠軍賽</button>
+          <button class="pill-btn" onclick="toggleHomeLayout()">🗺️ 返回冒險地圖</button>
+        </div>
+      </div>
       <div class="island-grid" id="island-grid"></div>
     </div>
   </section>
@@ -2257,11 +2364,9 @@ function applyThemeUI() {
   document.getElementById("brand-title").textContent = isMc ? "五年級數學方塊聯盟" : "五年級數學道館聯盟";
   document.getElementById("btn-theme").textContent = isMc ? "🔴 切換精靈道館" : "⛏️ 切換麥塊風格";
   document.getElementById("btn-dex-nav").textContent = isMc ? "💎 礦物圖鑑" : "🏆 徽章圖鑑";
-  document.getElementById("hero-role-label").textContent = isMc ? "⛏️ 冒險家" : "🎒 訓練家";
-  document.getElementById("hero-sub").textContent = isMc
-    ? "點擊地圖生態域特訓，或挑戰右上角「🏆 終界大決戰」賺免費扭蛋抽新角色！"
-    : "點擊地圖島嶼開始特訓，或挑戰右上角「🏆 期末冠軍賽」賺免費扭蛋抽新精靈！";
-  document.getElementById("lbl-badges").textContent = isMc ? "礦物徽章" : "獲得徽章";
+  document.getElementById("hero-role-label").textContent = isMc ? "⛏️" : "🎒";
+  const bIco = document.getElementById("hud-badge-ico");
+  if (bIco) bIco.textContent = isMc ? "💎" : "🏆";
   document.getElementById("map-section-title").textContent = isMc ? "🗺️ 選擇生態域特訓（麥塊世界）" : "🗺️ 數學道館地圖（精靈世界）";
 }
 
@@ -3322,21 +3427,41 @@ function toggleHomeLayout() {
 }
 
 const MAP_COORDS = {
-  ops:      { left: 19, top: 47 },
-  fraction: { left: 37, top: 24 },
-  geometry: { left: 55, top: 47 },
-  time:     { left: 77, top: 75 },
-  cube:     { left: 23, top: 77 }
+  ops:      { left: 17, top: 47 },
+  fraction: { left: 37, top: 27 },
+  geometry: { left: 56, top: 46 },
+  time:     { left: 77, top: 76 },
+  cube:     { left: 22, top: 77 }
 };
+
+function fallbackWorldMapImg(img) {
+  const step = Number(img.dataset.step || 0);
+  const base = currentTheme === "mc" ? "images/mc_world_map" : "images/poke_world_map";
+  const exts = [".jpeg", ".png", ".JPG", ".PNG"];
+  if (step < exts.length) {
+    img.dataset.step = String(step + 1);
+    img.src = base + exts[step];
+  } else {
+    img.style.opacity = "0";
+  }
+}
+
+function petMapWalker(el) {
+  const k = getActivePartnerKey();
+  sfxPet();
+  const rect = el.getBoundingClientRect();
+  spawnParticles(isCreatureShiny(k) ? ["🌈","✨","💖","⭐"] : ["❤️","✨","🌟"], 12, rect.left + rect.width / 2, rect.top + rect.height / 2);
+  showEggToast(`${getCreature(k).name}：${pick(["準備好挑戰數學了！💪","一起去拿鑽石吧！✨","最喜歡你了！❤️","我們去轉扭蛋吧！🎰"])}`);
+}
 
 function renderHome() {
   const s = computeSummary(), isMc = currentTheme === "mc";
   document.getElementById("nav-trainer").textContent = currentPlayerId ? currentPlayerId.split("#")[0] : "未登入";
-  document.getElementById("home-trainer-name").textContent = currentPlayerId ? currentPlayerId.split("#")[0] : "尚未登入";
+  document.getElementById("home-trainer-name").textContent = currentPlayerId ? currentPlayerId.split("#")[0] : "冒險者";
   document.getElementById("st-badges").textContent = s.badgeCount;
   document.getElementById("st-acc").textContent = s.overallAcc;
 
-  // Active Partner + Evolution Bar
+  // Active Partner + Evolution Bar in Floating HUD & Map Walker
   const pKey = getActivePartnerKey();
   const partner = getCreature(pKey);
   const totalRight = getTotalRightAnswers();
@@ -3346,8 +3471,11 @@ function renderHome() {
   document.getElementById("hero-avatar").innerHTML = partner.svg;
   document.getElementById("hero-partner-name").textContent = partner.name;
   document.getElementById("hero-partner-evo").textContent = stg === 3 ? "👑究極" : stg === 2 ? "⭐二階" : "Lv." + (1 + Math.floor(totalRight / 5));
-  document.getElementById("hero-evo-txt").textContent = stg === 3 ? `累計答對 ${totalRight} 題（已滿階！）` : `答對 ${totalRight}/${nextTarget} 題進化`;
+  document.getElementById("hero-evo-txt").textContent = stg === 3 ? `${totalRight}題 MAX` : `${totalRight}/${nextTarget}`;
   document.getElementById("hero-evo-fill").style.width = evoPct + "%";
+
+  const walker = document.getElementById("map-walker");
+  if (walker) walker.innerHTML = partner.svg;
 
   // Tickets Pill
   const tks = state.gachaTickets || 0;
@@ -3360,13 +3488,14 @@ function renderHome() {
   document.getElementById("home-list-container").classList.toggle("hidden", !isList);
   document.getElementById("btn-map-mode").textContent = isList ? "🗺️ 地圖" : "📋 清單";
 
-  // Render World Map Image & Interactive Pins
+  // Render World Map Image (with auto extension fallback)
   const mapImg = document.getElementById("world-map-img");
+  mapImg.dataset.step = "0";
   mapImg.style.opacity = "1";
   mapImg.src = isMc ? "images/mc_world_map.jpg" : "images/poke_world_map.jpg";
   document.getElementById("map-footer-tip").textContent = isMc
-    ? "🎯 點擊地圖生態域開始特訓 ｜ 挑戰右上角「🏆 終界大決戰」賺免費扭蛋抽新角色！"
-    : "🎯 點擊地圖島嶼開始特訓 ｜ 挑戰右上角「🏆 期末冠軍賽」賺免費扭蛋抽新精靈！";
+    ? "🎯 點擊地圖地標開始特訓 ｜ 點擊夥伴摸摸頭 ｜ 挑戰「🏆 終界大決戰」賺免費扭蛋！"
+    : "🎯 點擊地圖島嶼開始特訓 ｜ 點擊夥伴摸摸頭 ｜ 挑戰「🏆 期末冠軍賽」賺免費扭蛋！";
 
   const pinsHTML = ISLANDS.map(isl => {
     const pos = MAP_COORDS[isl.id] || { left: 50, top: 50 };
@@ -3376,17 +3505,19 @@ function renderHome() {
       if (isMc) return lv === 3 ? "💎" : lv === 2 ? "🟨" : lv === 1 ? "⬜" : "▫️";
       return lv === 3 ? "🥇" : lv === 2 ? "🥈" : lv === 1 ? "🥉" : "▫️";
     }).join("") + ((state.detective[isl.id] || 0) > 0 ? (isMc ? "💚" : "🔍") : "");
-    return `<div class="map-pin ${locked ? 'locked' : ''}" style="left:${pos.left}%;top:${pos.top}%;"
+    return `<div class="map-pin pin-${isl.id} ${locked ? 'locked' : ''}" style="left:${pos.left}%;top:${pos.top}%;"
       onclick="${locked ? "alert('這區還沒教到喔！等老師教到後再請家長幫忙解鎖吧。')" : `openIsland('${isl.id}')`}">
-      <div class="pin-badge-box">
-        <div class="pin-title">${locked ? '🔒 ' : ''}${islandName(isl)}</div>
+      <div class="pin-marker"><span>${locked ? '🔒' : isl.icon}</span></div>
+      <div class="pin-plaque">
+        <div class="pin-title">${islandName(isl)}</div>
         <div class="pin-sub">${isl.unit}</div>
-        <div class="pin-dots">${locked ? '待解鎖' : dotIcons}</div>
+        <div class="pin-dots">${locked ? '🔒 待解鎖' : dotIcons}</div>
       </div>
     </div>`;
-  }).join("") + `<div class="map-pin pin-final" style="left:81%;top:24%;" onclick="openFinalModal()">
-      <div class="pin-badge-box">
-        <div class="pin-title">🏆 ${isMc ? '終界大決戰' : '期末冠軍賽'}</div>
+  }).join("") + `<div class="map-pin pin-final" style="left:80%;top:28%;" onclick="openFinalModal()">
+      <div class="pin-marker"><span>🏆</span></div>
+      <div class="pin-plaque">
+        <div class="pin-title">${isMc ? '終界大決戰' : '期末冠軍賽'}</div>
         <div class="pin-sub">10題暖身 / 20・25題模擬考</div>
         <div class="pin-dots">🎰 完賽送免費扭蛋！</div>
       </div>
